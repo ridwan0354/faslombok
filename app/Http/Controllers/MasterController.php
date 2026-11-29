@@ -329,25 +329,26 @@ class MasterController extends Controller
 
         $mismatchedIds = [];
         $reasons = [];
+        $upwardNotes = [];
         $participantOrder = $participant->gradeLevel?->sort_order;
 
         foreach ($competitions as $comp) {
             $allowedGrades = $comp->gradeLevels->sortBy('sort_order')->values();
             if ($allowedGrades->isNotEmpty() && (!$gradeId || !$allowedGrades->contains('id', $gradeId))) {
-                $mismatchedIds[] = $comp->id;
                 $allowedText = $this->formatAllowedGradesHuman($allowedGrades);
 
-                if (!$gradeId) {
-                    $gradePhrase = 'kelas peserta belum diisi';
-                } elseif ($participantOrder !== null && $participantOrder < $allowedGrades->min('sort_order')) {
-                    $gradePhrase = "peserta masih {$gradeName}";
-                } elseif ($participantOrder !== null && $participantOrder > $allowedGrades->max('sort_order')) {
-                    $gradePhrase = "peserta sudah {$gradeName}";
-                } else {
-                    $gradePhrase = "peserta saat ini {$gradeName}";
+                if ($gradeId && $participantOrder !== null && $participantOrder < $allowedGrades->min('sort_order')) {
+                    // Competing in a higher grade category is allowed -> passes
+                    $upwardNotes[] = "Lolos (ikut lomba di atasnya: {$comp->name} untuk {$allowedText}, kelas peserta {$gradeName}).";
+                    continue;
                 }
 
-                $reasons[] = "Lomba {$comp->name} khusus untuk {$allowedText}, sedangkan {$gradePhrase}.";
+                $mismatchedIds[] = $comp->id;
+                if (!$gradeId) {
+                    $reasons[] = "Lomba {$comp->name} khusus untuk {$allowedText}, sedangkan kelas peserta belum diisi.";
+                } else {
+                    $reasons[] = "Tidak boleh ikut lomba di bawahnya: {$comp->name} khusus {$allowedText}, sedangkan peserta sudah {$gradeName}.";
+                }
             }
         }
 
@@ -368,7 +369,7 @@ class MasterController extends Controller
             'is_eligible' => true,
             'mismatched_competition_ids' => [],
             'reasons' => [],
-            'keterangan' => 'Sudah sesuai dengan kelasnya',
+            'keterangan' => !empty($upwardNotes) ? implode(' ', $upwardNotes) : 'Sudah sesuai dengan kelasnya',
         ];
     }
 

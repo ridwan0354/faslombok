@@ -362,17 +362,18 @@ class FestivalSystemTest extends TestCase
         $page = $this->actingAs($master)->get(route('master.participants'));
         $page->assertStatus(200);
         $page->assertSee('Peserta Tidak Sesuai Tingkat Kelas Lomba');
-        $page->assertSee('Azka Maudya Qolbi');
-        $page->assertSee('Aslam Athabarani');
         $page->assertSee('Lintang Zanzabila');
         $page->assertSee('(Cakranegara)');
         $page->assertSee('(Sandik)');
         $page->assertSee('Download Data (PDF)');
 
+        // Upward competitions pass (Aslam TK B in Kls 1-2, Azka PAUD in TK A&B), downward stays flagged (Lintang Kls 4 in Mewarnai)
         $filtered = $this->actingAs($master)->get(route('master.participants', ['eligibility' => 'mismatch']));
         $filtered->assertStatus(200);
         $filtered->assertSee('Tidak Sesuai');
         $filtered->assertSee('Lintang Zanzabila');
+        $filtered->assertDontSee('Aslam Athabarani');
+        $filtered->assertDontSee('Azka Maudya Qolbi');
 
         $pdfResponse = $this->actingAs($master)->get(route('master.participants.export'));
         $pdfResponse->assertStatus(200);

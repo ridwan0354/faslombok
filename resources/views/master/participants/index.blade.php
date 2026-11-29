@@ -293,6 +293,11 @@
                                 <span class="inline-block px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800">
                                     Lolos / Sesuai
                                 </span>
+                                @if(\Illuminate\Support\Str::startsWith($p->eligibility['keterangan'], 'Lolos ('))
+                                    <p class="text-[11px] text-emerald-700 mt-1 leading-snug max-w-[230px]">
+                                        {{ $p->eligibility['keterangan'] }}
+                                    </p>
+                                @endif
                             @else
                                 <span class="inline-block px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-600">
                                     Belum Ada Lomba
