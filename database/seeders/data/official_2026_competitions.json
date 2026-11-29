@@ -260,7 +260,7 @@
       {
         "name": "Aria Saputra",
         "group": "TPQ Al-Hidayah",
-        "grade": "KELAS_1",
+        "grade": "KELAS_2",
         "gender": "L"
       },
       {
@@ -284,7 +284,7 @@
       {
         "name": "Haliza Zakkiya Putri",
         "group": "TPQ Al-Hidayah",
-        "grade": "KELAS_1",
+        "grade": "KELAS_3",
         "gender": "P"
       },
       {
@@ -435,7 +435,7 @@
       {
         "name": "Helena Putri",
         "group": "TPQ Al-Hidayah",
-        "grade": "KELAS_3",
+        "grade": "KELAS_5",
         "gender": "P"
       }
     ]
@@ -568,7 +568,7 @@
       {
         "name": "Sulthon Khasani",
         "group": "TPQ Al-Hidayah",
-        "grade": "KELAS_1",
+        "grade": "KELAS_2",
         "gender": "L"
       }
     ]
@@ -1228,7 +1228,7 @@
       {
         "name": "Riskia Sahlatun Nisa",
         "group": "TPQ Al-Hidayah",
-        "grade": "KELAS_3",
+        "grade": "KELAS_5",
         "gender": "P"
       },
       {
@@ -1817,7 +1817,7 @@
         "gender": "P"
       },
       {
-        "name": "Hanna Aulia Putri",
+        "name": "Hana Aulia Putri",
         "group": "TPQ Al-Hidayah",
         "grade": "TK_A",
         "gender": "P"
