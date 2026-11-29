@@ -399,7 +399,7 @@
       {
         "name": "Aisyah Nur Zahira",
         "group": "TPQ Miftahul Khoir",
-        "grade": "KELAS_3",
+        "grade": "KELAS_4",
         "gender": "P"
       },
       {
@@ -423,7 +423,7 @@
       {
         "name": "Fatkhan Tanju Huda",
         "group": "TPQ Miftahul Khoir",
-        "grade": "KELAS_3",
+        "grade": "KELAS_2",
         "gender": "L"
       },
       {
@@ -514,7 +514,7 @@
       {
         "name": "Hanum Khoirul Azzahra",
         "group": "TPQ Miftahul Khoir",
-        "grade": "KELAS_1",
+        "grade": "KELAS_2",
         "gender": "P"
       },
       {
@@ -550,7 +550,7 @@
       {
         "name": "Abimanyu Galih S",
         "group": "TPQ Miftahul Khoir",
-        "grade": "KELAS_1",
+        "grade": "KELAS_2",
         "gender": "L"
       },
       {
@@ -647,7 +647,7 @@
       {
         "name": "Azka Putri Febrilian",
         "group": "TPQ Miftahul Khoir",
-        "grade": "KELAS_1",
+        "grade": "KELAS_2",
         "gender": "P"
       },
       {
@@ -665,7 +665,7 @@
       {
         "name": "Pradipta Fahri Widiyanto",
         "group": "TPQ Miftahul Khoir",
-        "grade": "KELAS_1",
+        "grade": "KELAS_2",
         "gender": "L"
       },
       {
@@ -848,7 +848,7 @@
       {
         "name": "Sista Millanefisa Putri",
         "group": "TPQ Miftahul Khoir",
-        "grade": "KELAS_4",
+        "grade": "KELAS_3",
         "gender": "P"
       },
       {
@@ -961,7 +961,7 @@
       {
         "name": "Alika Nisa Febriana",
         "group": "TPQ Miftahul Khoir",
-        "grade": "KELAS_5",
+        "grade": "KELAS_6",
         "gender": "P"
       },
       {
@@ -1048,9 +1048,9 @@
         "gender": "L"
       },
       {
-        "name": "Muhammad Furqon Islahuddin",
+        "name": "M. Furqon Islahuddin",
         "group": "TPQ Miftahul Khoir",
-        "grade": "KELAS_3",
+        "grade": "KELAS_2",
         "gender": "L"
       },
       {
@@ -1139,7 +1139,7 @@
       {
         "name": "Alimah Nur Azizah",
         "group": "TPQ Miftahul Khoir",
-        "grade": "KELAS_3",
+        "grade": "KELAS_6",
         "gender": "P"
       },
       {
@@ -1210,7 +1210,7 @@
       {
         "name": "Annisa Mahira Triawarsa",
         "group": "TPQ Miftahul Khoir",
-        "grade": "KELAS_3",
+        "grade": "KELAS_6",
         "gender": "P"
       },
       {
@@ -1325,7 +1325,7 @@
       {
         "name": "Zulfa Malihatun Najwa",
         "group": "TPQ Miftahul Khoir",
-        "grade": "KELAS_5",
+        "grade": "KELAS_6",
         "gender": "P"
       },
       {
@@ -1343,7 +1343,7 @@
       {
         "name": "Habibah Khoirun Najwa",
         "group": "TPQ Miftahul Khoir",
-        "grade": "KELAS_5",
+        "grade": "KELAS_6",
         "gender": "P"
       },
       {
@@ -1904,7 +1904,7 @@
       {
         "name": "Digdaya Erlangga Ganesha Abiasih",
         "group": "TPQ Miftahul Khoir",
-        "grade": "KELAS_5",
+        "grade": "KELAS_4",
         "gender": "L"
       },
       {
@@ -1934,13 +1934,13 @@
       {
         "name": "Ozil Arsenaditya Lesmana",
         "group": "TPQ Miftahul Khoir",
-        "grade": "KELAS_5",
+        "grade": "KELAS_6",
         "gender": "L"
       },
       {
         "name": "Jasi Adnan Yuzarsif",
         "group": "TPQ Miftahul Khoir",
-        "grade": "KELAS_5",
+        "grade": "KELAS_6",
         "gender": "L"
       },
       {
@@ -2022,46 +2022,58 @@
             "name": "Umar Rosyid Setiawan"
           },
           {
-            "name": "Muhammad Furqon Islahuddin"
+            "name": "M. Furqon Islahuddin",
+            "grade": "KELAS_2"
           },
           {
-            "name": "Abimanyu Galih S"
+            "name": "Abimanyu Galih S",
+            "grade": "KELAS_2"
           },
           {
-            "name": "Fatkhan Tanju Huda"
+            "name": "Fatkhan Tanju Huda",
+            "grade": "KELAS_2"
           },
           {
             "name": "N. Fahira Salsabila Rahman"
           },
           {
-            "name": "Azka Putri Febrilian"
+            "name": "Azka Putri Febrilian",
+            "grade": "KELAS_2"
           },
           {
-            "name": "Hanum Khoirul Azzahra"
+            "name": "Hanum Khoirul Azzahra",
+            "grade": "KELAS_2"
           },
           {
-            "name": "Sista Millanefisa Putri"
+            "name": "Sista Millanefisa Putri",
+            "grade": "KELAS_3"
           },
           {
             "name": "Alfina Tiara Romadona"
           },
           {
-            "name": "Aisyah Nur Zahira"
+            "name": "Aisyah Nur Zahira",
+            "grade": "KELAS_4"
           },
           {
-            "name": "Alimah Nur Azizah"
+            "name": "Alimah Nur Azizah",
+            "grade": "KELAS_6"
           },
           {
-            "name": "Habibah Khoirun Najwa"
+            "name": "Habibah Khoirun Najwa",
+            "grade": "KELAS_6"
           },
           {
-            "name": "Zulfa Malihatun Najwa"
+            "name": "Zulfa Malihatun Najwa",
+            "grade": "KELAS_6"
           },
           {
-            "name": "Annisa Mahira Triawarsa"
+            "name": "Annisa Mahira Triawarsa",
+            "grade": "KELAS_6"
           },
           {
-            "name": "Alika Nisa Febriana"
+            "name": "Alika Nisa Febriana",
+            "grade": "KELAS_6"
           }
         ]
       },
