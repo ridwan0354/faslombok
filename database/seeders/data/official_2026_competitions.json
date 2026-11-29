@@ -71,9 +71,9 @@
         "gender": "P"
       },
       {
-        "name": "Fayola Mecca Kurniawan",
-        "group": "Cakranegara",
-        "grade": "TK_A",
+        "name": "Fayollah Mecca Kurniawan",
+        "group": "TPQ Nasrullah",
+        "grade": "TK_B",
         "gender": "P"
       },
       {
@@ -96,7 +96,7 @@
       },
       {
         "name": "Sheza Almahyra Hasanuddin",
-        "group": "Cakranegara",
+        "group": "TPQ Nasrullah",
         "grade": "TK_A",
         "gender": "P"
       },
@@ -126,8 +126,8 @@
       },
       {
         "name": "Azka Maudya Qolbi",
-        "group": "Cakranegara",
-        "grade": "TK_A",
+        "group": "TPQ Nasrullah",
+        "grade": "PAUD",
         "gender": "P"
       }
     ]
@@ -193,7 +193,7 @@
       },
       {
         "name": "Ahmad Algory Arfandi",
-        "group": "Cakranegara",
+        "group": "TPQ Nasrullah",
         "grade": "KELAS_1",
         "gender": "L"
       },
@@ -235,7 +235,7 @@
       },
       {
         "name": "Nauren Alesya Putri",
-        "group": "Cakranegara",
+        "group": "TPQ Nasrullah",
         "grade": "KELAS_1",
         "gender": "P"
       },
@@ -277,8 +277,8 @@
       },
       {
         "name": "Azraf Ghozi Alfarizi",
-        "group": "Cakranegara",
-        "grade": "KELAS_1",
+        "group": "TPQ Nasrullah",
+        "grade": "KELAS_2",
         "gender": "L"
       },
       {
@@ -356,7 +356,7 @@
     "participants": [
       {
         "name": "Raina Salbila Jannah",
-        "group": "Cakranegara",
+        "group": "TPQ Nasrullah",
         "grade": "KELAS_3",
         "gender": "P"
       },
@@ -561,8 +561,8 @@
       },
       {
         "name": "Prigel Azkia Kurniawan",
-        "group": "Cakranegara",
-        "grade": "KELAS_1",
+        "group": "TPQ Nasrullah",
+        "grade": "KELAS_2",
         "gender": "P"
       },
       {
@@ -658,8 +658,8 @@
       },
       {
         "name": "Ismail Alfarizi",
-        "group": "Cakranegara",
-        "grade": "KELAS_1",
+        "group": "TPQ Nasrullah",
+        "grade": "KELAS_2",
         "gender": "L"
       },
       {
@@ -688,8 +688,8 @@
       },
       {
         "name": "Aslam Athabarani",
-        "group": "Cakranegara",
-        "grade": "KELAS_1",
+        "group": "TPQ Nasrullah",
+        "grade": "TK_B",
         "gender": "L"
       }
     ]
@@ -941,9 +941,9 @@
     ],
     "participants": [
       {
-        "name": "Radhitya Sigit Pratama",
-        "group": "Cakranegara",
-        "grade": "KELAS_5",
+        "name": "Raditya Sigit Pratama",
+        "group": "TPQ Nasrullah",
+        "grade": "KELAS_6",
         "gender": "L"
       },
       {
@@ -972,8 +972,8 @@
       },
       {
         "name": "Fadli Syahidun",
-        "group": "Cakranegara",
-        "grade": "KELAS_5",
+        "group": "TPQ Nasrullah",
+        "grade": "KELAS_6",
         "gender": "L"
       },
       {
@@ -1073,8 +1073,8 @@
       },
       {
         "name": "Bilal Zahri Al Baihaqi",
-        "group": "Cakranegara",
-        "grade": "KELAS_3",
+        "group": "TPQ Nasrullah",
+        "grade": "KELAS_6",
         "gender": "L"
       }
     ]
@@ -1244,9 +1244,9 @@
         "gender": "P"
       },
       {
-        "name": "Zahwa Haura Ramdhani",
-        "group": "Cakranegara",
-        "grade": "KELAS_3",
+        "name": "Zahwa Haura",
+        "group": "TPQ Nasrullah",
+        "grade": "KELAS_6",
         "gender": "P"
       },
       {
@@ -1311,9 +1311,9 @@
     ],
     "participants": [
       {
-        "name": "Muhammad Arjuna Apriyansyah",
-        "group": "Cakranegara",
-        "grade": "KELAS_5",
+        "name": "Muhammad Arjuna",
+        "group": "TPQ Nasrullah",
+        "grade": "KELAS_6",
         "gender": "L"
       },
       {
@@ -1794,14 +1794,14 @@
       },
       {
         "name": "Lintang Zanzabila",
-        "group": "Cakranegara",
-        "grade": "TK_A",
+        "group": "TPQ Nasrullah",
+        "grade": "KELAS_4",
         "gender": "P"
       },
       {
         "name": "Atharazka Sigit Ramadhan",
-        "group": "Cakranegara",
-        "grade": "TK_A",
+        "group": "TPQ Nasrullah",
+        "grade": "PAUD",
         "gender": "L"
       },
       {
@@ -1872,9 +1872,9 @@
     ],
     "participants": [
       {
-        "name": "Amira Khanza Rosyida",
-        "group": "Cakranegara",
-        "grade": "KELAS_5",
+        "name": "Amira Khanza",
+        "group": "TPQ Nasrullah",
+        "grade": "KELAS_6",
         "gender": "P"
       },
       {
@@ -2286,7 +2286,7 @@
       {
         "team_code": "TIM-YEL-08",
         "name": "Tim Yel-Yel Cakranegara",
-        "group": "Cakranegara",
+        "group": "TPQ Nasrullah",
         "members": []
       },
       {

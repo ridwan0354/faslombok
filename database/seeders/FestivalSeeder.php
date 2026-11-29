@@ -111,7 +111,7 @@ class FestivalSeeder extends Seeder
             ['name' => 'Sandik', 'code' => 'SDK'],
             ['name' => 'Pagutan', 'code' => 'PGT'],
             ['name' => 'Prumnas', 'code' => 'PRM'],
-            ['name' => 'Cakranegara', 'code' => 'CKR'],
+            ['name' => 'TPQ Nasrullah', 'code' => 'CKR'],
             ['name' => 'Narmada', 'code' => 'NRM'],
             ['name' => 'Selong', 'code' => 'SLG'],
             ['name' => 'Praya', 'code' => 'PRY'],

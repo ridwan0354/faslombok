@@ -329,7 +329,7 @@ class FestivalSystemTest extends TestCase
 
         $zaidan = Participant::where('name', 'Zaidan Al-Ayyubi')->first();
         $this->assertNotNull($zaidan);
-        $this->assertEquals('Cakranegara', $zaidan->group->name);
+        $this->assertEquals('TPQ Nasrullah', $zaidan->group->name);
         $this->assertNotNull($zaidan->qrToken);
         $this->assertNotEmpty($zaidan->entries);
     }

@@ -95,7 +95,9 @@ class ImportExportService
                 // Normalize common aliases for groups
                 $groupKey = strtolower($groupName);
                 $groupAliases = [
-                    'cakra' => 'cakranegara',
+                    'cakra' => 'tpq nasrullah',
+                    'cakranegara' => 'tpq nasrullah',
+                    'nasrullah' => 'tpq nasrullah',
                     'perumnas' => 'prumnas',
                     'perum' => 'prumnas',
                 ];
