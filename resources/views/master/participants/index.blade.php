@@ -87,7 +87,7 @@
             <a href="{{ route('master.participants.export', request()->only(['search', 'group_id', 'competition_id', 'eligibility'])) }}"
                class="px-3.5 py-2.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-900 font-bold text-xs transition-colors shadow-xs flex items-center space-x-1.5">
                 <svg class="w-4 h-4 text-emerald-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
-                <span>Download Data (CSV)</span>
+                <span>Download Data (PDF)</span>
             </a>
             <button @click="showImportModal = true"
                     class="px-3.5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs transition-colors flex items-center space-x-1.5">
@@ -124,7 +124,7 @@
                 </a>
                 <a href="{{ route('master.participants.export', ['eligibility' => 'mismatch']) }}"
                    class="px-3 py-1.5 rounded-xl bg-white hover:bg-rose-100 text-rose-800 border border-rose-300 font-bold text-xs transition-colors">
-                    Download Tidak Sesuai (CSV)
+                    Download Tidak Sesuai (PDF)
                 </a>
             </div>
         </div>

@@ -45,7 +45,7 @@ Route::prefix('master')->name('master.')->middleware(['master'])->group(function
 
     // Participants & Teams
     Route::get('/peserta', [MasterController::class, 'participants'])->name('participants');
-    Route::get('/peserta/export', [MasterController::class, 'exportParticipantsCsv'])->name('participants.export');
+    Route::get('/peserta/export', [MasterController::class, 'exportParticipantsPdf'])->name('participants.export');
     Route::post('/peserta', [MasterController::class, 'storeParticipant'])->name('participants.store');
     Route::put('/peserta/{participant}', [MasterController::class, 'updateParticipant'])->name('participants.update');
     Route::delete('/peserta/{participant}', [MasterController::class, 'destroyParticipant'])->name('participants.destroy');

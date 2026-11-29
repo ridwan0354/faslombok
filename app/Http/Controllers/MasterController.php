@@ -462,59 +462,48 @@ class MasterController extends Controller
         ));
     }
 
-    public function exportParticipantsCsv(Request $request)
+    public function exportParticipantsPdf(Request $request)
     {
+        @ini_set('memory_limit', '256M');
+
         $event = Event::where('status', 'active')->first() ?? Event::latest()->first();
         $participants = $this->filteredParticipantsCollection($request, $event);
 
-        $filename = 'Data_Peserta_FAS_Lombok_' . now()->format('Ymd_His') . '.csv';
-        $headers = [
-            'Content-Type' => 'text/csv; charset=UTF-8',
-            'Content-Disposition' => "attachment; filename=\"{$filename}\"",
-        ];
+        $eligibleCount = $participants->filter(fn($p) => $p->eligibility['status'] === 'eligible')->count();
+        $mismatchCount = $participants->filter(fn($p) => $p->eligibility['status'] === 'mismatch')->count();
+        $emptyCount = $participants->filter(fn($p) => $p->eligibility['status'] === 'empty')->count();
 
-        $callback = function () use ($participants) {
-            $handle = fopen('php://output', 'w');
-            // UTF-8 BOM for clean Excel rendering
-            fwrite($handle, "\xEF\xBB\xBF");
-            fputcsv($handle, [
-                'No',
-                'Kode Peserta',
-                'Nama Peserta',
-                'L/P',
-                'Kelompok / TPQ',
-                'Kelas',
-                'Cabang Lomba',
-                'Status Kesesuaian',
-                'Keterangan',
-                'Status QR',
-            ]);
+        $filterParts = [];
+        if ($request->filled('group_id')) {
+            $grp = Group::find($request->input('group_id'));
+            if ($grp) $filterParts[] = 'Kelompok: ' . $grp->name;
+        }
+        if ($request->filled('competition_id')) {
+            $comp = Competition::find($request->input('competition_id'));
+            if ($comp) $filterParts[] = 'Lomba: ' . $comp->name;
+        }
+        if ($request->input('eligibility') === 'mismatch') {
+            $filterParts[] = 'Status: Tidak Sesuai';
+        } elseif ($request->input('eligibility') === 'eligible') {
+            $filterParts[] = 'Status: Lolos / Sesuai';
+        }
+        if ($request->filled('search')) {
+            $filterParts[] = 'Cari: "' . $request->input('search') . '"';
+        }
+        $filterSummary = implode(' | ', $filterParts);
 
-            $no = 1;
-            foreach ($participants as $p) {
-                $compNames = $p->entries->toBase()->map(fn($e) => $e->competition?->name)->filter()
-                    ->merge($p->teams->toBase()->map(fn($t) => $t->competition ? ($t->competition->name . ' (Tim)') : null)->filter())
-                    ->values()
-                    ->join(', ');
+        $pdf = \Barryvdh\DomPDF\Facade\Pdf::loadView('master.participants.pdf', compact(
+            'event',
+            'participants',
+            'eligibleCount',
+            'mismatchCount',
+            'emptyCount',
+            'filterSummary'
+        ))->setPaper('a4', 'landscape');
 
-                fputcsv($handle, [
-                    $no++,
-                    $p->participant_code,
-                    $p->name,
-                    $p->gender,
-                    $p->group ? $p->group->name : '-',
-                    $p->gradeLevel ? $p->gradeLevel->name : '-',
-                    $compNames !== '' ? $compNames : 'Belum ada lomba',
-                    $p->eligibility['label'],
-                    $p->eligibility['keterangan'],
-                    ($p->qrToken && $p->qrToken->isValid()) ? 'Aktif' : 'Nonaktif',
-                ]);
-            }
+        $filename = 'Data_Peserta_FAS_Lombok_' . now()->format('Ymd_His') . '.pdf';
 
-            fclose($handle);
-        };
-
-        return response()->stream($callback, 200, $headers);
+        return $pdf->download($filename);
     }
 
     public function storeParticipant(Request $request)
