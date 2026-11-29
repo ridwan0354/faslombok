@@ -67,7 +67,7 @@
       {
         "name": "Assiyfa Ainul Qolby",
         "group": "TPQ Baiturrahman",
-        "grade": "TK_A",
+        "grade": "TK_B",
         "gender": "P"
       },
       {
@@ -91,7 +91,7 @@
       {
         "name": "Giandra Saheel Arnafa",
         "group": "TPQ Baiturrahman",
-        "grade": "TK_A",
+        "grade": "TK_B",
         "gender": "L"
       },
       {
@@ -206,7 +206,7 @@
       {
         "name": "Jenahara Kheswari Hibatillah",
         "group": "TPQ Baiturrahman",
-        "grade": "KELAS_1",
+        "grade": "KELAS_2",
         "gender": "P"
       },
       {
@@ -242,7 +242,7 @@
       {
         "name": "Aisya Putri Melati",
         "group": "TPQ Baiturrahman",
-        "grade": "KELAS_1",
+        "grade": "KELAS_2",
         "gender": "P"
       },
       {
@@ -393,7 +393,7 @@
       {
         "name": "Nisa Adibah Shakila",
         "group": "TPQ Baiturrahman",
-        "grade": "KELAS_3",
+        "grade": "KELAS_4",
         "gender": "P"
       },
       {
@@ -502,7 +502,7 @@
       {
         "name": "Baiq Aiza Fariza",
         "group": "TPQ Baiturrahman",
-        "grade": "KELAS_1",
+        "grade": "KELAS_2",
         "gender": "P"
       },
       {
@@ -520,7 +520,7 @@
       {
         "name": "Kanza Forta Hayatul Hikam",
         "group": "TPQ Baiturrahman",
-        "grade": "KELAS_1",
+        "grade": "KELAS_2",
         "gender": "P"
       },
       {
@@ -683,7 +683,7 @@
       {
         "name": "Hanania Aira Azzahwa",
         "group": "TPQ Baiturrahman",
-        "grade": "KELAS_1",
+        "grade": "KELAS_2",
         "gender": "P"
       },
       {
@@ -866,7 +866,7 @@
       {
         "name": "Maryam Karimah",
         "group": "TPQ Baiturrahman",
-        "grade": "KELAS_4",
+        "grade": "KELAS_5",
         "gender": "P"
       },
       {
@@ -884,7 +884,7 @@
       {
         "name": "Keynara Jasmine Sabilarosyad",
         "group": "TPQ Baiturrahman",
-        "grade": "KELAS_4",
+        "grade": "KELAS_5",
         "gender": "P"
       }
     ]
@@ -947,7 +947,7 @@
         "gender": "L"
       },
       {
-        "name": "Fara Devana Sobron Jamilah",
+        "name": "Fara Devana Sob’ron Jameela",
         "group": "TPQ Baiturrahman",
         "grade": "KELAS_5",
         "gender": "P"
@@ -1068,7 +1068,7 @@
       {
         "name": "Muhammad Alif Azhari",
         "group": "TPQ Baiturrahman",
-        "grade": "KELAS_3",
+        "grade": "KELAS_5",
         "gender": "L"
       },
       {
@@ -1133,7 +1133,7 @@
       {
         "name": "Lion Hafes Rosidy",
         "group": "TPQ Baiturrahman",
-        "grade": "KELAS_3",
+        "grade": "KELAS_6",
         "gender": "L"
       },
       {
@@ -1240,7 +1240,7 @@
       {
         "name": "Baiq Reihana Aulia",
         "group": "TPQ Baiturrahman",
-        "grade": "KELAS_3",
+        "grade": "KELAS_4",
         "gender": "P"
       },
       {
@@ -1258,7 +1258,7 @@
       {
         "name": "Kanaya Zareen Ayudia",
         "group": "TPQ Baiturrahman",
-        "grade": "KELAS_3",
+        "grade": "KELAS_2",
         "gender": "P"
       }
     ]
@@ -1317,9 +1317,9 @@
         "gender": "L"
       },
       {
-        "name": "Rumaisha Kanza Kharira",
+        "name": "Maisha Kanza Kharira",
         "group": "TPQ Baiturrahman",
-        "grade": "KELAS_5",
+        "grade": "KELAS_4",
         "gender": "P"
       },
       {
@@ -1405,13 +1405,13 @@
       {
         "name": "Arsyla Husna Putri Melati",
         "group": "TPQ Baiturrahman",
-        "grade": "TK_A",
+        "grade": "TK_B",
         "gender": "P"
       },
       {
         "name": "Mecca Azzahra Queensha Bella",
         "group": "TPQ Baiturrahman",
-        "grade": "TK_A",
+        "grade": "TK_B",
         "gender": "P"
       },
       {
@@ -1423,7 +1423,7 @@
       {
         "name": "Maryam Aleeta Alexandria",
         "group": "TPQ Baiturrahman",
-        "grade": "TK_A",
+        "grade": "TK_B",
         "gender": "P"
       },
       {
@@ -1441,13 +1441,13 @@
       {
         "name": "Davin Syawal Alfarezy",
         "group": "TPQ Baiturrahman",
-        "grade": "TK_A",
+        "grade": "TK_B",
         "gender": "L"
       },
       {
         "name": "Jericho Ahmad Abdillah",
         "group": "TPQ Baiturrahman",
-        "grade": "TK_A",
+        "grade": "TK_B",
         "gender": "L"
       },
       {
@@ -1459,7 +1459,7 @@
       {
         "name": "Aliyya Az Zahra",
         "group": "TPQ Baiturrahman",
-        "grade": "TK_A",
+        "grade": "TK_B",
         "gender": "P"
       },
       {
@@ -1483,7 +1483,7 @@
       {
         "name": "Fataya Maryam",
         "group": "TPQ Baiturrahman",
-        "grade": "TK_A",
+        "grade": "TK_B",
         "gender": "P"
       },
       {
@@ -1880,7 +1880,7 @@
       {
         "name": "Dirgam Al Haidar",
         "group": "TPQ Baiturrahman",
-        "grade": "KELAS_5",
+        "grade": "KELAS_6",
         "gender": "L"
       },
       {
@@ -2281,53 +2281,66 @@
         "group": "TPQ Baiturrahman",
         "members": [
           {
-            "name": "Lion Hafes Rosidy"
+            "name": "Lion Hafes Rosidy",
+            "grade": "KELAS_6"
           },
           {
-            "name": "Dirgam Al Haidar"
+            "name": "Dirgam Al Haidar",
+            "grade": "KELAS_6"
           },
           {
-            "name": "Fara Devana Sobron Jamilah"
+            "name": "Fara Devana Sob’ron Jameela",
+            "grade": "KELAS_5"
           },
           {
-            "name": "Rumaisha Kanza Kharira"
+            "name": "Maisha Kanza Kharira",
+            "grade": "KELAS_4"
           },
           {
             "name": "Muhammad Anas Abdul Rahman",
-            "grade": "KELAS_1",
+            "grade": "KELAS_4",
             "gender": "L"
           },
           {
-            "name": "Baiq Aiza Fariza"
+            "name": "Baiq Aiza Fariza",
+            "grade": "KELAS_2"
           },
           {
-            "name": "Kanaya Zareen Ayudia"
+            "name": "Kanaya Zareen Ayudia",
+            "grade": "KELAS_2"
           },
           {
-            "name": "Kanza Forta Hayatul Hikam"
+            "name": "Kanza Forta Hayatul Hikam",
+            "grade": "KELAS_2"
           },
           {
-            "name": "Nisa Adibah Shakila"
+            "name": "Nisa Adibah Shakila",
+            "grade": "KELAS_4"
           },
           {
             "name": "Az Zakir Putra Sasaka Rinjani",
-            "grade": "KELAS_1",
+            "grade": "KELAS_2",
             "gender": "L"
           },
           {
-            "name": "Harumi Senja Yafsakhillah"
+            "name": "Harumi Senja Yafsakhillah",
+            "grade": "KELAS_3"
           },
           {
-            "name": "Maryam Najma Yumaira Hawa"
+            "name": "Maryam Najma Yumaira Hawa",
+            "grade": "KELAS_3"
           },
           {
-            "name": "Keynara Jasmine Sabilarosyad"
+            "name": "Keynara Jasmine Sabilarosyad",
+            "grade": "KELAS_5"
           },
           {
-            "name": "Jenahara Kheswari Hibatillah"
+            "name": "Jenahara Kheswari Hibatillah",
+            "grade": "KELAS_2"
           },
           {
-            "name": "Maryam Karimah"
+            "name": "Maryam Karimah",
+            "grade": "KELAS_5"
           }
         ]
       },
