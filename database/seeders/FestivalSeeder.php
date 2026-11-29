@@ -107,14 +107,14 @@ class FestivalSeeder extends Seeder
         // 4. Groups / Kelompok / TPQ (9 official groups)
         $groupsData = [
             ['name' => 'Ampenan', 'code' => 'AMP'],
-            ['name' => 'Mataram', 'code' => 'MTR'],
-            ['name' => 'Sandik', 'code' => 'SDK'],
+            ['name' => 'TPQ Darrul Ilmi', 'code' => 'MTR'],
+            ['name' => 'TPQ Baiturrahman', 'code' => 'SDK'],
             ['name' => 'Pagutan', 'code' => 'PGT'],
             ['name' => 'Prumnas', 'code' => 'PRM'],
             ['name' => 'TPQ Nasrullah', 'code' => 'CKR'],
-            ['name' => 'Narmada', 'code' => 'NRM'],
-            ['name' => 'Selong', 'code' => 'SLG'],
-            ['name' => 'Praya', 'code' => 'PRY'],
+            ['name' => 'TPQ Al-Hidayah', 'code' => 'NRM'],
+            ['name' => 'TPQ Miftahul Khoir', 'code' => 'SLG'],
+            ['name' => 'TPQ Waker Cahaya Insani', 'code' => 'PRY'],
         ];
 
         $groupsMap = [];

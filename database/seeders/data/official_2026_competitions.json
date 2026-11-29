@@ -48,25 +48,25 @@
     "participants": [
       {
         "name": "Nirmala Nur Hafidzah",
-        "group": "Praya",
+        "group": "TPQ Waker Cahaya Insani",
         "grade": "TK_A",
         "gender": "P"
       },
       {
         "name": "Utari Hamida Hariyanti",
-        "group": "Mataram",
+        "group": "TPQ Darrul Ilmi",
         "grade": "TK_A",
         "gender": "P"
       },
       {
         "name": "Pusaka Khoirul Asadulloh",
-        "group": "Selong",
+        "group": "TPQ Miftahul Khoir",
         "grade": "TK_A",
         "gender": "L"
       },
       {
         "name": "Assiyfa Ainul Qolby",
-        "group": "Sandik",
+        "group": "TPQ Baiturrahman",
         "grade": "TK_A",
         "gender": "P"
       },
@@ -78,19 +78,19 @@
       },
       {
         "name": "Muhammad Bilal Firdaus",
-        "group": "Praya",
+        "group": "TPQ Waker Cahaya Insani",
         "grade": "TK_A",
         "gender": "L"
       },
       {
         "name": "Huwaida Zahia Sakhi",
-        "group": "Selong",
+        "group": "TPQ Miftahul Khoir",
         "grade": "TK_A",
         "gender": "P"
       },
       {
         "name": "Giandra Saheel Arnafa",
-        "group": "Sandik",
+        "group": "TPQ Baiturrahman",
         "grade": "TK_A",
         "gender": "L"
       },
@@ -102,13 +102,13 @@
       },
       {
         "name": "Alvian Rafansa Suryadi",
-        "group": "Praya",
+        "group": "TPQ Waker Cahaya Insani",
         "grade": "TK_A",
         "gender": "L"
       },
       {
         "name": "Nandhira Putri Azulfa",
-        "group": "Selong",
+        "group": "TPQ Miftahul Khoir",
         "grade": "TK_A",
         "gender": "P"
       },
@@ -120,7 +120,7 @@
       },
       {
         "name": "Ayra Hafshah Mahabbah",
-        "group": "Sandik",
+        "group": "TPQ Baiturrahman",
         "grade": "TK_A",
         "gender": "P"
       },
@@ -181,13 +181,13 @@
     "participants": [
       {
         "name": "Umar Rosyid Setiawan",
-        "group": "Selong",
+        "group": "TPQ Miftahul Khoir",
         "grade": "KELAS_1",
         "gender": "L"
       },
       {
         "name": "Lalu Rahadean (Partisipan)",
-        "group": "Praya",
+        "group": "TPQ Waker Cahaya Insani",
         "grade": "KELAS_1",
         "gender": "L"
       },
@@ -199,25 +199,25 @@
       },
       {
         "name": "Chelyn Afreen Althafia",
-        "group": "Mataram",
+        "group": "TPQ Darrul Ilmi",
         "grade": "KELAS_1",
         "gender": "P"
       },
       {
         "name": "Jenahara Kheswari Hibatillah",
-        "group": "Sandik",
+        "group": "TPQ Baiturrahman",
         "grade": "KELAS_1",
         "gender": "P"
       },
       {
         "name": "Aimar Benzema",
-        "group": "Narmada",
+        "group": "TPQ Al-Hidayah",
         "grade": "KELAS_1",
         "gender": "L"
       },
       {
         "name": "N. Fahira Salsabila Rahman",
-        "group": "Selong",
+        "group": "TPQ Miftahul Khoir",
         "grade": "KELAS_1",
         "gender": "P"
       },
@@ -229,7 +229,7 @@
       },
       {
         "name": "Baiq Halwa",
-        "group": "Praya",
+        "group": "TPQ Waker Cahaya Insani",
         "grade": "KELAS_1",
         "gender": "P"
       },
@@ -241,7 +241,7 @@
       },
       {
         "name": "Aisya Putri Melati",
-        "group": "Sandik",
+        "group": "TPQ Baiturrahman",
         "grade": "KELAS_1",
         "gender": "P"
       },
@@ -253,13 +253,13 @@
       },
       {
         "name": "Fadila Nurrohmah",
-        "group": "Praya",
+        "group": "TPQ Waker Cahaya Insani",
         "grade": "KELAS_1",
         "gender": "P"
       },
       {
         "name": "Aria Saputra",
-        "group": "Narmada",
+        "group": "TPQ Al-Hidayah",
         "grade": "KELAS_1",
         "gender": "L"
       },
@@ -271,7 +271,7 @@
       },
       {
         "name": "Putra Saba Maulana Rinjani",
-        "group": "Sandik",
+        "group": "TPQ Baiturrahman",
         "grade": "KELAS_1",
         "gender": "L"
       },
@@ -283,7 +283,7 @@
       },
       {
         "name": "Haliza Zakkiya Putri",
-        "group": "Narmada",
+        "group": "TPQ Al-Hidayah",
         "grade": "KELAS_1",
         "gender": "P"
       },
@@ -301,7 +301,7 @@
       },
       {
         "name": "Vina Aprilia Putri",
-        "group": "Praya",
+        "group": "TPQ Waker Cahaya Insani",
         "grade": "KELAS_1",
         "gender": "P"
       }
@@ -362,7 +362,7 @@
       },
       {
         "name": "Harumi Senja Yafsakhillah",
-        "group": "Sandik",
+        "group": "TPQ Baiturrahman",
         "grade": "KELAS_3",
         "gender": "P"
       },
@@ -374,7 +374,7 @@
       },
       {
         "name": "Muhammad Risky Akvin",
-        "group": "Praya",
+        "group": "TPQ Waker Cahaya Insani",
         "grade": "KELAS_3",
         "gender": "L"
       },
@@ -392,25 +392,25 @@
       },
       {
         "name": "Nisa Adibah Shakila",
-        "group": "Sandik",
+        "group": "TPQ Baiturrahman",
         "grade": "KELAS_3",
         "gender": "P"
       },
       {
         "name": "Aisyah Nur Zahira",
-        "group": "Selong",
+        "group": "TPQ Miftahul Khoir",
         "grade": "KELAS_3",
         "gender": "P"
       },
       {
         "name": "Sabila Rahma Aqnia",
-        "group": "Mataram",
+        "group": "TPQ Darrul Ilmi",
         "grade": "KELAS_3",
         "gender": "P"
       },
       {
         "name": "Sahrul Huda",
-        "group": "Praya",
+        "group": "TPQ Waker Cahaya Insani",
         "grade": "KELAS_3",
         "gender": "L"
       },
@@ -422,7 +422,7 @@
       },
       {
         "name": "Fatkhan Tanju Huda",
-        "group": "Selong",
+        "group": "TPQ Miftahul Khoir",
         "grade": "KELAS_3",
         "gender": "L"
       },
@@ -434,7 +434,7 @@
       },
       {
         "name": "Helena Putri",
-        "group": "Narmada",
+        "group": "TPQ Al-Hidayah",
         "grade": "KELAS_3",
         "gender": "P"
       }
@@ -489,19 +489,19 @@
     "participants": [
       {
         "name": "Nadhira Alfathunisa",
-        "group": "Praya",
+        "group": "TPQ Waker Cahaya Insani",
         "grade": "KELAS_1",
         "gender": "P"
       },
       {
         "name": "Fathan Izza Mahendra",
-        "group": "Mataram",
+        "group": "TPQ Darrul Ilmi",
         "grade": "KELAS_1",
         "gender": "L"
       },
       {
         "name": "Baiq Aiza Fariza",
-        "group": "Sandik",
+        "group": "TPQ Baiturrahman",
         "grade": "KELAS_1",
         "gender": "P"
       },
@@ -513,25 +513,25 @@
       },
       {
         "name": "Hanum Khoirul Azzahra",
-        "group": "Selong",
+        "group": "TPQ Miftahul Khoir",
         "grade": "KELAS_1",
         "gender": "P"
       },
       {
         "name": "Kanza Forta Hayatul Hikam",
-        "group": "Sandik",
+        "group": "TPQ Baiturrahman",
         "grade": "KELAS_1",
         "gender": "P"
       },
       {
         "name": "Hafizh Radeva Alfjr",
-        "group": "Praya",
+        "group": "TPQ Waker Cahaya Insani",
         "grade": "KELAS_1",
         "gender": "L"
       },
       {
         "name": "Azzura Vania Azizia",
-        "group": "Mataram",
+        "group": "TPQ Darrul Ilmi",
         "grade": "KELAS_1",
         "gender": "P"
       },
@@ -543,19 +543,19 @@
       },
       {
         "name": "Baiq Kiara Anadhita Aslam",
-        "group": "Sandik",
+        "group": "TPQ Baiturrahman",
         "grade": "KELAS_1",
         "gender": "L"
       },
       {
         "name": "Abimanyu Galih S",
-        "group": "Selong",
+        "group": "TPQ Miftahul Khoir",
         "grade": "KELAS_1",
         "gender": "L"
       },
       {
         "name": "Hanifa Naurotul Azizah",
-        "group": "Praya",
+        "group": "TPQ Waker Cahaya Insani",
         "grade": "KELAS_1",
         "gender": "P"
       },
@@ -567,7 +567,7 @@
       },
       {
         "name": "Sulthon Khasani",
-        "group": "Narmada",
+        "group": "TPQ Al-Hidayah",
         "grade": "KELAS_1",
         "gender": "L"
       }
@@ -622,13 +622,13 @@
     "participants": [
       {
         "name": "Cendayam Maharani",
-        "group": "Mataram",
+        "group": "TPQ Darrul Ilmi",
         "grade": "KELAS_1",
         "gender": "P"
       },
       {
         "name": "Ammar Zaydan Al Haqi",
-        "group": "Praya",
+        "group": "TPQ Waker Cahaya Insani",
         "grade": "KELAS_1",
         "gender": "L"
       },
@@ -640,19 +640,19 @@
       },
       {
         "name": "Mikaila Shofia Mahira",
-        "group": "Sandik",
+        "group": "TPQ Baiturrahman",
         "grade": "KELAS_1",
         "gender": "P"
       },
       {
         "name": "Azka Putri Febrilian",
-        "group": "Selong",
+        "group": "TPQ Miftahul Khoir",
         "grade": "KELAS_1",
         "gender": "P"
       },
       {
         "name": "Rinjani Rama Aprilio Sya’ban",
-        "group": "Sandik",
+        "group": "TPQ Baiturrahman",
         "grade": "KELAS_1",
         "gender": "L"
       },
@@ -664,13 +664,13 @@
       },
       {
         "name": "Pradipta Fahri Widiyanto",
-        "group": "Selong",
+        "group": "TPQ Miftahul Khoir",
         "grade": "KELAS_1",
         "gender": "L"
       },
       {
         "name": "Eliza Permata",
-        "group": "Praya",
+        "group": "TPQ Waker Cahaya Insani",
         "grade": "KELAS_1",
         "gender": "P"
       },
@@ -682,7 +682,7 @@
       },
       {
         "name": "Hanania Aira Azzahwa",
-        "group": "Sandik",
+        "group": "TPQ Baiturrahman",
         "grade": "KELAS_1",
         "gender": "P"
       },
@@ -767,13 +767,13 @@
       },
       {
         "name": "Maryam Najma Yumaira Hawa",
-        "group": "Sandik",
+        "group": "TPQ Baiturrahman",
         "grade": "KELAS_3",
         "gender": "P"
       },
       {
         "name": "Bhara Abizar Alfarizqi",
-        "group": "Mataram",
+        "group": "TPQ Darrul Ilmi",
         "grade": "KELAS_3",
         "gender": "L"
       },
@@ -835,7 +835,7 @@
     "participants": [
       {
         "name": "Rohil Aulia Husna",
-        "group": "Praya",
+        "group": "TPQ Waker Cahaya Insani",
         "grade": "KELAS_4",
         "gender": "P"
       },
@@ -847,43 +847,43 @@
       },
       {
         "name": "Sista Millanefisa Putri",
-        "group": "Selong",
+        "group": "TPQ Miftahul Khoir",
         "grade": "KELAS_4",
         "gender": "P"
       },
       {
         "name": "Ashalina Rahma Rumaiza",
-        "group": "Mataram",
+        "group": "TPQ Darrul Ilmi",
         "grade": "KELAS_4",
         "gender": "P"
       },
       {
         "name": "Dita Yutina Zulfa",
-        "group": "Praya",
+        "group": "TPQ Waker Cahaya Insani",
         "grade": "KELAS_4",
         "gender": "P"
       },
       {
         "name": "Maryam Karimah",
-        "group": "Sandik",
+        "group": "TPQ Baiturrahman",
         "grade": "KELAS_4",
         "gender": "P"
       },
       {
         "name": "Alfina Tiara Romadona",
-        "group": "Selong",
+        "group": "TPQ Miftahul Khoir",
         "grade": "KELAS_4",
         "gender": "P"
       },
       {
         "name": "Diva Julianda",
-        "group": "Praya",
+        "group": "TPQ Waker Cahaya Insani",
         "grade": "KELAS_4",
         "gender": "P"
       },
       {
         "name": "Keynara Jasmine Sabilarosyad",
-        "group": "Sandik",
+        "group": "TPQ Baiturrahman",
         "grade": "KELAS_4",
         "gender": "P"
       }
@@ -948,7 +948,7 @@
       },
       {
         "name": "Fara Devana Sobron Jamilah",
-        "group": "Sandik",
+        "group": "TPQ Baiturrahman",
         "grade": "KELAS_5",
         "gender": "P"
       },
@@ -960,13 +960,13 @@
       },
       {
         "name": "Alika Nisa Febriana",
-        "group": "Selong",
+        "group": "TPQ Miftahul Khoir",
         "grade": "KELAS_5",
         "gender": "P"
       },
       {
         "name": "Bunga Rojabia",
-        "group": "Mataram",
+        "group": "TPQ Darrul Ilmi",
         "grade": "KELAS_5",
         "gender": "P"
       },
@@ -978,7 +978,7 @@
       },
       {
         "name": "Athallah Hamizan",
-        "group": "Praya",
+        "group": "TPQ Waker Cahaya Insani",
         "grade": "KELAS_5",
         "gender": "L"
       }
@@ -1037,19 +1037,19 @@
     "participants": [
       {
         "name": "Ahmad Shifaurijal",
-        "group": "Praya",
+        "group": "TPQ Waker Cahaya Insani",
         "grade": "KELAS_3",
         "gender": "L"
       },
       {
         "name": "Habib Abdurrahman",
-        "group": "Mataram",
+        "group": "TPQ Darrul Ilmi",
         "grade": "KELAS_3",
         "gender": "L"
       },
       {
         "name": "Muhammad Furqon Islahuddin",
-        "group": "Selong",
+        "group": "TPQ Miftahul Khoir",
         "grade": "KELAS_3",
         "gender": "L"
       },
@@ -1067,7 +1067,7 @@
       },
       {
         "name": "Muhammad Alif Azhari",
-        "group": "Sandik",
+        "group": "TPQ Baiturrahman",
         "grade": "KELAS_3",
         "gender": "L"
       },
@@ -1132,19 +1132,19 @@
     "participants": [
       {
         "name": "Lion Hafes Rosidy",
-        "group": "Sandik",
+        "group": "TPQ Baiturrahman",
         "grade": "KELAS_3",
         "gender": "L"
       },
       {
         "name": "Alimah Nur Azizah",
-        "group": "Selong",
+        "group": "TPQ Miftahul Khoir",
         "grade": "KELAS_3",
         "gender": "P"
       },
       {
         "name": "Dean Afsheen Myesha",
-        "group": "Mataram",
+        "group": "TPQ Darrul Ilmi",
         "grade": "KELAS_3",
         "gender": "P"
       }
@@ -1203,13 +1203,13 @@
     "participants": [
       {
         "name": "Alesha Azzahra Alfathunnisa",
-        "group": "Mataram",
+        "group": "TPQ Darrul Ilmi",
         "grade": "KELAS_3",
         "gender": "P"
       },
       {
         "name": "Annisa Mahira Triawarsa",
-        "group": "Selong",
+        "group": "TPQ Miftahul Khoir",
         "grade": "KELAS_3",
         "gender": "P"
       },
@@ -1227,19 +1227,19 @@
       },
       {
         "name": "Riskia Sahlatun Nisa",
-        "group": "Narmada",
+        "group": "TPQ Al-Hidayah",
         "grade": "KELAS_3",
         "gender": "P"
       },
       {
         "name": "Afdan Khairusabit",
-        "group": "Mataram",
+        "group": "TPQ Darrul Ilmi",
         "grade": "KELAS_3",
         "gender": "L"
       },
       {
         "name": "Baiq Reihana Aulia",
-        "group": "Sandik",
+        "group": "TPQ Baiturrahman",
         "grade": "KELAS_3",
         "gender": "P"
       },
@@ -1251,13 +1251,13 @@
       },
       {
         "name": "Azmi Al Hafidzi",
-        "group": "Mataram",
+        "group": "TPQ Darrul Ilmi",
         "grade": "KELAS_3",
         "gender": "L"
       },
       {
         "name": "Kanaya Zareen Ayudia",
-        "group": "Sandik",
+        "group": "TPQ Baiturrahman",
         "grade": "KELAS_3",
         "gender": "P"
       }
@@ -1318,13 +1318,13 @@
       },
       {
         "name": "Rumaisha Kanza Kharira",
-        "group": "Sandik",
+        "group": "TPQ Baiturrahman",
         "grade": "KELAS_5",
         "gender": "P"
       },
       {
         "name": "Zulfa Malihatun Najwa",
-        "group": "Selong",
+        "group": "TPQ Miftahul Khoir",
         "grade": "KELAS_5",
         "gender": "P"
       },
@@ -1336,13 +1336,13 @@
       },
       {
         "name": "Anita Shifaunnisa",
-        "group": "Praya",
+        "group": "TPQ Waker Cahaya Insani",
         "grade": "KELAS_5",
         "gender": "P"
       },
       {
         "name": "Habibah Khoirun Najwa",
-        "group": "Selong",
+        "group": "TPQ Miftahul Khoir",
         "grade": "KELAS_5",
         "gender": "P"
       },
@@ -1404,85 +1404,85 @@
     "participants": [
       {
         "name": "Arsyla Husna Putri Melati",
-        "group": "Sandik",
+        "group": "TPQ Baiturrahman",
         "grade": "TK_A",
         "gender": "P"
       },
       {
         "name": "Mecca Azzahra Queensha Bella",
-        "group": "Sandik",
+        "group": "TPQ Baiturrahman",
         "grade": "TK_A",
         "gender": "P"
       },
       {
         "name": "Maryam Nakia Aurora Ramadhani",
-        "group": "Sandik",
+        "group": "TPQ Baiturrahman",
         "grade": "TK_A",
         "gender": "P"
       },
       {
         "name": "Maryam Aleeta Alexandria",
-        "group": "Sandik",
+        "group": "TPQ Baiturrahman",
         "grade": "TK_A",
         "gender": "P"
       },
       {
         "name": "Muhammad Segara Biru",
-        "group": "Sandik",
+        "group": "TPQ Baiturrahman",
         "grade": "TK_A",
         "gender": "L"
       },
       {
         "name": "Aresa Paras Naimatu Soleha",
-        "group": "Sandik",
+        "group": "TPQ Baiturrahman",
         "grade": "TK_A",
         "gender": "P"
       },
       {
         "name": "Davin Syawal Alfarezy",
-        "group": "Sandik",
+        "group": "TPQ Baiturrahman",
         "grade": "TK_A",
         "gender": "L"
       },
       {
         "name": "Jericho Ahmad Abdillah",
-        "group": "Sandik",
+        "group": "TPQ Baiturrahman",
         "grade": "TK_A",
         "gender": "L"
       },
       {
         "name": "Muhammad Hanan Ibrahim",
-        "group": "Sandik",
+        "group": "TPQ Baiturrahman",
         "grade": "TK_A",
         "gender": "L"
       },
       {
         "name": "Aliyya Az Zahra",
-        "group": "Sandik",
+        "group": "TPQ Baiturrahman",
         "grade": "TK_A",
         "gender": "P"
       },
       {
         "name": "Muhammad Salim Mulahelah",
-        "group": "Sandik",
+        "group": "TPQ Baiturrahman",
         "grade": "TK_A",
         "gender": "L"
       },
       {
         "name": "Syaira Aryulanda Rengganis",
-        "group": "Sandik",
+        "group": "TPQ Baiturrahman",
         "grade": "TK_A",
         "gender": "P"
       },
       {
         "name": "Tatjana Inara Florenti",
-        "group": "Sandik",
+        "group": "TPQ Baiturrahman",
         "grade": "TK_A",
         "gender": "P"
       },
       {
         "name": "Fataya Maryam",
-        "group": "Sandik",
+        "group": "TPQ Baiturrahman",
         "grade": "TK_A",
         "gender": "P"
       },
@@ -1518,109 +1518,109 @@
       },
       {
         "name": "Ayuna Silvana Azizah",
-        "group": "Mataram",
+        "group": "TPQ Darrul Ilmi",
         "grade": "TK_A",
         "gender": "P"
       },
       {
         "name": "Mufidatul Aulia",
-        "group": "Mataram",
+        "group": "TPQ Darrul Ilmi",
         "grade": "TK_A",
         "gender": "P"
       },
       {
         "name": "Kirana Prameswari",
-        "group": "Mataram",
+        "group": "TPQ Darrul Ilmi",
         "grade": "TK_A",
         "gender": "P"
       },
       {
         "name": "Mahardika Syauqi Izzuddin",
-        "group": "Mataram",
+        "group": "TPQ Darrul Ilmi",
         "grade": "TK_A",
         "gender": "L"
       },
       {
         "name": "Azka Rangga Purnama",
-        "group": "Mataram",
+        "group": "TPQ Darrul Ilmi",
         "grade": "TK_A",
         "gender": "L"
       },
       {
         "name": "Arsya Rangga Purnama",
-        "group": "Mataram",
+        "group": "TPQ Darrul Ilmi",
         "grade": "TK_A",
         "gender": "L"
       },
       {
         "name": "Nayanika Eunoia Arunika",
-        "group": "Mataram",
+        "group": "TPQ Darrul Ilmi",
         "grade": "TK_A",
         "gender": "P"
       },
       {
         "name": "Binar Aruna Khanzabbya",
-        "group": "Mataram",
+        "group": "TPQ Darrul Ilmi",
         "grade": "TK_A",
         "gender": "P"
       },
       {
         "name": "Muhammad Kholifa Firdaus",
-        "group": "Mataram",
+        "group": "TPQ Darrul Ilmi",
         "grade": "TK_A",
         "gender": "L"
       },
       {
         "name": "Cantika Khoirunnisa",
-        "group": "Mataram",
+        "group": "TPQ Darrul Ilmi",
         "grade": "TK_A",
         "gender": "P"
       },
       {
         "name": "Kesatria Paramarta",
-        "group": "Mataram",
+        "group": "TPQ Darrul Ilmi",
         "grade": "TK_A",
         "gender": "L"
       },
       {
         "name": "Felinta Agish Maheswari Dayana",
-        "group": "Mataram",
+        "group": "TPQ Darrul Ilmi",
         "grade": "TK_A",
         "gender": "P"
       },
       {
         "name": "Kanaya Ramadhani Sofyan",
-        "group": "Mataram",
+        "group": "TPQ Darrul Ilmi",
         "grade": "TK_A",
         "gender": "P"
       },
       {
         "name": "Zalina Mecca Madina",
-        "group": "Mataram",
+        "group": "TPQ Darrul Ilmi",
         "grade": "TK_A",
         "gender": "P"
       },
       {
         "name": "Muhammad Alsaki Bhara Wiradika",
-        "group": "Mataram",
+        "group": "TPQ Darrul Ilmi",
         "grade": "TK_A",
         "gender": "L"
       },
       {
         "name": "Nayra Cahya Ningsih",
-        "group": "Mataram",
+        "group": "TPQ Darrul Ilmi",
         "grade": "TK_A",
         "gender": "P"
       },
       {
         "name": "Ezra Niskala N.",
-        "group": "Mataram",
+        "group": "TPQ Darrul Ilmi",
         "grade": "TK_A",
         "gender": "L"
       },
       {
         "name": "Gavin Zavier Ahtar",
-        "group": "Mataram",
+        "group": "TPQ Darrul Ilmi",
         "grade": "TK_A",
         "gender": "L"
       },
@@ -1722,73 +1722,73 @@
       },
       {
         "name": "Aqila Agnia Aurynnisa",
-        "group": "Praya",
+        "group": "TPQ Waker Cahaya Insani",
         "grade": "TK_A",
         "gender": "P"
       },
       {
         "name": "Ahsan Ziyad Ramadhan",
-        "group": "Praya",
+        "group": "TPQ Waker Cahaya Insani",
         "grade": "TK_A",
         "gender": "L"
       },
       {
         "name": "Muhammad Kholid Sabilillah",
-        "group": "Praya",
+        "group": "TPQ Waker Cahaya Insani",
         "grade": "TK_A",
         "gender": "L"
       },
       {
         "name": "Muhammad Adzan Dzuhuri Sabilillah",
-        "group": "Praya",
+        "group": "TPQ Waker Cahaya Insani",
         "grade": "TK_A",
         "gender": "L"
       },
       {
         "name": "Zayyid Fawaz Arrazid",
-        "group": "Selong",
+        "group": "TPQ Miftahul Khoir",
         "grade": "TK_A",
         "gender": "L"
       },
       {
         "name": "Alifia Nur Adzkiya",
-        "group": "Selong",
+        "group": "TPQ Miftahul Khoir",
         "grade": "TK_A",
         "gender": "P"
       },
       {
         "name": "Falisha Nabila Huda",
-        "group": "Selong",
+        "group": "TPQ Miftahul Khoir",
         "grade": "TK_A",
         "gender": "P"
       },
       {
         "name": "Humaira Habiba Hanun",
-        "group": "Selong",
+        "group": "TPQ Miftahul Khoir",
         "grade": "TK_A",
         "gender": "P"
       },
       {
         "name": "Reyshaka Manggala Alfarizqy",
-        "group": "Selong",
+        "group": "TPQ Miftahul Khoir",
         "grade": "TK_A",
         "gender": "L"
       },
       {
         "name": "Aprily Aurora Rafifa",
-        "group": "Selong",
+        "group": "TPQ Miftahul Khoir",
         "grade": "TK_A",
         "gender": "P"
       },
       {
         "name": "Zafara Luluk Syauqiya",
-        "group": "Selong",
+        "group": "TPQ Miftahul Khoir",
         "grade": "TK_A",
         "gender": "P"
       },
       {
         "name": "Rumaisyah Almira Shanum",
-        "group": "Selong",
+        "group": "TPQ Miftahul Khoir",
         "grade": "TK_A",
         "gender": "P"
       },
@@ -1806,19 +1806,19 @@
       },
       {
         "name": "Qonita Amelia Wirmala",
-        "group": "Narmada",
+        "group": "TPQ Al-Hidayah",
         "grade": "TK_A",
         "gender": "P"
       },
       {
         "name": "Yasmin Kamila",
-        "group": "Narmada",
+        "group": "TPQ Al-Hidayah",
         "grade": "TK_A",
         "gender": "P"
       },
       {
         "name": "Hanna Aulia Putri",
-        "group": "Narmada",
+        "group": "TPQ Al-Hidayah",
         "grade": "TK_A",
         "gender": "P"
       }
@@ -1879,19 +1879,19 @@
       },
       {
         "name": "Dirgam Al Haidar",
-        "group": "Sandik",
+        "group": "TPQ Baiturrahman",
         "grade": "KELAS_5",
         "gender": "L"
       },
       {
         "name": "Muhammad Ubaydillah Alfarizy",
-        "group": "Mataram",
+        "group": "TPQ Darrul Ilmi",
         "grade": "KELAS_5",
         "gender": "L"
       },
       {
         "name": "Niswatin Sidqia Alkindi",
-        "group": "Praya",
+        "group": "TPQ Waker Cahaya Insani",
         "grade": "KELAS_5",
         "gender": "P"
       },
@@ -1903,19 +1903,19 @@
       },
       {
         "name": "Digdaya Erlangga Ganesha Abiasih",
-        "group": "Selong",
+        "group": "TPQ Miftahul Khoir",
         "grade": "KELAS_5",
         "gender": "L"
       },
       {
         "name": "Shofia Fazura",
-        "group": "Narmada",
+        "group": "TPQ Al-Hidayah",
         "grade": "KELAS_5",
         "gender": "P"
       },
       {
         "name": "Lasna Roudhotul Jannas Alkindi",
-        "group": "Praya",
+        "group": "TPQ Waker Cahaya Insani",
         "grade": "KELAS_5",
         "gender": "P"
       },
@@ -1927,19 +1927,19 @@
       },
       {
         "name": "Muhammad Galif Suradi",
-        "group": "Mataram",
+        "group": "TPQ Darrul Ilmi",
         "grade": "KELAS_5",
         "gender": "L"
       },
       {
         "name": "Ozil Arsenaditya Lesmana",
-        "group": "Selong",
+        "group": "TPQ Miftahul Khoir",
         "grade": "KELAS_5",
         "gender": "L"
       },
       {
         "name": "Jasi Adnan Yuzarsif",
-        "group": "Selong",
+        "group": "TPQ Miftahul Khoir",
         "grade": "KELAS_5",
         "gender": "L"
       },
@@ -2016,7 +2016,7 @@
       {
         "team_code": "TIM-YEL-02",
         "name": "Tim Yel-Yel Selong",
-        "group": "Selong",
+        "group": "TPQ Miftahul Khoir",
         "members": [
           {
             "name": "Umar Rosyid Setiawan"
@@ -2068,7 +2068,7 @@
       {
         "team_code": "TIM-YEL-03",
         "name": "Tim Yel-Yel Praya",
-        "group": "Praya",
+        "group": "TPQ Waker Cahaya Insani",
         "members": [
           {
             "name": "Ahmad Shifaurijal"
@@ -2141,7 +2141,7 @@
       {
         "team_code": "TIM-YEL-05",
         "name": "Tim Yel-Yel Mataram",
-        "group": "Mataram",
+        "group": "TPQ Darrul Ilmi",
         "members": [
           {
             "name": "Muhammad Galif Suradi"
@@ -2230,7 +2230,7 @@
       {
         "team_code": "TIM-YEL-07",
         "name": "Tim Yel-Yel Sandik",
-        "group": "Sandik",
+        "group": "TPQ Baiturrahman",
         "members": [
           {
             "name": "Lion Hafes Rosidy"
@@ -2292,7 +2292,7 @@
       {
         "team_code": "TIM-YEL-09",
         "name": "Tim Yel-Yel Narmada",
-        "group": "Narmada",
+        "group": "TPQ Al-Hidayah",
         "members": []
       }
     ]
