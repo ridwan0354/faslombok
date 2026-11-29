@@ -138,7 +138,7 @@
                             <span class="font-mono text-[10px] text-slate-500">({{ $mp->participant_code }})</span>
                         </div>
                         <div class="text-[11px] text-slate-600">
-                            {{ $mp->group ? $mp->group->name : '-' }} • Kelas: <span class="font-bold text-rose-800">{{ $mp->gradeLevel ? $mp->gradeLevel->name : '-' }}</span>
+                            {{ $mp->group ? $mp->group->name : '-' }}@if($mp->group?->area_name) <span class="text-slate-400">({{ $mp->group->area_name }})</span>@endif • Kelas: <span class="font-bold text-rose-800">{{ $mp->gradeLevel ? $mp->gradeLevel->name : '-' }}</span>
                         </div>
                         <div class="text-[11px] text-rose-700 mt-0.5 font-medium">
                             {{ $mp->eligibility['keterangan'] }}
@@ -161,7 +161,7 @@
                 <select name="group_id" class="w-full px-3 py-2 text-xs border border-slate-300 rounded-xl focus:ring-1 focus:ring-emerald-600 font-medium">
                     <option value="">Semua Kelompok ({{ count($groups) }})</option>
                     @foreach($groups as $grp)
-                        <option value="{{ $grp->id }}" {{ request('group_id') == $grp->id ? 'selected' : '' }}>{{ $grp->name }}</option>
+                        <option value="{{ $grp->id }}" {{ request('group_id') == $grp->id ? 'selected' : '' }}>{{ $grp->name }}{{ $grp->area_name ? ' (' . $grp->area_name . ')' : '' }}</option>
                     @endforeach
                 </select>
             </div>
@@ -226,7 +226,10 @@
                             </span>
                         </td>
                         <td class="py-3.5 px-4 text-slate-600 font-medium">
-                            {{ $p->group ? $p->group->name : '-' }}
+                            <div>{{ $p->group ? $p->group->name : '-' }}</div>
+                            @if($p->group?->area_name)
+                                <div class="text-[11px] text-slate-400">({{ $p->group->area_name }})</div>
+                            @endif
                         </td>
                         <td class="py-3.5 px-4 text-slate-600 font-medium">
                             {{ $p->gradeLevel ? $p->gradeLevel->name : '-' }}

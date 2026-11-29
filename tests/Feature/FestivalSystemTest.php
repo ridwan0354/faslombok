@@ -365,6 +365,8 @@ class FestivalSystemTest extends TestCase
         $page->assertSee('Azka Maudya Qolbi');
         $page->assertSee('Aslam Athabarani');
         $page->assertSee('Lintang Zanzabila');
+        $page->assertSee('(Cakranegara)');
+        $page->assertSee('(Sandik)');
         $page->assertSee('Download Data (PDF)');
 
         $filtered = $this->actingAs($master)->get(route('master.participants', ['eligibility' => 'mismatch']));

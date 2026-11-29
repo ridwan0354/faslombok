@@ -29,4 +29,26 @@ class Group extends Model
     {
         return $this->hasMany(Team::class);
     }
+
+    public function getAreaNameAttribute(): ?string
+    {
+        $area = match ($this->code) {
+            'AMP' => 'Ampenan',
+            'MTR' => 'Mataram',
+            'CKR' => 'Cakranegara',
+            'SDK' => 'Sandik',
+            'PRY' => 'Praya',
+            'PGT' => 'Pagutan',
+            'PRM' => 'Perumnas',
+            'NRM' => 'Narmada',
+            'SLG' => 'Selong',
+            default => null,
+        };
+
+        if ($area && strcasecmp($area, (string) $this->name) !== 0) {
+            return $area;
+        }
+
+        return null;
+    }
 }

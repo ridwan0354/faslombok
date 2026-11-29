@@ -157,7 +157,12 @@
                     <td class="code">{{ $p->participant_code }}</td>
                     <td><strong>{{ $p->name }}</strong></td>
                     <td style="text-align: center;">{{ $p->gender }}</td>
-                    <td>{{ $p->group ? $p->group->name : '-' }}</td>
+                    <td>
+                        {{ $p->group ? $p->group->name : '-' }}
+                        @if($p->group?->area_name)
+                            <br><span style="color: #64748b; font-size: 7.5px;">({{ $p->group->area_name }})</span>
+                        @endif
+                    </td>
                     <td>{{ $p->gradeLevel ? $p->gradeLevel->name : '-' }}</td>
                     <td>{{ $compNames !== '' ? $compNames : 'Belum ada lomba' }}</td>
                     <td style="text-align: center;">
