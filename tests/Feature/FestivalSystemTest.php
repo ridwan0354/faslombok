@@ -378,6 +378,11 @@ class FestivalSystemTest extends TestCase
         $pdfResponse->assertStatus(200);
         $this->assertStringContainsString('application/pdf', (string) $pdfResponse->headers->get('content-type'));
         $this->assertStringStartsWith('%PDF-', $pdfResponse->getContent());
+
+        $groupedPdf = $this->actingAs($master)->get(route('master.participants.export', ['group_by_tpq' => 1]));
+        $groupedPdf->assertStatus(200);
+        $this->assertStringContainsString('application/pdf', (string) $groupedPdf->headers->get('content-type'));
+        $this->assertStringStartsWith('%PDF-', $groupedPdf->getContent());
     }
 
     /**

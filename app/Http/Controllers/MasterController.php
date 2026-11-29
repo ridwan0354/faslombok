@@ -492,16 +492,42 @@ class MasterController extends Controller
         }
         $filterSummary = implode(' | ', $filterParts);
 
+        $groupByTpq = $request->boolean('group_by_tpq');
+
+        $sections = $groupByTpq
+            ? $participants->groupBy(fn($p) => $p->group_id ?? 0)
+                ->sortBy(fn($items) => $items->first()?->group?->name ?? 'ZZZ')
+                ->map(function ($items) {
+                    $grp = $items->first()?->group;
+                    $title = $grp
+                        ? ($grp->name . ($grp->area_name ? ' (' . $grp->area_name . ')' : ''))
+                        : 'Tanpa Kelompok / TPQ';
+
+                    return [
+                        'title' => $title,
+                        'items' => $items->values(),
+                        'eligibleCount' => $items->filter(fn($p) => $p->eligibility['status'] === 'eligible')->count(),
+                        'mismatchCount' => $items->filter(fn($p) => $p->eligibility['status'] === 'mismatch')->count(),
+                        'emptyCount' => $items->filter(fn($p) => $p->eligibility['status'] === 'empty')->count(),
+                    ];
+                })->values()
+            : collect([[
+                'title' => null,
+                'items' => $participants->values(),
+                'eligibleCount' => $eligibleCount,
+                'mismatchCount' => $mismatchCount,
+                'emptyCount' => $emptyCount,
+            ]]);
+
         $pdf = \Barryvdh\DomPDF\Facade\Pdf::loadView('master.participants.pdf', compact(
             'event',
-            'participants',
-            'eligibleCount',
-            'mismatchCount',
-            'emptyCount',
+            'sections',
+            'groupByTpq',
             'filterSummary'
         ))->setPaper('a4', 'landscape');
 
-        $filename = 'Data_Peserta_FAS_Lombok_' . now()->format('Ymd_His') . '.pdf';
+        $prefix = $groupByTpq ? 'Data_Peserta_Per_TPQ_FAS_Lombok_' : 'Data_Peserta_FAS_Lombok_';
+        $filename = $prefix . now()->format('Ymd_His') . '.pdf';
 
         return $pdf->download($filename);
     }
