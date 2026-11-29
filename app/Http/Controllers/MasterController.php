@@ -323,19 +323,31 @@ class MasterController extends Controller
                 'is_eligible' => true,
                 'mismatched_competition_ids' => [],
                 'reasons' => [],
-                'keterangan' => 'Belum terdaftar pada cabang lomba.',
+                'keterangan' => 'Belum didaftarkan ke cabang lomba.',
             ];
         }
 
         $mismatchedIds = [];
         $reasons = [];
+        $participantOrder = $participant->gradeLevel?->sort_order;
 
         foreach ($competitions as $comp) {
-            $allowedGrades = $comp->gradeLevels;
+            $allowedGrades = $comp->gradeLevels->sortBy('sort_order')->values();
             if ($allowedGrades->isNotEmpty() && (!$gradeId || !$allowedGrades->contains('id', $gradeId))) {
                 $mismatchedIds[] = $comp->id;
-                $allowedNames = $allowedGrades->pluck('name')->join(', ');
-                $reasons[] = "{$comp->name} syarat tingkat: {$allowedNames} (kelas peserta: {$gradeName})";
+                $allowedText = $this->formatAllowedGradesHuman($allowedGrades);
+
+                if (!$gradeId) {
+                    $gradePhrase = 'kelas peserta belum diisi';
+                } elseif ($participantOrder !== null && $participantOrder < $allowedGrades->min('sort_order')) {
+                    $gradePhrase = "peserta masih {$gradeName}";
+                } elseif ($participantOrder !== null && $participantOrder > $allowedGrades->max('sort_order')) {
+                    $gradePhrase = "peserta sudah {$gradeName}";
+                } else {
+                    $gradePhrase = "peserta saat ini {$gradeName}";
+                }
+
+                $reasons[] = "Lomba {$comp->name} khusus untuk {$allowedText}, sedangkan {$gradePhrase}.";
             }
         }
 
@@ -346,7 +358,7 @@ class MasterController extends Controller
                 'is_eligible' => false,
                 'mismatched_competition_ids' => $mismatchedIds,
                 'reasons' => $reasons,
-                'keterangan' => implode('; ', $reasons),
+                'keterangan' => implode(' ', $reasons),
             ];
         }
 
@@ -356,8 +368,25 @@ class MasterController extends Controller
             'is_eligible' => true,
             'mismatched_competition_ids' => [],
             'reasons' => [],
-            'keterangan' => 'Sesuai tingkat lomba',
+            'keterangan' => 'Sudah sesuai dengan kelasnya',
         ];
+    }
+
+    protected function formatAllowedGradesHuman($allowedGrades): string
+    {
+        $names = $allowedGrades->pluck('name')->values();
+        if ($names->count() > 2 && $names->every(fn($n) => str_starts_with($n, 'Kelas ') && str_ends_with($n, ' SD/MI'))) {
+            $nums = $names->map(fn($n) => (int) preg_replace('/\D+/', '', $n))->values();
+            if ($nums->last() - $nums->first() === $nums->count() - 1) {
+                return 'Kelas ' . $nums->first() . '–' . $nums->last() . ' SD/MI';
+            }
+        }
+
+        if ($names->count() === 2) {
+            return $names[0] . ' & ' . $names[1];
+        }
+
+        return $names->join(', ');
     }
 
     protected function filteredParticipantsCollection(Request $request, Event $event)
