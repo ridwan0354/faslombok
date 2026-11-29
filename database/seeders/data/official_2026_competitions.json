@@ -49,7 +49,7 @@
       {
         "name": "Nirmala Nur Hafidzah",
         "group": "TPQ Waker Cahaya Insani",
-        "grade": "TK_A",
+        "grade": "PAUD",
         "gender": "P"
       },
       {
@@ -77,9 +77,9 @@
         "gender": "P"
       },
       {
-        "name": "Muhammad Bilal Firdaus",
+        "name": "M. Bilal Firdaus",
         "group": "TPQ Waker Cahaya Insani",
-        "grade": "TK_A",
+        "grade": "PAUD",
         "gender": "L"
       },
       {
@@ -101,9 +101,9 @@
         "gender": "P"
       },
       {
-        "name": "Alvian Rafansa Suryadi",
+        "name": "Alfian Rafansa Suryadi",
         "group": "TPQ Waker Cahaya Insani",
-        "grade": "TK_A",
+        "grade": "PAUD",
         "gender": "L"
       },
       {
@@ -186,7 +186,7 @@
         "gender": "L"
       },
       {
-        "name": "Lalu Rahadean (Partisipan)",
+        "name": "Lalu Rahardean Haryatama",
         "group": "TPQ Waker Cahaya Insani",
         "grade": "KELAS_1",
         "gender": "L"
@@ -230,7 +230,7 @@
       {
         "name": "Baiq Halwa",
         "group": "TPQ Waker Cahaya Insani",
-        "grade": "KELAS_1",
+        "grade": "KELAS_3",
         "gender": "P"
       },
       {
@@ -252,9 +252,9 @@
         "gender": "P"
       },
       {
-        "name": "Fadila Nurrohmah",
+        "name": "Fadhila Nurrohmah",
         "group": "TPQ Waker Cahaya Insani",
-        "grade": "KELAS_1",
+        "grade": "KELAS_2",
         "gender": "P"
       },
       {
@@ -302,7 +302,7 @@
       {
         "name": "Vina Aprilia Putri",
         "group": "TPQ Waker Cahaya Insani",
-        "grade": "KELAS_1",
+        "grade": "KELAS_2",
         "gender": "P"
       }
     ]
@@ -373,7 +373,7 @@
         "gender": "L"
       },
       {
-        "name": "Muhammad Risky Akvin",
+        "name": "Muhammad Rizky Akvin",
         "group": "TPQ Waker Cahaya Insani",
         "grade": "KELAS_3",
         "gender": "L"
@@ -409,7 +409,7 @@
         "gender": "P"
       },
       {
-        "name": "Sahrul Huda",
+        "name": "Syahrul Huda",
         "group": "TPQ Waker Cahaya Insani",
         "grade": "KELAS_3",
         "gender": "L"
@@ -488,7 +488,7 @@
     ],
     "participants": [
       {
-        "name": "Nadhira Alfathunisa",
+        "name": "Nadhira Alfatunnisa",
         "group": "TPQ Waker Cahaya Insani",
         "grade": "KELAS_1",
         "gender": "P"
@@ -524,7 +524,7 @@
         "gender": "P"
       },
       {
-        "name": "Hafizh Radeva Alfjr",
+        "name": "L. Hafiz Radeva Alfjr",
         "group": "TPQ Waker Cahaya Insani",
         "grade": "KELAS_1",
         "gender": "L"
@@ -627,9 +627,9 @@
         "gender": "P"
       },
       {
-        "name": "Ammar Zaydan Al Haqi",
+        "name": "Amar Zaydan Al Haqi",
         "group": "TPQ Waker Cahaya Insani",
-        "grade": "KELAS_1",
+        "grade": "KELAS_2",
         "gender": "L"
       },
       {
@@ -671,7 +671,7 @@
       {
         "name": "Eliza Permata",
         "group": "TPQ Waker Cahaya Insani",
-        "grade": "KELAS_1",
+        "grade": "KELAS_2",
         "gender": "P"
       },
       {
@@ -836,7 +836,7 @@
       {
         "name": "Rohil Aulia Husna",
         "group": "TPQ Waker Cahaya Insani",
-        "grade": "KELAS_4",
+        "grade": "KELAS_3",
         "gender": "P"
       },
       {
@@ -858,7 +858,7 @@
         "gender": "P"
       },
       {
-        "name": "Dita Yutina Zulfa",
+        "name": "Dita Yufina Zulfa",
         "group": "TPQ Waker Cahaya Insani",
         "grade": "KELAS_4",
         "gender": "P"
@@ -878,7 +878,7 @@
       {
         "name": "Diva Julianda",
         "group": "TPQ Waker Cahaya Insani",
-        "grade": "KELAS_4",
+        "grade": "KELAS_2",
         "gender": "P"
       },
       {
@@ -977,9 +977,9 @@
         "gender": "L"
       },
       {
-        "name": "Athallah Hamizan",
+        "name": "Athalla Hamizan",
         "group": "TPQ Waker Cahaya Insani",
-        "grade": "KELAS_5",
+        "grade": "KELAS_4",
         "gender": "L"
       }
     ]
@@ -1036,9 +1036,9 @@
     ],
     "participants": [
       {
-        "name": "Ahmad Shifaurijal",
+        "name": "Ahmad Shifarrijal",
         "group": "TPQ Waker Cahaya Insani",
-        "grade": "KELAS_3",
+        "grade": "KELAS_5",
         "gender": "L"
       },
       {
@@ -1723,25 +1723,25 @@
       {
         "name": "Aqila Agnia Aurynnisa",
         "group": "TPQ Waker Cahaya Insani",
-        "grade": "TK_A",
+        "grade": "PAUD",
         "gender": "P"
       },
       {
         "name": "Ahsan Ziyad Ramadhan",
         "group": "TPQ Waker Cahaya Insani",
-        "grade": "TK_A",
+        "grade": "PAUD",
         "gender": "L"
       },
       {
-        "name": "Muhammad Kholid Sabilillah",
+        "name": "Muhammad Kholid Sabililah",
         "group": "TPQ Waker Cahaya Insani",
-        "grade": "TK_A",
+        "grade": "PAUD",
         "gender": "L"
       },
       {
-        "name": "Muhammad Adzan Dzuhuri Sabilillah",
+        "name": "Muhammad Adzan Dzuhuri",
         "group": "TPQ Waker Cahaya Insani",
-        "grade": "TK_A",
+        "grade": "PAUD",
         "gender": "L"
       },
       {
@@ -1890,9 +1890,9 @@
         "gender": "L"
       },
       {
-        "name": "Niswatin Sidqia Alkindi",
+        "name": "Niswatin Sidkia Alkindi",
         "group": "TPQ Waker Cahaya Insani",
-        "grade": "KELAS_5",
+        "grade": "KELAS_6",
         "gender": "P"
       },
       {
@@ -1914,7 +1914,7 @@
         "gender": "P"
       },
       {
-        "name": "Lasna Roudhotul Jannas Alkindi",
+        "name": "Isna Rodhotul Jannah Al Kindi",
         "group": "TPQ Waker Cahaya Insani",
         "grade": "KELAS_5",
         "gender": "P"
@@ -2071,39 +2071,49 @@
         "group": "TPQ Waker Cahaya Insani",
         "members": [
           {
-            "name": "Ahmad Shifaurijal"
+            "name": "Ahmad Shifarrijal",
+            "grade": "KELAS_5"
           },
           {
-            "name": "Lasna Roudhotul Jannas Alkindi"
+            "name": "Isna Rodhotul Jannah Al Kindi",
+            "grade": "KELAS_5"
           },
           {
-            "name": "Niswatin Sidqia Alkindi"
+            "name": "Niswatin Sidkia Alkindi",
+            "grade": "KELAS_6"
           },
           {
-            "name": "Athallah Hamizan"
+            "name": "Athalla Hamizan",
+            "grade": "KELAS_4"
           },
           {
-            "name": "Anita Shifaunnisa"
+            "name": "Anita Shifaunnisa",
+            "grade": "KELAS_5"
           },
           {
             "name": "Irsyad Zaidan Khoiri",
-            "grade": "KELAS_1",
+            "grade": "KELAS_4",
             "gender": "L"
           },
           {
-            "name": "Hafizh Radeva Alfjr"
+            "name": "L. Hafiz Radeva Alfjr",
+            "grade": "KELAS_1"
           },
           {
-            "name": "Nadhira Alfathunisa"
+            "name": "Nadhira Alfatunnisa",
+            "grade": "KELAS_1"
           },
           {
-            "name": "Ammar Zaydan Al Haqi"
+            "name": "Amar Zaydan Al Haqi",
+            "grade": "KELAS_2"
           },
           {
-            "name": "Muhammad Risky Akvin"
+            "name": "Muhammad Rizky Akvin",
+            "grade": "KELAS_3"
           },
           {
-            "name": "Diva Julianda"
+            "name": "Diva Julianda",
+            "grade": "KELAS_2"
           }
         ]
       },

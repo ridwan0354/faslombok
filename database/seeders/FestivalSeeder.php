@@ -143,6 +143,20 @@ class FestivalSeeder extends Seeder
                 $participantCounter
             );
         }
+
+        // Additional registered participant without competition assignment yet
+        if (isset($groupsMap['TPQ Waker Cahaya Insani']) && isset($grades['PAUD'])) {
+            $zidan = Participant::firstOrCreate(
+                ['event_id' => $event->id, 'name' => 'Zidan Raziq Athazaky', 'group_id' => $groupsMap['TPQ Waker Cahaya Insani']->id],
+                [
+                    'grade_id' => $grades['PAUD']->id,
+                    'participant_code' => sprintf('FAS-2026-%04d', $participantCounter++),
+                    'gender' => 'L',
+                    'active' => true,
+                ]
+            );
+            $qrService->getOrCreateForParticipant($zidan);
+        }
     }
 
     /**
