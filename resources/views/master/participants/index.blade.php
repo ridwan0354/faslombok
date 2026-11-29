@@ -84,6 +84,11 @@
                 <svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm12 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z"/></svg>
                 <span>Cetak Badge QR</span>
             </a>
+            <a href="{{ route('master.participants.export', request()->only(['search', 'group_id', 'competition_id', 'eligibility'])) }}"
+               class="px-3.5 py-2.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-900 font-bold text-xs transition-colors shadow-xs flex items-center space-x-1.5">
+                <svg class="w-4 h-4 text-emerald-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+                <span>Download Data (CSV)</span>
+            </a>
             <button @click="showImportModal = true"
                     class="px-3.5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs transition-colors flex items-center space-x-1.5">
                 <svg class="w-4 h-4 text-slate-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
@@ -97,9 +102,57 @@
         </div>
     </div>
 
+    <!-- Notification Banner: Mismatched Grade vs Competition -->
+    @if($mismatchParticipants->isNotEmpty())
+    <div class="bg-rose-50 border border-rose-200 rounded-2xl p-4 shadow-xs space-y-3">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+            <div class="flex items-start space-x-2.5">
+                <svg class="w-5 h-5 text-rose-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+                <div>
+                    <h3 class="text-xs sm:text-sm font-extrabold text-rose-950">
+                        Perhatian: Ditemukan {{ $mismatchParticipants->count() }} Peserta Tidak Sesuai Tingkat Kelas Lomba
+                    </h3>
+                    <p class="text-[11px] text-rose-800 mt-0.5">
+                        Peserta berikut terdaftar pada cabang lomba yang tidak sesuai dengan tingkat kelasnya. Silakan cek atau ubah melalui tombol Edit.
+                    </p>
+                </div>
+            </div>
+            <div class="flex flex-wrap items-center gap-2 shrink-0">
+                <a href="{{ route('master.participants', ['eligibility' => 'mismatch']) }}"
+                   class="px-3 py-1.5 rounded-xl bg-rose-700 hover:bg-rose-800 text-white font-bold text-xs shadow-xs transition-colors">
+                    Tampilkan yang Tidak Sesuai ({{ $mismatchParticipants->count() }})
+                </a>
+                <a href="{{ route('master.participants.export', ['eligibility' => 'mismatch']) }}"
+                   class="px-3 py-1.5 rounded-xl bg-white hover:bg-rose-100 text-rose-800 border border-rose-300 font-bold text-xs transition-colors">
+                    Download Tidak Sesuai (CSV)
+                </a>
+            </div>
+        </div>
+
+        <ul class="grid grid-cols-1 md:grid-cols-2 gap-2 text-xs">
+            @foreach($mismatchParticipants as $mp)
+                <li class="bg-white/90 border border-rose-200 rounded-xl px-3 py-2 flex items-start justify-between gap-2">
+                    <div>
+                        <div class="font-bold text-slate-900">
+                            {{ $mp->name }}
+                            <span class="font-mono text-[10px] text-slate-500">({{ $mp->participant_code }})</span>
+                        </div>
+                        <div class="text-[11px] text-slate-600">
+                            {{ $mp->group ? $mp->group->name : '-' }} • Kelas: <span class="font-bold text-rose-800">{{ $mp->gradeLevel ? $mp->gradeLevel->name : '-' }}</span>
+                        </div>
+                        <div class="text-[11px] text-rose-700 mt-0.5 font-medium">
+                            {{ $mp->eligibility['keterangan'] }}
+                        </div>
+                    </div>
+                </li>
+            @endforeach
+        </ul>
+    </div>
+    @endif
+
     <!-- Filter & Search Bar -->
     <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-xs space-y-2">
-        <form action="{{ route('master.participants') }}" method="GET" class="grid grid-cols-1 sm:grid-cols-5 gap-3">
+        <form action="{{ route('master.participants') }}" method="GET" class="grid grid-cols-1 sm:grid-cols-6 gap-3">
             <div class="sm:col-span-2">
                 <input type="text" name="search" value="{{ request('search') }}" placeholder="Cari nama atau kode peserta..." 
                        class="w-full px-3.5 py-2 text-xs border border-slate-300 rounded-xl focus:ring-1 focus:ring-emerald-600 focus:outline-none">
@@ -118,6 +171,13 @@
                     @foreach($filterCompetitions as $comp)
                         <option value="{{ $comp->id }}" {{ request('competition_id') == $comp->id ? 'selected' : '' }}>{{ $comp->name }}</option>
                     @endforeach
+                </select>
+            </div>
+            <div>
+                <select name="eligibility" class="w-full px-3 py-2 text-xs border border-slate-300 rounded-xl focus:ring-1 focus:ring-emerald-600 font-medium">
+                    <option value="">Semua Status</option>
+                    <option value="eligible" {{ request('eligibility') === 'eligible' ? 'selected' : '' }}>Lolos / Sesuai</option>
+                    <option value="mismatch" {{ request('eligibility') === 'mismatch' ? 'selected' : '' }}>Tidak Sesuai</option>
                 </select>
             </div>
             <div class="flex space-x-2">
@@ -146,13 +206,14 @@
                         <th class="py-3 px-4">Kelompok / TPQ</th>
                         <th class="py-3 px-4">Tingkat Kelas</th>
                         <th class="py-3 px-4">Cabang Lomba Diikuti</th>
+                        <th class="py-3 px-4">Status Kesesuaian</th>
                         <th class="py-3 px-4 text-center">Status QR</th>
                         <th class="py-3 px-4 text-right">Aksi</th>
                     </tr>
                 </thead>
                 <tbody class="divide-y divide-slate-100 font-medium text-slate-700">
                     @forelse($participants as $p)
-                    <tr class="hover:bg-slate-50 transition-colors">
+                    <tr class="transition-colors {{ $p->eligibility['status'] === 'mismatch' ? 'bg-rose-50/50 hover:bg-rose-50' : 'hover:bg-slate-50' }}">
                         <td class="py-3.5 px-4 font-mono font-bold text-emerald-800 text-xs">
                             {{ $p->participant_code }}
                         </td>
@@ -173,14 +234,16 @@
                         <td class="py-3.5 px-4">
                             <div class="flex flex-wrap gap-1">
                                 @foreach($p->entries as $entry)
-                                    <span class="px-2 py-0.5 rounded-md text-[10px] font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200">
-                                        {{ $entry->competition->name }}
+                                    @php $isMismatch = in_array($entry->competition_id, $p->eligibility['mismatched_competition_ids']); @endphp
+                                    <span class="px-2 py-0.5 rounded-md text-[10px] font-semibold border {{ $isMismatch ? 'bg-rose-100 text-rose-900 border-rose-300' : 'bg-emerald-50 text-emerald-800 border-emerald-200' }}">
+                                        {{ $isMismatch ? '⚠ ' : '' }}{{ $entry->competition->name }}
                                     </span>
                                 @endforeach
                                 @foreach($p->teams as $team)
                                     @if($team->competition)
-                                        <span class="px-2 py-0.5 rounded-md text-[10px] font-semibold bg-purple-50 text-purple-800 border border-purple-200">
-                                            {{ $team->competition->name }} (Tim)
+                                        @php $isTeamMismatch = in_array($team->competition_id, $p->eligibility['mismatched_competition_ids']); @endphp
+                                        <span class="px-2 py-0.5 rounded-md text-[10px] font-semibold border {{ $isTeamMismatch ? 'bg-rose-100 text-rose-900 border-rose-300' : 'bg-purple-50 text-purple-800 border-purple-200' }}">
+                                            {{ $isTeamMismatch ? '⚠ ' : '' }}{{ $team->competition->name }} (Tim)
                                         </span>
                                     @endif
                                 @endforeach
@@ -188,6 +251,24 @@
                                     <span class="text-slate-400 text-xs">Belum ada lomba</span>
                                 @endif
                             </div>
+                        </td>
+                        <td class="py-3.5 px-4">
+                            @if($p->eligibility['status'] === 'mismatch')
+                                <span class="inline-block px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-100 text-rose-800 border border-rose-300">
+                                    Tidak Sesuai
+                                </span>
+                                <p class="text-[11px] text-rose-700 mt-1 leading-snug max-w-[230px]">
+                                    {{ $p->eligibility['keterangan'] }}
+                                </p>
+                            @elseif($p->eligibility['status'] === 'eligible')
+                                <span class="inline-block px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800">
+                                    Lolos / Sesuai
+                                </span>
+                            @else
+                                <span class="inline-block px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-600">
+                                    Belum Ada Lomba
+                                </span>
+                            @endif
                         </td>
                         <td class="py-3.5 px-4 text-center">
                             @if($p->qrToken && $p->qrToken->isValid())
@@ -229,7 +310,7 @@
                     </tr>
                     @empty
                     <tr>
-                        <td colspan="8" class="py-8 text-center text-slate-400">
+                        <td colspan="9" class="py-8 text-center text-slate-400">
                             Tidak ada data peserta yang ditemukan.
                         </td>
                     </tr>

@@ -353,6 +353,37 @@ class FestivalSystemTest extends TestCase
     }
 
     /**
+     * Test Master participants page alerts on grade/competition mismatch and exports CSV with eligibility details
+     */
+    public function test_master_participants_eligibility_alert_and_csv_export(): void
+    {
+        $master = User::where('role', 'master')->first();
+
+        $page = $this->actingAs($master)->get(route('master.participants'));
+        $page->assertStatus(200);
+        $page->assertSee('Peserta Tidak Sesuai Tingkat Kelas Lomba');
+        $page->assertSee('Azka Maudya Qolbi');
+        $page->assertSee('Aslam Athabarani');
+        $page->assertSee('Lintang Zanzabila');
+        $page->assertSee('Download Data (CSV)');
+
+        $filtered = $this->actingAs($master)->get(route('master.participants', ['eligibility' => 'mismatch']));
+        $filtered->assertStatus(200);
+        $filtered->assertSee('Tidak Sesuai');
+        $filtered->assertSee('Lintang Zanzabila');
+
+        $csvResponse = $this->actingAs($master)->get(route('master.participants.export'));
+        $csvResponse->assertStatus(200);
+        $csvContent = $csvResponse->streamedContent();
+        $this->assertStringContainsString('Kode Peserta', $csvContent);
+        $this->assertStringContainsString('Status Kesesuaian', $csvContent);
+        $this->assertStringContainsString('Keterangan', $csvContent);
+        $this->assertStringContainsString('Lolos / Sesuai', $csvContent);
+        $this->assertStringContainsString('Tidak Sesuai', $csvContent);
+        $this->assertStringContainsString('Lintang Zanzabila', $csvContent);
+    }
+
+    /**
      * Test print QR badges supports filtering by group and selecting name tag size preset
      */
     public function test_master_can_filter_print_qr_badges_by_group_and_size(): void

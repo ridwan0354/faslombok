@@ -306,12 +306,69 @@ class MasterController extends Controller
     /* -------------------------------------------------------------
      * Participants & CSV Import
      * ------------------------------------------------------------- */
-    public function participants(Request $request)
+    protected function evaluateParticipantEligibility(Participant $participant): array
     {
-        $event = Event::where('status', 'active')->first() ?? Event::latest()->first();
+        $gradeId = $participant->grade_id;
+        $gradeName = $participant->gradeLevel ? $participant->gradeLevel->name : 'Belum diisi';
 
-        $query = Participant::with(['group', 'gradeLevel', 'entries.competition', 'teams.competition', 'qrToken'])
-            ->where('event_id', $event->id);
+        $competitions = $participant->entries->map(fn($e) => $e->competition)->filter()
+            ->merge($participant->teams->map(fn($t) => $t->competition)->filter())
+            ->unique('id')
+            ->values();
+
+        if ($competitions->isEmpty()) {
+            return [
+                'status' => 'empty',
+                'label' => 'Belum Ada Lomba',
+                'is_eligible' => true,
+                'mismatched_competition_ids' => [],
+                'reasons' => [],
+                'keterangan' => 'Belum terdaftar pada cabang lomba.',
+            ];
+        }
+
+        $mismatchedIds = [];
+        $reasons = [];
+
+        foreach ($competitions as $comp) {
+            $allowedGrades = $comp->gradeLevels;
+            if ($allowedGrades->isNotEmpty() && (!$gradeId || !$allowedGrades->contains('id', $gradeId))) {
+                $mismatchedIds[] = $comp->id;
+                $allowedNames = $allowedGrades->pluck('name')->join(', ');
+                $reasons[] = "{$comp->name} syarat tingkat: {$allowedNames} (kelas peserta: {$gradeName})";
+            }
+        }
+
+        if (!empty($reasons)) {
+            return [
+                'status' => 'mismatch',
+                'label' => 'Tidak Sesuai',
+                'is_eligible' => false,
+                'mismatched_competition_ids' => $mismatchedIds,
+                'reasons' => $reasons,
+                'keterangan' => implode('; ', $reasons),
+            ];
+        }
+
+        return [
+            'status' => 'eligible',
+            'label' => 'Lolos / Sesuai',
+            'is_eligible' => true,
+            'mismatched_competition_ids' => [],
+            'reasons' => [],
+            'keterangan' => 'Sesuai tingkat lomba',
+        ];
+    }
+
+    protected function filteredParticipantsCollection(Request $request, Event $event)
+    {
+        $query = Participant::with([
+            'group',
+            'gradeLevel',
+            'entries.competition.gradeLevels',
+            'teams.competition.gradeLevels',
+            'qrToken',
+        ])->where('event_id', $event->id);
 
         if ($request->filled('search')) {
             $q = $request->input('search');
@@ -336,7 +393,48 @@ class MasterController extends Controller
             });
         }
 
-        $participants = $query->latest('id')->paginate(20)->withQueryString();
+        $items = $query->latest('id')->get()->map(function (Participant $p) {
+            $p->eligibility = $this->evaluateParticipantEligibility($p);
+            return $p;
+        });
+
+        $eligibilityFilter = $request->input('eligibility');
+        if ($eligibilityFilter === 'mismatch') {
+            $items = $items->filter(fn($p) => $p->eligibility['status'] === 'mismatch')->values();
+        } elseif ($eligibilityFilter === 'eligible') {
+            $items = $items->filter(fn($p) => $p->eligibility['status'] === 'eligible')->values();
+        }
+
+        return $items;
+    }
+
+    public function participants(Request $request)
+    {
+        $event = Event::where('status', 'active')->first() ?? Event::latest()->first();
+
+        $allEventParticipants = Participant::with([
+            'group',
+            'gradeLevel',
+            'entries.competition.gradeLevels',
+            'teams.competition.gradeLevels',
+        ])->where('event_id', $event->id)->get();
+
+        $mismatchParticipants = $allEventParticipants->map(function (Participant $p) {
+            $p->eligibility = $this->evaluateParticipantEligibility($p);
+            return $p;
+        })->filter(fn($p) => $p->eligibility['status'] === 'mismatch')->values();
+
+        $filtered = $this->filteredParticipantsCollection($request, $event);
+        $perPage = 20;
+        $currentPage = \Illuminate\Pagination\LengthAwarePaginator::resolveCurrentPage();
+        $participants = new \Illuminate\Pagination\LengthAwarePaginator(
+            $filtered->forPage($currentPage, $perPage)->values(),
+            $filtered->count(),
+            $perPage,
+            $currentPage,
+            ['path' => $request->url(), 'query' => $request->query()]
+        );
+
         $groups = Group::where('event_id', $event->id)->orderBy('name')->get();
         $grades = GradeLevel::where('event_id', $event->id)->orderBy('sort_order')->get();
         $competitions = Competition::where('event_id', $event->id)
@@ -355,12 +453,68 @@ class MasterController extends Controller
         return view('master.participants.index', compact(
             'event',
             'participants',
+            'mismatchParticipants',
             'groups',
             'grades',
             'competitions',
             'teamCompetitions',
             'filterCompetitions'
         ));
+    }
+
+    public function exportParticipantsCsv(Request $request)
+    {
+        $event = Event::where('status', 'active')->first() ?? Event::latest()->first();
+        $participants = $this->filteredParticipantsCollection($request, $event);
+
+        $filename = 'Data_Peserta_FAS_Lombok_' . now()->format('Ymd_His') . '.csv';
+        $headers = [
+            'Content-Type' => 'text/csv; charset=UTF-8',
+            'Content-Disposition' => "attachment; filename=\"{$filename}\"",
+        ];
+
+        $callback = function () use ($participants) {
+            $handle = fopen('php://output', 'w');
+            // UTF-8 BOM for clean Excel rendering
+            fwrite($handle, "\xEF\xBB\xBF");
+            fputcsv($handle, [
+                'No',
+                'Kode Peserta',
+                'Nama Peserta',
+                'L/P',
+                'Kelompok / TPQ',
+                'Kelas',
+                'Cabang Lomba',
+                'Status Kesesuaian',
+                'Keterangan',
+                'Status QR',
+            ]);
+
+            $no = 1;
+            foreach ($participants as $p) {
+                $compNames = $p->entries->toBase()->map(fn($e) => $e->competition?->name)->filter()
+                    ->merge($p->teams->toBase()->map(fn($t) => $t->competition ? ($t->competition->name . ' (Tim)') : null)->filter())
+                    ->values()
+                    ->join(', ');
+
+                fputcsv($handle, [
+                    $no++,
+                    $p->participant_code,
+                    $p->name,
+                    $p->gender,
+                    $p->group ? $p->group->name : '-',
+                    $p->gradeLevel ? $p->gradeLevel->name : '-',
+                    $compNames !== '' ? $compNames : 'Belum ada lomba',
+                    $p->eligibility['label'],
+                    $p->eligibility['keterangan'],
+                    ($p->qrToken && $p->qrToken->isValid()) ? 'Aktif' : 'Nonaktif',
+                ]);
+            }
+
+            fclose($handle);
+        };
+
+        return response()->stream($callback, 200, $headers);
     }
 
     public function storeParticipant(Request $request)
