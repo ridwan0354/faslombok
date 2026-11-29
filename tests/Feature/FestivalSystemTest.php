@@ -390,6 +390,11 @@ class FestivalSystemTest extends TestCase
         $prayaPdf = $this->actingAs($master)->get(route('master.participants.export', ['group_id' => $prayaGroup->id, 'eligibility' => 'mismatch']));
         $prayaPdf->assertStatus(200);
         $this->assertStringContainsString('Data_Peserta_Tidak_Sesuai_TPQ_Waker_Cahaya_Insani_(Praya).pdf', (string) $prayaPdf->headers->get('content-disposition'));
+
+        $emptyPage = $this->actingAs($master)->get(route('master.participants', ['eligibility' => 'empty']));
+        $emptyPage->assertStatus(200);
+        $emptyPage->assertSee('Zidan Raziq Athazaky');
+        $emptyPage->assertSee('Belum Ada Lomba');
     }
 
     /**

@@ -183,6 +183,7 @@
                     <option value="">Semua Status</option>
                     <option value="eligible" {{ request('eligibility') === 'eligible' ? 'selected' : '' }}>Lolos / Sesuai</option>
                     <option value="mismatch" {{ request('eligibility') === 'mismatch' ? 'selected' : '' }}>Tidak Sesuai</option>
+                    <option value="empty" {{ request('eligibility') === 'empty' ? 'selected' : '' }}>Belum Pilih Lomba</option>
                 </select>
             </div>
             <div class="flex space-x-2">

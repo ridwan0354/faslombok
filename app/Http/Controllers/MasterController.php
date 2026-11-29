@@ -433,6 +433,8 @@ class MasterController extends Controller
             $items = $items->filter(fn($p) => $p->eligibility['status'] === 'mismatch')->values();
         } elseif ($eligibilityFilter === 'eligible') {
             $items = $items->filter(fn($p) => $p->eligibility['status'] === 'eligible')->values();
+        } elseif ($eligibilityFilter === 'empty') {
+            $items = $items->filter(fn($p) => $p->eligibility['status'] === 'empty')->values();
         }
 
         return $items;
@@ -521,6 +523,8 @@ class MasterController extends Controller
             $filterParts[] = 'Status: Tidak Sesuai';
         } elseif ($request->input('eligibility') === 'eligible') {
             $filterParts[] = 'Status: Lolos / Sesuai';
+        } elseif ($request->input('eligibility') === 'empty') {
+            $filterParts[] = 'Status: Belum Pilih Lomba';
         }
         if ($request->filled('search')) {
             $filterParts[] = 'Cari: "' . $request->input('search') . '"';
@@ -566,6 +570,8 @@ class MasterController extends Controller
             $nameParts[] = 'Tidak_Sesuai';
         } elseif ($request->input('eligibility') === 'eligible') {
             $nameParts[] = 'Lolos_Sesuai';
+        } elseif ($request->input('eligibility') === 'empty') {
+            $nameParts[] = 'Belum_Pilih_Lomba';
         }
 
         $sanitize = fn(string $val): string => trim((string) preg_replace('/[^A-Za-z0-9()_-]+/', '_', $val), '_');
