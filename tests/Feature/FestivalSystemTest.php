@@ -382,7 +382,13 @@ class FestivalSystemTest extends TestCase
         $groupedPdf = $this->actingAs($master)->get(route('master.participants.export', ['group_by_tpq' => 1]));
         $groupedPdf->assertStatus(200);
         $this->assertStringContainsString('application/pdf', (string) $groupedPdf->headers->get('content-type'));
+        $this->assertStringContainsString('Data_Peserta_Semua_TPQ_dan_Kelompok.pdf', (string) $groupedPdf->headers->get('content-disposition'));
         $this->assertStringStartsWith('%PDF-', $groupedPdf->getContent());
+
+        $prayaGroup = Group::where('code', 'PRY')->first();
+        $prayaPdf = $this->actingAs($master)->get(route('master.participants.export', ['group_id' => $prayaGroup->id, 'eligibility' => 'mismatch']));
+        $prayaPdf->assertStatus(200);
+        $this->assertStringContainsString('Data_Peserta_Tidak_Sesuai_TPQ_Waker_Cahaya_Insani_(Praya).pdf', (string) $prayaPdf->headers->get('content-disposition'));
     }
 
     /**

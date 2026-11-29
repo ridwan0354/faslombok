@@ -474,13 +474,18 @@ class MasterController extends Controller
         $emptyCount = $participants->filter(fn($p) => $p->eligibility['status'] === 'empty')->count();
 
         $filterParts = [];
+        $selectedGroup = null;
+        $selectedComp = null;
         if ($request->filled('group_id')) {
-            $grp = Group::find($request->input('group_id'));
-            if ($grp) $filterParts[] = 'Kelompok: ' . $grp->name;
+            $selectedGroup = Group::find($request->input('group_id'));
+            if ($selectedGroup) {
+                $groupDisplay = $selectedGroup->name . ($selectedGroup->area_name ? ' (' . $selectedGroup->area_name . ')' : '');
+                $filterParts[] = 'Kelompok: ' . $groupDisplay;
+            }
         }
         if ($request->filled('competition_id')) {
-            $comp = Competition::find($request->input('competition_id'));
-            if ($comp) $filterParts[] = 'Lomba: ' . $comp->name;
+            $selectedComp = Competition::find($request->input('competition_id'));
+            if ($selectedComp) $filterParts[] = 'Lomba: ' . $selectedComp->name;
         }
         if ($request->input('eligibility') === 'mismatch') {
             $filterParts[] = 'Status: Tidak Sesuai';
@@ -526,8 +531,29 @@ class MasterController extends Controller
             'filterSummary'
         ))->setPaper('a4', 'landscape');
 
-        $prefix = $groupByTpq ? 'Data_Peserta_Per_TPQ_FAS_Lombok_' : 'Data_Peserta_FAS_Lombok_';
-        $filename = $prefix . now()->format('Ymd_His') . '.pdf';
+        $nameParts = ['Data_Peserta'];
+        if ($request->input('eligibility') === 'mismatch') {
+            $nameParts[] = 'Tidak_Sesuai';
+        } elseif ($request->input('eligibility') === 'eligible') {
+            $nameParts[] = 'Lolos_Sesuai';
+        }
+
+        $sanitize = fn(string $val): string => trim((string) preg_replace('/[^A-Za-z0-9()_-]+/', '_', $val), '_');
+
+        if ($selectedGroup) {
+            $label = $selectedGroup->name . ($selectedGroup->area_name ? ' (' . $selectedGroup->area_name . ')' : '');
+            $nameParts[] = $sanitize($label);
+        } elseif ($groupByTpq) {
+            $nameParts[] = 'Semua_TPQ_dan_Kelompok';
+        } else {
+            $nameParts[] = 'Semua_TPQ';
+        }
+
+        if ($selectedComp) {
+            $nameParts[] = $sanitize($selectedComp->name);
+        }
+
+        $filename = implode('_', array_filter($nameParts)) . '.pdf';
 
         return $pdf->download($filename);
     }
