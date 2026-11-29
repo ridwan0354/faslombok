@@ -61,7 +61,7 @@
       {
         "name": "Pusaka Khoirul Asadulloh",
         "group": "TPQ Miftahul Khoir",
-        "grade": "TK_A",
+        "grade": "TK_B",
         "gender": "L"
       },
       {
@@ -85,7 +85,7 @@
       {
         "name": "Huwaida Zahia Sakhi",
         "group": "TPQ Miftahul Khoir",
-        "grade": "TK_A",
+        "grade": "TK_B",
         "gender": "P"
       },
       {
@@ -109,7 +109,7 @@
       {
         "name": "Nandhira Putri Azulfa",
         "group": "TPQ Miftahul Khoir",
-        "grade": "TK_A",
+        "grade": "TK_B",
         "gender": "P"
       },
       {
@@ -423,7 +423,7 @@
       {
         "name": "Fatkhan Tanju Huda",
         "group": "TPQ Miftahul Khoir",
-        "grade": "KELAS_2",
+        "grade": "KELAS_3",
         "gender": "L"
       },
       {
@@ -1139,7 +1139,7 @@
       {
         "name": "Alimah Nur Azizah",
         "group": "TPQ Miftahul Khoir",
-        "grade": "KELAS_6",
+        "grade": "KELAS_5",
         "gender": "P"
       },
       {
@@ -1747,49 +1747,49 @@
       {
         "name": "Zayyid Fawaz Arrazid",
         "group": "TPQ Miftahul Khoir",
-        "grade": "TK_A",
+        "grade": "PAUD",
         "gender": "L"
       },
       {
         "name": "Alifia Nur Adzkiya",
         "group": "TPQ Miftahul Khoir",
-        "grade": "TK_A",
+        "grade": "PAUD",
         "gender": "P"
       },
       {
         "name": "Falisha Nabila Huda",
         "group": "TPQ Miftahul Khoir",
-        "grade": "TK_A",
+        "grade": "PAUD",
         "gender": "P"
       },
       {
         "name": "Humaira Habiba Hanun",
         "group": "TPQ Miftahul Khoir",
-        "grade": "TK_A",
+        "grade": "PAUD",
         "gender": "P"
       },
       {
         "name": "Reyshaka Manggala Alfarizqy",
         "group": "TPQ Miftahul Khoir",
-        "grade": "TK_A",
+        "grade": "PAUD",
         "gender": "L"
       },
       {
         "name": "Aprily Aurora Rafifa",
         "group": "TPQ Miftahul Khoir",
-        "grade": "TK_A",
+        "grade": "TK_B",
         "gender": "P"
       },
       {
         "name": "Zafara Luluk Syauqiya",
         "group": "TPQ Miftahul Khoir",
-        "grade": "TK_A",
+        "grade": "TK_B",
         "gender": "P"
       },
       {
         "name": "Rumaisyah Almira Shanum",
         "group": "TPQ Miftahul Khoir",
-        "grade": "TK_A",
+        "grade": "TK_B",
         "gender": "P"
       },
       {
@@ -1904,7 +1904,7 @@
       {
         "name": "Digdaya Erlangga Ganesha Abiasih",
         "group": "TPQ Miftahul Khoir",
-        "grade": "KELAS_4",
+        "grade": "KELAS_5",
         "gender": "L"
       },
       {
@@ -2031,7 +2031,7 @@
           },
           {
             "name": "Fatkhan Tanju Huda",
-            "grade": "KELAS_2"
+            "grade": "KELAS_3"
           },
           {
             "name": "N. Fahira Salsabila Rahman"
@@ -2057,7 +2057,7 @@
           },
           {
             "name": "Alimah Nur Azizah",
-            "grade": "KELAS_6"
+            "grade": "KELAS_5"
           },
           {
             "name": "Habibah Khoirun Najwa",
