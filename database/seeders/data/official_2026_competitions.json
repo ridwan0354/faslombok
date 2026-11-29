@@ -290,7 +290,7 @@
       {
         "name": "Keenan Athaya Zayne",
         "group": "Prumnas",
-        "grade": "KELAS_1",
+        "grade": "TK_A",
         "gender": "L"
       },
       {
@@ -538,7 +538,7 @@
       {
         "name": "Andara Mehri Erinka Shani",
         "group": "Prumnas",
-        "grade": "KELAS_1",
+        "grade": "KELAS_2",
         "gender": "P"
       },
       {
@@ -756,7 +756,7 @@
       {
         "name": "Ainun Adiba Kusumah",
         "group": "Prumnas",
-        "grade": "KELAS_3",
+        "grade": "KELAS_4",
         "gender": "P"
       },
       {
@@ -1056,7 +1056,7 @@
       {
         "name": "Ahmad Al Azzazi Syaher",
         "group": "Prumnas",
-        "grade": "KELAS_3",
+        "grade": "KELAS_2",
         "gender": "L"
       },
       {
@@ -1216,7 +1216,7 @@
       {
         "name": "Fairuz Naufalin Maritsa",
         "group": "Prumnas",
-        "grade": "KELAS_3",
+        "grade": "KELAS_4",
         "gender": "P"
       },
       {
@@ -1349,7 +1349,7 @@
       {
         "name": "Zahira Kayisahrin",
         "group": "Prumnas",
-        "grade": "KELAS_5",
+        "grade": "KELAS_6",
         "gender": "P"
       }
     ]
@@ -1627,13 +1627,13 @@
       {
         "name": "Alexei Asshauqi Mukhtar Alfakhri",
         "group": "Prumnas",
-        "grade": "TK_A",
+        "grade": "PAUD",
         "gender": "L"
       },
       {
         "name": "Jaisy Husnu Mufiz Alhasaniy",
         "group": "Prumnas",
-        "grade": "TK_A",
+        "grade": "PAUD",
         "gender": "L"
       },
       {
@@ -1645,19 +1645,19 @@
       {
         "name": "Jasmine Almahyra Putri",
         "group": "Prumnas",
-        "grade": "TK_A",
+        "grade": "TK_B",
         "gender": "P"
       },
       {
         "name": "Muhammad Daffa Wardhana",
         "group": "Prumnas",
-        "grade": "TK_A",
+        "grade": "TK_B",
         "gender": "L"
       },
       {
         "name": "Mohammad Atta Faris Hidayatullah",
         "group": "Prumnas",
-        "grade": "TK_A",
+        "grade": "KELAS_2",
         "gender": "L"
       },
       {
@@ -2221,28 +2221,35 @@
         "group": "Prumnas",
         "members": [
           {
-            "name": "Alexei Asshauqi Mukhtar Alfakhri"
+            "name": "Alexei Asshauqi Mukhtar Alfakhri",
+            "grade": "PAUD"
           },
           {
-            "name": "Keenan Athaya Zayne"
+            "name": "Keenan Athaya Zayne",
+            "grade": "TK_A"
           },
           {
-            "name": "Jasmine Almahyra Putri"
+            "name": "Jasmine Almahyra Putri",
+            "grade": "TK_B"
           },
           {
-            "name": "Ahmad Al Azzazi Syaher"
+            "name": "Ahmad Al Azzazi Syaher",
+            "grade": "KELAS_2"
           },
           {
-            "name": "Andara Mehri Erinka Shani"
+            "name": "Andara Mehri Erinka Shani",
+            "grade": "KELAS_2"
           },
           {
-            "name": "Mohammad Atta Faris Hidayatullah"
+            "name": "Mohammad Atta Faris Hidayatullah",
+            "grade": "KELAS_2"
           },
           {
             "name": "Zafran Rafarinsah"
           },
           {
-            "name": "Zahira Kayisahrin"
+            "name": "Zahira Kayisahrin",
+            "grade": "KELAS_6"
           },
           {
             "name": "Byantara Nadhif Al Baikhaky"
@@ -2251,7 +2258,8 @@
             "name": "Muhammad Fahreza Dwi Ardana"
           },
           {
-            "name": "Ainun Adiba Kusumah"
+            "name": "Ainun Adiba Kusumah",
+            "grade": "KELAS_4"
           }
         ]
       },
