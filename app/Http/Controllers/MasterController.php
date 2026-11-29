@@ -375,10 +375,10 @@ class MasterController extends Controller
     protected function formatAllowedGradesHuman($allowedGrades): string
     {
         $names = $allowedGrades->pluck('name')->values();
-        if ($names->count() > 2 && $names->every(fn($n) => str_starts_with($n, 'Kelas ') && str_ends_with($n, ' SD/MI'))) {
+        if ($names->count() >= 2 && $names->every(fn($n) => str_starts_with($n, 'Kelas ') && (str_ends_with($n, ' SD') || str_ends_with($n, ' SD/MI')))) {
             $nums = $names->map(fn($n) => (int) preg_replace('/\D+/', '', $n))->values();
             if ($nums->last() - $nums->first() === $nums->count() - 1) {
-                return 'Kelas ' . $nums->first() . '–' . $nums->last() . ' SD/MI';
+                return 'Kelas ' . $nums->first() . '–' . $nums->last() . ' SD';
             }
         }
 

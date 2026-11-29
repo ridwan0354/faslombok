@@ -135,7 +135,7 @@
   {
     "name": "Baca Tilawati Jilid 1–3 (Kls 1–2)",
     "format": "individual",
-    "eligibility_rule": "Kelas 1–2 SD/MI",
+    "eligibility_rule": "Kelas 1–2 SD",
     "grades": [
       "KELAS_1",
       "KELAS_2"
@@ -310,7 +310,7 @@
   {
     "name": "Baca Tilawati Jilid 4–6 (Kls 3–4)",
     "format": "individual",
-    "eligibility_rule": "Kelas 3–4 SD/MI",
+    "eligibility_rule": "Kelas 3–4 SD",
     "grades": [
       "KELAS_3",
       "KELAS_4"
@@ -443,7 +443,7 @@
   {
     "name": "Hafalan Do'a Harian (Kls 1–2)",
     "format": "individual",
-    "eligibility_rule": "Kelas 1–2 SD/MI",
+    "eligibility_rule": "Kelas 1–2 SD",
     "grades": [
       "KELAS_1",
       "KELAS_2"
@@ -576,7 +576,7 @@
   {
     "name": "Hafalan Surat Pendek (Kls 1–2)",
     "format": "individual",
-    "eligibility_rule": "Kelas 1–2 SD/MI",
+    "eligibility_rule": "Kelas 1–2 SD",
     "grades": [
       "KELAS_1",
       "KELAS_2"
@@ -697,7 +697,7 @@
   {
     "name": "Hafalan Surat Pendek (Kls 3–4)",
     "format": "individual",
-    "eligibility_rule": "Kelas 3–4 SD/MI",
+    "eligibility_rule": "Kelas 3–4 SD",
     "grades": [
       "KELAS_3",
       "KELAS_4"
@@ -788,7 +788,7 @@
   {
     "name": "Hafalan Asma'ul Husna (Kls 4–6)",
     "format": "individual",
-    "eligibility_rule": "Kelas 4–6 SD/MI",
+    "eligibility_rule": "Kelas 4–6 SD",
     "grades": [
       "KELAS_4",
       "KELAS_5",
@@ -892,7 +892,7 @@
   {
     "name": "Baca Tulis Pegon (Kls 1–6 / Kls 5–6)",
     "format": "individual",
-    "eligibility_rule": "Kelas 1–6 SD/MI (Form: Kls 1–6 | Excel: Kls 5–6)",
+    "eligibility_rule": "Kelas 1–6 SD (Form: Kls 1–6 | Excel: Kls 5–6)",
     "grades": [
       "KELAS_1",
       "KELAS_2",
@@ -987,7 +987,7 @@
   {
     "name": "Adzan (Kls 1–6)",
     "format": "individual",
-    "eligibility_rule": "Kelas 1–6 SD/MI",
+    "eligibility_rule": "Kelas 1–6 SD",
     "grades": [
       "KELAS_1",
       "KELAS_2",
@@ -1082,7 +1082,7 @@
   {
     "name": "Da'i Cilik (Kls 1–6)",
     "format": "individual",
-    "eligibility_rule": "Kelas 1–6 SD/MI",
+    "eligibility_rule": "Kelas 1–6 SD",
     "grades": [
       "KELAS_1",
       "KELAS_2",
@@ -1153,7 +1153,7 @@
   {
     "name": "Kaligrafi Alhamdulillah (Kls 1–6)",
     "format": "individual",
-    "eligibility_rule": "Kelas 1–6 SD/MI",
+    "eligibility_rule": "Kelas 1–6 SD",
     "grades": [
       "KELAS_1",
       "KELAS_2",
@@ -1266,7 +1266,7 @@
   {
     "name": "Baca Al-Qur'an & Tajwid (Kls 5–6)",
     "format": "individual",
-    "eligibility_rule": "Kelas 5–6 SD/MI",
+    "eligibility_rule": "Kelas 5–6 SD",
     "grades": [
       "KELAS_5",
       "KELAS_6"
@@ -1827,7 +1827,7 @@
   {
     "name": "Dalil-Dalil (Kls 5–6)",
     "format": "individual",
-    "eligibility_rule": "Kelas 5–6 SD/MI",
+    "eligibility_rule": "Kelas 5–6 SD",
     "grades": [
       "KELAS_5",
       "KELAS_6"
@@ -1954,7 +1954,7 @@
   {
     "name": "Yel-Yel (Kls 1–6)",
     "format": "team",
-    "eligibility_rule": "Kelas 1–6 SD/MI",
+    "eligibility_rule": "Kelas 1–6 SD",
     "grades": [
       "KELAS_1",
       "KELAS_2",

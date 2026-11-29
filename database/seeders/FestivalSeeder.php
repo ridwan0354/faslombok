@@ -88,12 +88,12 @@ class FestivalSeeder extends Seeder
             ['code' => 'PAUD', 'name' => 'PAUD', 'sort_order' => 1],
             ['code' => 'TK_A', 'name' => 'TK A', 'sort_order' => 2],
             ['code' => 'TK_B', 'name' => 'TK B', 'sort_order' => 3],
-            ['code' => 'KELAS_1', 'name' => 'Kelas 1 SD/MI', 'sort_order' => 4],
-            ['code' => 'KELAS_2', 'name' => 'Kelas 2 SD/MI', 'sort_order' => 5],
-            ['code' => 'KELAS_3', 'name' => 'Kelas 3 SD/MI', 'sort_order' => 6],
-            ['code' => 'KELAS_4', 'name' => 'Kelas 4 SD/MI', 'sort_order' => 7],
-            ['code' => 'KELAS_5', 'name' => 'Kelas 5 SD/MI', 'sort_order' => 8],
-            ['code' => 'KELAS_6', 'name' => 'Kelas 6 SD/MI', 'sort_order' => 9],
+            ['code' => 'KELAS_1', 'name' => 'Kelas 1 SD', 'sort_order' => 4],
+            ['code' => 'KELAS_2', 'name' => 'Kelas 2 SD', 'sort_order' => 5],
+            ['code' => 'KELAS_3', 'name' => 'Kelas 3 SD', 'sort_order' => 6],
+            ['code' => 'KELAS_4', 'name' => 'Kelas 4 SD', 'sort_order' => 7],
+            ['code' => 'KELAS_5', 'name' => 'Kelas 5 SD', 'sort_order' => 8],
+            ['code' => 'KELAS_6', 'name' => 'Kelas 6 SD', 'sort_order' => 9],
         ];
 
         $grades = [];
