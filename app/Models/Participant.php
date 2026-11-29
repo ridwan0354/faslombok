@@ -19,6 +19,8 @@ class Participant extends Model
         'birth_date',
         'phone',
         'active',
+        'eligibility_override',
+        'eligibility_note',
     ];
 
     protected function casts(): array
@@ -26,6 +28,7 @@ class Participant extends Model
         return [
             'birth_date' => 'date',
             'active' => 'boolean',
+            'eligibility_override' => 'boolean',
         ];
     }
 

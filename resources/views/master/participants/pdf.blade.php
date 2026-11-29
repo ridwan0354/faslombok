@@ -181,7 +181,7 @@
                             @elseif($isEmpty)
                                 <span class="badge badge-empty">Belum Ada Lomba</span>
                             @else
-                                <span class="badge badge-ok">Lolos / Sesuai</span>
+                                <span class="badge badge-ok">{{ $p->eligibility['label'] }}</span>
                             @endif
                         </td>
                         <td class="{{ $isMismatch ? 'note-err' : '' }}">

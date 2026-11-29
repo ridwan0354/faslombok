@@ -352,9 +352,22 @@ class MasterController extends Controller
             }
         }
 
+        if ($participant->eligibility_override && $competitions->isNotEmpty()) {
+            return [
+                'status' => 'eligible',
+                'is_override' => true,
+                'label' => 'Lolos (Izin Khusus)',
+                'is_eligible' => true,
+                'mismatched_competition_ids' => [],
+                'reasons' => [],
+                'keterangan' => $participant->eligibility_note ?: 'Diloloskan panitia (izin khusus)',
+            ];
+        }
+
         if (!empty($reasons)) {
             return [
                 'status' => 'mismatch',
+                'is_override' => false,
                 'label' => 'Tidak Sesuai',
                 'is_eligible' => false,
                 'mismatched_competition_ids' => $mismatchedIds,
@@ -365,6 +378,7 @@ class MasterController extends Controller
 
         return [
             'status' => 'eligible',
+            'is_override' => false,
             'label' => 'Lolos / Sesuai',
             'is_eligible' => true,
             'mismatched_competition_ids' => [],
@@ -644,6 +658,23 @@ class MasterController extends Controller
         }
 
         return redirect()->route('master.participants')->with('success', "Peserta {$participant->name} ({$participant->participant_code}) berhasil didaftarkan.");
+    }
+
+    public function toggleParticipantEligibility(Request $request, Participant $participant)
+    {
+        $newState = !$participant->eligibility_override;
+        $participant->update([
+            'eligibility_override' => $newState,
+            'eligibility_note' => $newState
+                ? ($request->input('note') ?: 'Diloloskan panitia (izin khusus)')
+                : null,
+        ]);
+
+        $msg = $newState
+            ? "Peserta {$participant->name} berhasil diloloskan (Izin Khusus)."
+            : "Status izin khusus untuk {$participant->name} dibatalkan.";
+
+        return back()->with('success', $msg);
     }
 
     public function updateParticipant(Request $request, Participant $participant)

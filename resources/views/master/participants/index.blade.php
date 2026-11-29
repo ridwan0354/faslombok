@@ -291,11 +291,11 @@
                                     {{ $p->eligibility['keterangan'] }}
                                 </p>
                             @elseif($p->eligibility['status'] === 'eligible')
-                                <span class="inline-block px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800">
-                                    Lolos / Sesuai
+                                <span class="inline-block px-2 py-0.5 rounded-full text-[10px] font-bold {{ !empty($p->eligibility['is_override']) ? 'bg-teal-100 text-teal-800 border border-teal-300' : 'bg-emerald-100 text-emerald-800' }}">
+                                    {{ $p->eligibility['label'] }}
                                 </span>
-                                @if(\Illuminate\Support\Str::startsWith($p->eligibility['keterangan'], 'Lolos ('))
-                                    <p class="text-[11px] text-emerald-700 mt-1 leading-snug max-w-[230px]">
+                                @if(!empty($p->eligibility['is_override']) || \Illuminate\Support\Str::startsWith($p->eligibility['keterangan'], 'Lolos ('))
+                                    <p class="text-[11px] {{ !empty($p->eligibility['is_override']) ? 'text-teal-700' : 'text-emerald-700' }} mt-1 leading-snug max-w-[230px]">
                                         {{ $p->eligibility['keterangan'] }}
                                     </p>
                                 @endif
@@ -318,6 +318,26 @@
                         </td>
                         <td class="py-3.5 px-4 text-right whitespace-nowrap">
                             <div class="flex items-center justify-end space-x-1.5">
+                                @if($p->eligibility['status'] === 'mismatch')
+                                    <form action="{{ route('master.participants.toggle-eligibility', $p->id) }}" method="POST" class="inline">
+                                        @csrf
+                                        <button type="submit"
+                                                title="Loloskan peserta ini sebagai pengecualian khusus"
+                                                class="px-2.5 py-1.5 rounded-lg bg-teal-600 hover:bg-teal-700 text-white font-bold text-xs shadow-xs transition-colors flex items-center space-x-1 cursor-pointer">
+                                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                                            <span>Loloskan</span>
+                                        </button>
+                                    </form>
+                                @elseif(!empty($p->eligibility['is_override']))
+                                    <form action="{{ route('master.participants.toggle-eligibility', $p->id) }}" method="POST" class="inline">
+                                        @csrf
+                                        <button type="submit"
+                                                title="Batalkan status izin khusus"
+                                                class="px-2.5 py-1.5 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-300 font-bold text-xs transition-colors cursor-pointer">
+                                            Batal Lolos
+                                        </button>
+                                    </form>
+                                @endif
                                 <button type="button" 
                                         @click="openEdit(@js([
                                             'id' => $p->id,

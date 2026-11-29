@@ -395,6 +395,31 @@ class FestivalSystemTest extends TestCase
         $emptyPage->assertStatus(200);
         $emptyPage->assertSee('Zidan Raziq Athazaky');
         $emptyPage->assertSee('Belum Ada Lomba');
+
+        // Master can override/approve special-case downward participant ("Loloskan") & undo ("Batal Lolos")
+        $atta = Participant::where('participant_code', 'FAS-2026-0168')->first();
+        $this->assertNotNull($atta);
+
+        $this->actingAs($master)
+            ->post(route('master.participants.toggle-eligibility', $atta->id))
+            ->assertRedirect();
+
+        $atta->refresh();
+        $this->assertTrue($atta->eligibility_override);
+
+        $afterOverride = $this->actingAs($master)->get(route('master.participants', ['search' => 'atta']));
+        $afterOverride->assertStatus(200);
+        $afterOverride->assertSee('Lolos (Izin Khusus)');
+        $afterOverride->assertSee('Batal Lolos');
+
+        $mismatchAfter = $this->actingAs($master)->get(route('master.participants', ['eligibility' => 'mismatch']));
+        $mismatchAfter->assertDontSee('Mohammad Atta Faris Hidayatullah');
+
+        // Toggle back restores mismatch status
+        $this->actingAs($master)
+            ->post(route('master.participants.toggle-eligibility', $atta->id))
+            ->assertRedirect();
+        $this->assertFalse($atta->fresh()->eligibility_override);
     }
 
     /**
