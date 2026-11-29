@@ -189,8 +189,24 @@
                 </a>
             </div>
         </form>
-        <div class="text-[11px] text-slate-500 font-medium px-1">
-            Menampilkan <span class="font-bold text-slate-800">{{ $participants->total() }}</span> peserta terdaftar.
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-1 px-1">
+            <div class="text-[11px] text-slate-500 font-medium">
+                Menampilkan <span class="font-bold text-slate-800">{{ $participants->total() }}</span> peserta terdaftar.
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+                <a href="{{ route('master.participants.export', request()->only(['search', 'group_id', 'competition_id', 'eligibility'])) }}"
+                   class="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-xs transition-colors">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+                    <span>Download PDF (Sesuai Filter)</span>
+                </a>
+                @if(request('eligibility') !== 'mismatch')
+                <a href="{{ route('master.participants.export', array_merge(request()->only(['search', 'group_id', 'competition_id']), ['eligibility' => 'mismatch'])) }}"
+                   class="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-800 border border-rose-200 font-bold text-xs transition-colors">
+                    <svg class="w-3.5 h-3.5 text-rose-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+                    <span>Download Tidak Sesuai (PDF)</span>
+                </a>
+                @endif
+            </div>
         </div>
     </div>
 
