@@ -55,7 +55,7 @@
       {
         "name": "Utari Hamida Hariyanti",
         "group": "TPQ Darrul Ilmi",
-        "grade": "TK_A",
+        "grade": "TK_B",
         "gender": "P"
       },
       {
@@ -403,7 +403,7 @@
         "gender": "P"
       },
       {
-        "name": "Sabila Rahma Aqnia",
+        "name": "Sabila Rahma Agnia",
         "group": "TPQ Darrul Ilmi",
         "grade": "KELAS_3",
         "gender": "P"
@@ -532,7 +532,7 @@
       {
         "name": "Azzura Vania Azizia",
         "group": "TPQ Darrul Ilmi",
-        "grade": "KELAS_1",
+        "grade": "KELAS_2",
         "gender": "P"
       },
       {
@@ -623,7 +623,7 @@
       {
         "name": "Cendayam Maharani",
         "group": "TPQ Darrul Ilmi",
-        "grade": "KELAS_1",
+        "grade": "KELAS_2",
         "gender": "P"
       },
       {
@@ -1044,7 +1044,7 @@
       {
         "name": "Habib Abdurrahman",
         "group": "TPQ Darrul Ilmi",
-        "grade": "KELAS_3",
+        "grade": "KELAS_6",
         "gender": "L"
       },
       {
@@ -1145,7 +1145,7 @@
       {
         "name": "Dean Afsheen Myesha",
         "group": "TPQ Darrul Ilmi",
-        "grade": "KELAS_3",
+        "grade": "KELAS_6",
         "gender": "P"
       }
     ]
@@ -1204,7 +1204,7 @@
       {
         "name": "Alesha Azzahra Alfathunnisa",
         "group": "TPQ Darrul Ilmi",
-        "grade": "KELAS_3",
+        "grade": "KELAS_1",
         "gender": "P"
       },
       {
@@ -1232,9 +1232,9 @@
         "gender": "P"
       },
       {
-        "name": "Afdan Khairusabit",
+        "name": "Afdan Khoirussabit",
         "group": "TPQ Darrul Ilmi",
-        "grade": "KELAS_3",
+        "grade": "KELAS_6",
         "gender": "L"
       },
       {
@@ -1519,7 +1519,7 @@
       {
         "name": "Ayuna Silvana Azizah",
         "group": "TPQ Darrul Ilmi",
-        "grade": "TK_A",
+        "grade": "PAUD",
         "gender": "P"
       },
       {
@@ -1531,97 +1531,97 @@
       {
         "name": "Kirana Prameswari",
         "group": "TPQ Darrul Ilmi",
-        "grade": "TK_A",
+        "grade": "TK_B",
         "gender": "P"
       },
       {
         "name": "Mahardika Syauqi Izzuddin",
         "group": "TPQ Darrul Ilmi",
-        "grade": "TK_A",
+        "grade": "PAUD",
         "gender": "L"
       },
       {
         "name": "Azka Rangga Purnama",
         "group": "TPQ Darrul Ilmi",
-        "grade": "TK_A",
+        "grade": "PAUD",
         "gender": "L"
       },
       {
         "name": "Arsya Rangga Purnama",
         "group": "TPQ Darrul Ilmi",
-        "grade": "TK_A",
+        "grade": "PAUD",
         "gender": "L"
       },
       {
         "name": "Nayanika Eunoia Arunika",
         "group": "TPQ Darrul Ilmi",
-        "grade": "TK_A",
+        "grade": "TK_B",
         "gender": "P"
       },
       {
         "name": "Binar Aruna Khanzabbya",
         "group": "TPQ Darrul Ilmi",
-        "grade": "TK_A",
+        "grade": "PAUD",
         "gender": "P"
       },
       {
         "name": "Muhammad Kholifa Firdaus",
         "group": "TPQ Darrul Ilmi",
-        "grade": "TK_A",
+        "grade": "PAUD",
         "gender": "L"
       },
       {
         "name": "Cantika Khoirunnisa",
         "group": "TPQ Darrul Ilmi",
-        "grade": "TK_A",
+        "grade": "TK_B",
         "gender": "P"
       },
       {
         "name": "Kesatria Paramarta",
         "group": "TPQ Darrul Ilmi",
-        "grade": "TK_A",
+        "grade": "PAUD",
         "gender": "L"
       },
       {
         "name": "Felinta Agish Maheswari Dayana",
         "group": "TPQ Darrul Ilmi",
-        "grade": "TK_A",
+        "grade": "PAUD",
         "gender": "P"
       },
       {
         "name": "Kanaya Ramadhani Sofyan",
         "group": "TPQ Darrul Ilmi",
-        "grade": "TK_A",
+        "grade": "PAUD",
         "gender": "P"
       },
       {
         "name": "Zalina Mecca Madina",
         "group": "TPQ Darrul Ilmi",
-        "grade": "TK_A",
+        "grade": "PAUD",
         "gender": "P"
       },
       {
         "name": "Muhammad Alsaki Bhara Wiradika",
         "group": "TPQ Darrul Ilmi",
-        "grade": "TK_A",
+        "grade": "PAUD",
         "gender": "L"
       },
       {
         "name": "Nayra Cahya Ningsih",
         "group": "TPQ Darrul Ilmi",
-        "grade": "TK_A",
+        "grade": "PAUD",
         "gender": "P"
       },
       {
         "name": "Ezra Niskala N.",
         "group": "TPQ Darrul Ilmi",
-        "grade": "TK_A",
+        "grade": "PAUD",
         "gender": "L"
       },
       {
         "name": "Gavin Zavier Ahtar",
         "group": "TPQ Darrul Ilmi",
-        "grade": "TK_A",
+        "grade": "TK_B",
         "gender": "L"
       },
       {
@@ -1886,7 +1886,7 @@
       {
         "name": "Muhammad Ubaydillah Alfarizy",
         "group": "TPQ Darrul Ilmi",
-        "grade": "KELAS_5",
+        "grade": "KELAS_6",
         "gender": "L"
       },
       {
@@ -1928,7 +1928,7 @@
       {
         "name": "Muhammad Galif Suradi",
         "group": "TPQ Darrul Ilmi",
-        "grade": "KELAS_5",
+        "grade": "KELAS_6",
         "gender": "L"
       },
       {
@@ -2158,46 +2158,60 @@
         "group": "TPQ Darrul Ilmi",
         "members": [
           {
-            "name": "Muhammad Galif Suradi"
+            "name": "Muhammad Galif Suradi",
+            "grade": "KELAS_6"
           },
           {
-            "name": "Bhara Abizar Alfarizqi"
+            "name": "Bhara Abizar Alfarizqi",
+            "grade": "KELAS_3"
           },
           {
-            "name": "Azmi Al Hafidzi"
+            "name": "Azmi Al Hafidzi",
+            "grade": "KELAS_3"
           },
           {
-            "name": "Fathan Izza Mahendra"
+            "name": "Fathan Izza Mahendra",
+            "grade": "KELAS_1"
           },
           {
-            "name": "Dean Afsheen Myesha"
+            "name": "Dean Afsheen Myesha",
+            "grade": "KELAS_6"
           },
           {
-            "name": "Chelyn Afreen Althafia"
+            "name": "Chelyn Afreen Althafia",
+            "grade": "KELAS_1"
           },
           {
-            "name": "Cendayam Maharani"
+            "name": "Cendayam Maharani",
+            "grade": "KELAS_2"
           },
           {
-            "name": "Kirana Prameswari"
+            "name": "Kirana Prameswari",
+            "grade": "TK_B"
           },
           {
-            "name": "Ashalina Rahma Rumaiza"
+            "name": "Ashalina Rahma Rumaiza",
+            "grade": "KELAS_4"
           },
           {
-            "name": "Azzura Vania Azizia"
+            "name": "Azzura Vania Azizia",
+            "grade": "KELAS_2"
           },
           {
-            "name": "Nayanika Eunoia Arunika"
+            "name": "Nayanika Eunoia Arunika",
+            "grade": "TK_B"
           },
           {
-            "name": "Bunga Rojabia"
+            "name": "Bunga Rojabia",
+            "grade": "KELAS_5"
           },
           {
-            "name": "Utari Hamida Hariyanti"
+            "name": "Utari Hamida Hariyanti",
+            "grade": "TK_B"
           },
           {
-            "name": "Alesha Azzahra Alfathunnisa"
+            "name": "Alesha Azzahra Alfathunnisa",
+            "grade": "KELAS_1"
           }
         ]
       },

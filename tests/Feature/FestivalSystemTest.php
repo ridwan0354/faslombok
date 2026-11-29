@@ -733,13 +733,13 @@ class FestivalSystemTest extends TestCase
     }
 
     /**
-     * Test official 2026 seeded data integrity (15 competitions incl. Yel-Yel, 45 judges, 212 participants, 9 teams, 74 team members)
+     * Test official 2026 seeded data integrity (15 competitions incl. Yel-Yel, 45 judges, 219 participants, 9 teams, 74 team members)
      */
     public function test_official_2026_seeded_dataset_integrity(): void
     {
         $this->assertEquals(15, Competition::count());
         $this->assertEquals(45, User::where('role', 'judge')->count());
-        $this->assertEquals(212, Participant::count());
+        $this->assertEquals(219, Participant::count());
         $this->assertEquals(9, Team::count());
         $this->assertEquals(217, Entry::count());
         $this->assertEquals(74, \App\Models\TeamMember::count());

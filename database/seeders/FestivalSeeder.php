@@ -144,18 +144,31 @@ class FestivalSeeder extends Seeder
             );
         }
 
-        // Additional registered participant without competition assignment yet
-        if (isset($groupsMap['TPQ Waker Cahaya Insani']) && isset($grades['PAUD'])) {
-            $zidan = Participant::firstOrCreate(
-                ['event_id' => $event->id, 'name' => 'Zidan Raziq Athazaky', 'group_id' => $groupsMap['TPQ Waker Cahaya Insani']->id],
-                [
-                    'grade_id' => $grades['PAUD']->id,
-                    'participant_code' => sprintf('FAS-2026-%04d', $participantCounter++),
-                    'gender' => 'L',
-                    'active' => true,
-                ]
-            );
-            $qrService->getOrCreateForParticipant($zidan);
+        // Additional registered participants without individual/team competition assignment yet
+        $extraParticipants = [
+            ['name' => 'Zidan Raziq Athazaky', 'group' => 'TPQ Waker Cahaya Insani', 'grade' => 'PAUD', 'gender' => 'L'],
+            ['name' => 'Bhara Arshaka Wiratama', 'group' => 'TPQ Darrul Ilmi', 'grade' => 'PAUD', 'gender' => 'L'],
+            ['name' => 'Faza Aulia Mahendra', 'group' => 'TPQ Darrul Ilmi', 'grade' => 'PAUD', 'gender' => 'P'],
+            ['name' => 'Riona Abbyanka Assalamy', 'group' => 'TPQ Darrul Ilmi', 'grade' => 'PAUD', 'gender' => 'P'],
+            ['name' => 'Kaeyla Dwi Putri', 'group' => 'TPQ Darrul Ilmi', 'grade' => 'KELAS_1', 'gender' => 'P'],
+            ['name' => 'Muhammad Auliya Firdaus', 'group' => 'TPQ Darrul Ilmi', 'grade' => 'KELAS_2', 'gender' => 'L'],
+            ['name' => 'Zaidan Altaf Brian. E', 'group' => 'TPQ Darrul Ilmi', 'grade' => 'KELAS_2', 'gender' => 'L'],
+            ['name' => 'Muhammad Almalik Firdaus', 'group' => 'TPQ Darrul Ilmi', 'grade' => 'KELAS_5', 'gender' => 'L'],
+        ];
+
+        foreach ($extraParticipants as $ep) {
+            if (isset($groupsMap[$ep['group']]) && isset($grades[$ep['grade']])) {
+                $created = Participant::firstOrCreate(
+                    ['event_id' => $event->id, 'name' => $ep['name'], 'group_id' => $groupsMap[$ep['group']]->id],
+                    [
+                        'grade_id' => $grades[$ep['grade']]->id,
+                        'participant_code' => sprintf('FAS-2026-%04d', $participantCounter++),
+                        'gender' => $ep['gender'],
+                        'active' => true,
+                    ]
+                );
+                $qrService->getOrCreateForParticipant($created);
+            }
         }
     }
 
