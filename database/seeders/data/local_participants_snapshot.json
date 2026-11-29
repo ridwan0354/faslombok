@@ -1,0 +1,2796 @@
+{
+    "groups": [
+        {
+            "code": "AMP",
+            "name": "Ampenan"
+        },
+        {
+            "code": "MTR",
+            "name": "TPQ Darrul Ilmi"
+        },
+        {
+            "code": "CKR",
+            "name": "TPQ Nasrullah"
+        },
+        {
+            "code": "SDK",
+            "name": "TPQ Baiturrahman"
+        },
+        {
+            "code": "PRY",
+            "name": "TPQ Waker Cahaya Insani"
+        },
+        {
+            "code": "PGT",
+            "name": "Pagutan"
+        },
+        {
+            "code": "PRM",
+            "name": "Prumnas"
+        },
+        {
+            "code": "NRM",
+            "name": "TPQ Al-Hidayah"
+        },
+        {
+            "code": "SLG",
+            "name": "TPQ Miftahul Khoir"
+        }
+    ],
+    "participants": [
+        {
+            "code": "FAS-2026-0001",
+            "name": "Nirmala Nur Hafidzah",
+            "group_code": "PRY",
+            "grade_code": "PAUD",
+            "gender": "P",
+            "active": true,
+            "competitions": [
+                "Hafalan Do'a Harian (TK A & B)"
+            ],
+            "team_competitions": []
+        },
+        {
+            "code": "FAS-2026-0002",
+            "name": "Utari Hamida Hariyanti",
+            "group_code": "MTR",
+            "grade_code": "TK_B",
+            "gender": "P",
+            "active": true,
+            "competitions": [
+                "Hafalan Do'a Harian (TK A & B)"
+            ],
+            "team_competitions": [
+                "Yel-Yel (Kls 1–6)"
+            ]
+        },
+        {
+            "code": "FAS-2026-0003",
+            "name": "Pusaka Khoirul Asadulloh",
+            "group_code": "SLG",
+            "grade_code": "TK_B",
+            "gender": "L",
+            "active": true,
+            "competitions": [
+                "Hafalan Do'a Harian (TK A & B)"
+            ],
+            "team_competitions": []
+        },
+        {
+            "code": "FAS-2026-0004",
+            "name": "Assiyfa Ainul Qolby",
+            "group_code": "SDK",
+            "grade_code": "TK_A",
+            "gender": "P",
+            "active": true,
+            "competitions": [
+                "Hafalan Do'a Harian (TK A & B)"
+            ],
+            "team_competitions": []
+        },
+        {
+            "code": "FAS-2026-0005",
+            "name": "Fayollah Mecca Kurniawan",
+            "group_code": "CKR",
+            "grade_code": "TK_B",
+            "gender": "P",
+            "active": true,
+            "competitions": [
+                "Hafalan Do'a Harian (TK A & B)"
+            ],
+            "team_competitions": []
+        },
+        {
+            "code": "FAS-2026-0006",
+            "name": "M. Bilal Firdaus",
+            "group_code": "PRY",
+            "grade_code": "PAUD",
+            "gender": "L",
+            "active": true,
+            "competitions": [
+                "Hafalan Do'a Harian (TK A & B)"
+            ],
+            "team_competitions": []
+        },
+        {
+            "code": "FAS-2026-0007",
+            "name": "Huwaida Zahia Sakhi",
+            "group_code": "SLG",
+            "grade_code": "TK_B",
+            "gender": "P",
+            "active": true,
+            "competitions": [
+                "Hafalan Do'a Harian (TK A & B)"
+            ],
+            "team_competitions": []
+        },
+        {
+            "code": "FAS-2026-0008",
+            "name": "Giandra Saheel Arnafa",
+            "group_code": "SDK",
+            "grade_code": "TK_A",
+            "gender": "L",
+            "active": true,
+            "competitions": [
+                "Hafalan Do'a Harian (TK A & B)"
+            ],
+            "team_competitions": []
+        },
+        {
+            "code": "FAS-2026-0009",
+            "name": "Sheza Almahyra Hasanuddin",
+            "group_code": "CKR",
+            "grade_code": "TK_A",
+            "gender": "P",
+            "active": true,
+            "competitions": [
+                "Hafalan Do'a Harian (TK A & B)"
+            ],
+            "team_competitions": []
+        },
+        {
+            "code": "FAS-2026-0010",
+            "name": "Alfian Rafansa Suryadi",
+            "group_code": "PRY",
+            "grade_code": "PAUD",
+            "gender": "L",
+            "active": true,
+            "competitions": [
+                "Hafalan Do'a Harian (TK A & B)"
+            ],
+            "team_competitions": []
+        },
+        {
+            "code": "FAS-2026-0011",
+            "name": "Nandhira Putri Azulfa",
+            "group_code": "SLG",
+            "grade_code": "TK_B",
+            "gender": "P",
+            "active": true,
+            "competitions": [
+                "Hafalan Do'a Harian (TK A & B)"
+            ],
+            "team_competitions": []
+        },
+        {
+            "code": "FAS-2026-0012",
+            "name": "Almahyra Reyna Putri Utomo",
+            "group_code": "PGT",
+            "grade_code": "TK_A",
+            "gender": "P",
+            "active": true,
+            "competitions": [
+                "Hafalan Do'a Harian (TK A & B)"
+            ],
+            "team_competitions": []
+        },
+        {
+            "code": "FAS-2026-0013",
+            "name": "Ayra Hafshah Mahabbah",
+            "group_code": "SDK",
+            "grade_code": "TK_A",
+            "gender": "P",
+            "active": true,
+            "competitions": [
+                "Hafalan Do'a Harian (TK A & B)"
+            ],
+            "team_competitions": []
+        },
+        {
+            "code": "FAS-2026-0014",
+            "name": "Azka Maudya Qolbi",
+            "group_code": "CKR",
+            "grade_code": "PAUD",
+            "gender": "P",
+            "active": true,
+            "competitions": [
+                "Hafalan Do'a Harian (TK A & B)"
+            ],
+            "team_competitions": []
+        },
+        {
+            "code": "FAS-2026-0015",
+            "name": "Umar Rosyid Setiawan",
+            "group_code": "SLG",
+            "grade_code": "KELAS_1",
+            "gender": "L",
+            "active": true,
+            "competitions": [
+                "Baca Tilawati Jilid 1–3 (Kls 1–2)"
+            ],
+            "team_competitions": [
+                "Yel-Yel (Kls 1–6)"
+            ]
+        },
+        {
+            "code": "FAS-2026-0016",
+            "name": "Lalu Rahardean Haryatama",
+            "group_code": "PRY",
+            "grade_code": "KELAS_1",
+            "gender": "L",
+            "active": true,
+            "competitions": [
+                "Baca Tilawati Jilid 1–3 (Kls 1–2)"
+            ],
+            "team_competitions": []
+        },
+        {
+            "code": "FAS-2026-0017",
+            "name": "Ahmad Algory Arfandi",
+            "group_code": "CKR",
+            "grade_code": "KELAS_1",
+            "gender": "L",
+            "active": true,
+            "competitions": [
+                "Baca Tilawati Jilid 1–3 (Kls 1–2)"
+            ],
+            "team_competitions": []
+        },
+        {
+            "code": "FAS-2026-0018",
+            "name": "Chelyn Afreen Althafia",
+            "group_code": "MTR",
+            "grade_code": "KELAS_1",
+            "gender": "P",
+            "active": true,
+            "competitions": [
+                "Baca Tilawati Jilid 1–3 (Kls 1–2)"
+            ],
+            "team_competitions": [
+                "Yel-Yel (Kls 1–6)"
+            ]
+        },
+        {
+            "code": "FAS-2026-0019",
+            "name": "Jenahara Kheswari Hibatillah",
+            "group_code": "SDK",
+            "grade_code": "KELAS_1",
+            "gender": "P",
+            "active": true,
+            "competitions": [
+                "Baca Tilawati Jilid 1–3 (Kls 1–2)"
+            ],
+            "team_competitions": [
+                "Yel-Yel (Kls 1–6)"
+            ]
+        },
+        {
+            "code": "FAS-2026-0020",
+            "name": "Aimar Benzema",
+            "group_code": "NRM",
+            "grade_code": "KELAS_1",
+            "gender": "L",
+            "active": true,
+            "competitions": [
+                "Baca Tilawati Jilid 1–3 (Kls 1–2)"
+            ],
+            "team_competitions": []
+        },
+        {
+            "code": "FAS-2026-0021",
+            "name": "N. Fahira Salsabila Rahman",
+            "group_code": "SLG",
+            "grade_code": "KELAS_1",
+            "gender": "P",
+            "active": true,
+            "competitions": [
+                "Baca Tilawati Jilid 1–3 (Kls 1–2)"
+            ],
+            "team_competitions": [
+                "Yel-Yel (Kls 1–6)"
+            ]
+        },
+        {
+            "code": "FAS-2026-0022",
+            "name": "Alisha Ikhrasya Zahra Sabrina",
+            "group_code": "AMP",
+            "grade_code": "KELAS_1",
+            "gender": "P",
+            "active": true,
+            "competitions": [
+                "Baca Tilawati Jilid 1–3 (Kls 1–2)"
+            ],
+            "team_competitions": []
+        },
+        {
+            "code": "FAS-2026-0023",
+            "name": "Baiq Halwa",
+            "group_code": "PRY",
+            "grade_code": "KELAS_3",
+            "gender": "P",
+            "active": true,
+            "competitions": [
+                "Baca Tilawati Jilid 1–3 (Kls 1–2)"
+            ],
+            "team_competitions": []
+        },
+        {
+            "code": "FAS-2026-0024",
+            "name": "Nauren Alesya Putri",
+            "group_code": "CKR",
+            "grade_code": "KELAS_1",
+            "gender": "P",
+            "active": true,
+            "competitions": [
+                "Baca Tilawati Jilid 1–3 (Kls 1–2)"
+            ],
+            "team_competitions": []
+        },
+        {
+            "code": "FAS-2026-0025",
+            "name": "Aisya Putri Melati",
+            "group_code": "SDK",
+            "grade_code": "KELAS_1",
+            "gender": "P",
+            "active": true,
+            "competitions": [
+                "Baca Tilawati Jilid 1–3 (Kls 1–2)"
+            ],
+            "team_competitions": []
+        },
+        {
+            "code": "FAS-2026-0026",
+            "name": "Wening Ratri Widywrini",
+            "group_code": "AMP",
+            "grade_code": "KELAS_2",
+            "gender": "P",
+            "active": true,
+            "competitions": [
+                "Baca Tilawati Jilid 1–3 (Kls 1–2)"
+            ],
+            "team_competitions": []
+        },
+        {
+            "code": "FAS-2026-0027",
+            "name": "Fadhila Nurrohmah",
+            "group_code": "PRY",
+            "grade_code": "KELAS_2",
+            "gender": "P",
+            "active": true,
+            "competitions": [
+                "Baca Tilawati Jilid 1–3 (Kls 1–2)"
+            ],
+            "team_competitions": []
+        },
+        {
+            "code": "FAS-2026-0028",
+            "name": "Aria Saputra",
+            "group_code": "NRM",
+            "grade_code": "KELAS_2",
+            "gender": "L",
+            "active": true,
+            "competitions": [
+                "Baca Tilawati Jilid 1–3 (Kls 1–2)"
+            ],
+            "team_competitions": []
+        },
+        {
+            "code": "FAS-2026-0029",
+            "name": "Clarisa Tsabitaputry",
+            "group_code": "PGT",
+            "grade_code": "KELAS_1",
+            "gender": "P",
+            "active": true,
+            "competitions": [
+                "Baca Tilawati Jilid 1–3 (Kls 1–2)"
+            ],
+            "team_competitions": []
+        },
+        {
+            "code": "FAS-2026-0030",
+            "name": "Putra Saba Maulana Rinjani",
+            "group_code": "SDK",
+            "grade_code": "KELAS_1",
+            "gender": "L",
+            "active": true,
+            "competitions": [
+                "Baca Tilawati Jilid 1–3 (Kls 1–2)"
+            ],
+            "team_competitions": []
+        },
+        {
+            "code": "FAS-2026-0031",
+            "name": "Azraf Ghozi Alfarizi",
+            "group_code": "CKR",
+            "grade_code": "KELAS_2",
+            "gender": "L",
+            "active": true,
+            "competitions": [
+                "Baca Tilawati Jilid 1–3 (Kls 1–2)"
+            ],
+            "team_competitions": []
+        },
+        {
+            "code": "FAS-2026-0032",
+            "name": "Haliza Zakkiya Putri",
+            "group_code": "NRM",
+            "grade_code": "KELAS_3",
+            "gender": "P",
+            "active": true,
+            "competitions": [
+                "Baca Tilawati Jilid 1–3 (Kls 1–2)"
+            ],
+            "team_competitions": []
+        },
+        {
+            "code": "FAS-2026-0033",
+            "name": "Keenan Athaya Zayne",
+            "group_code": "PRM",
+            "grade_code": "TK_A",
+            "gender": "L",
+            "active": true,
+            "competitions": [
+                "Baca Tilawati Jilid 1–3 (Kls 1–2)"
+            ],
+            "team_competitions": [
+                "Yel-Yel (Kls 1–6)"
+            ]
+        },
+        {
+            "code": "FAS-2026-0034",
+            "name": "Dede Meysha Azena",
+            "group_code": "AMP",
+            "grade_code": "KELAS_2",
+            "gender": "P",
+            "active": true,
+            "competitions": [
+                "Baca Tilawati Jilid 1–3 (Kls 1–2)"
+            ],
+            "team_competitions": []
+        },
+        {
+            "code": "FAS-2026-0035",
+            "name": "Vina Aprilia Putri",
+            "group_code": "PRY",
+            "grade_code": "KELAS_2",
+            "gender": "P",
+            "active": true,
+            "competitions": [
+                "Baca Tilawati Jilid 1–3 (Kls 1–2)"
+            ],
+            "team_competitions": []
+        },
+        {
+            "code": "FAS-2026-0036",
+            "name": "Raina Salbila Jannah",
+            "group_code": "CKR",
+            "grade_code": "KELAS_3",
+            "gender": "P",
+            "active": true,
+            "competitions": [
+                "Baca Tilawati Jilid 4–6 (Kls 3–4)"
+            ],
+            "team_competitions": []
+        },
+        {
+            "code": "FAS-2026-0037",
+            "name": "Harumi Senja Yafsakhillah",
+            "group_code": "SDK",
+            "grade_code": "KELAS_3",
+            "gender": "P",
+            "active": true,
+            "competitions": [
+                "Baca Tilawati Jilid 4–6 (Kls 3–4)"
+            ],
+            "team_competitions": [
+                "Yel-Yel (Kls 1–6)"
+            ]
+        },
+        {
+            "code": "FAS-2026-0038",
+            "name": "Muhammad Alfaris",
+            "group_code": "AMP",
+            "grade_code": "KELAS_4",
+            "gender": "L",
+            "active": true,
+            "competitions": [
+                "Baca Tilawati Jilid 4–6 (Kls 3–4)"
+            ],
+            "team_competitions": [
+                "Yel-Yel (Kls 1–6)"
+            ]
+        },
+        {
+            "code": "FAS-2026-0039",
+            "name": "Muhammad Rizky Akvin",
+            "group_code": "PRY",
+            "grade_code": "KELAS_3",
+            "gender": "L",
+            "active": true,
+            "competitions": [
+                "Baca Tilawati Jilid 4–6 (Kls 3–4)"
+            ],
+            "team_competitions": [
+                "Yel-Yel (Kls 1–6)"
+            ]
+        },
+        {
+            "code": "FAS-2026-0040",
+            "name": "Alghina Wiren Wijaya",
+            "group_code": "PGT",
+            "grade_code": "KELAS_3",
+            "gender": "P",
+            "active": true,
+            "competitions": [
+                "Baca Tilawati Jilid 4–6 (Kls 3–4)"
+            ],
+            "team_competitions": []
+        },
+        {
+            "code": "FAS-2026-0041",
+            "name": "Zafran Rafarinsah",
+            "group_code": "PRM",
+            "grade_code": "KELAS_3",
+            "gender": "L",
+            "active": true,
+            "competitions": [
+                "Baca Tilawati Jilid 4–6 (Kls 3–4)"
+            ],
+            "team_competitions": [
+                "Yel-Yel (Kls 1–6)"
+            ]
+        },
+        {
+            "code": "FAS-2026-0042",
+            "name": "Nisa Adibah Shakila",
+            "group_code": "SDK",
+            "grade_code": "KELAS_3",
+            "gender": "P",
+            "active": true,
+            "competitions": [
+                "Baca Tilawati Jilid 4–6 (Kls 3–4)"
+            ],
+            "team_competitions": [
+                "Yel-Yel (Kls 1–6)"
+            ]
+        },
+        {
+            "code": "FAS-2026-0043",
+            "name": "Aisyah Nur Zahira",
+            "group_code": "SLG",
+            "grade_code": "KELAS_4",
+            "gender": "P",
+            "active": true,
+            "competitions": [
+                "Baca Tilawati Jilid 4–6 (Kls 3–4)"
+            ],
+            "team_competitions": [
+                "Yel-Yel (Kls 1–6)"
+            ]
+        },
+        {
+            "code": "FAS-2026-0044",
+            "name": "Sabila Rahma Agnia",
+            "group_code": "MTR",
+            "grade_code": "KELAS_3",
+            "gender": "P",
+            "active": true,
+            "competitions": [
+                "Baca Tilawati Jilid 4–6 (Kls 3–4)"
+            ],
+            "team_competitions": []
+        },
+        {
+            "code": "FAS-2026-0045",
+            "name": "Syahrul Huda",
+            "group_code": "PRY",
+            "grade_code": "KELAS_3",
+            "gender": "L",
+            "active": true,
+            "competitions": [
+                "Baca Tilawati Jilid 4–6 (Kls 3–4)"
+            ],
+            "team_competitions": []
+        },
+        {
+            "code": "FAS-2026-0046",
+            "name": "Haidar Damara Huzam Sada",
+            "group_code": "AMP",
+            "grade_code": "KELAS_3",
+            "gender": "L",
+            "active": true,
+            "competitions": [
+                "Baca Tilawati Jilid 4–6 (Kls 3–4)"
+            ],
+            "team_competitions": [
+                "Yel-Yel (Kls 1–6)"
+            ]
+        },
+        {
+            "code": "FAS-2026-0047",
+            "name": "Fatkhan Tanju Huda",
+            "group_code": "SLG",
+            "grade_code": "KELAS_3",
+            "gender": "L",
+            "active": true,
+            "competitions": [
+                "Baca Tilawati Jilid 4–6 (Kls 3–4)"
+            ],
+            "team_competitions": [
+                "Yel-Yel (Kls 1–6)"
+            ]
+        },
+        {
+            "code": "FAS-2026-0048",
+            "name": "Mifta Sabilur Rosyid",
+            "group_code": "AMP",
+            "grade_code": "KELAS_3",
+            "gender": "L",
+            "active": true,
+            "competitions": [
+                "Baca Tilawati Jilid 4–6 (Kls 3–4)"
+            ],
+            "team_competitions": [
+                "Yel-Yel (Kls 1–6)"
+            ]
+        },
+        {
+            "code": "FAS-2026-0049",
+            "name": "Helena Putri",
+            "group_code": "NRM",
+            "grade_code": "KELAS_5",
+            "gender": "P",
+            "active": true,
+            "competitions": [
+                "Baca Tilawati Jilid 4–6 (Kls 3–4)"
+            ],
+            "team_competitions": []
+        },
+        {
+            "code": "FAS-2026-0050",
+            "name": "Nadhira Alfatunnisa",
+            "group_code": "PRY",
+            "grade_code": "KELAS_1",
+            "gender": "P",
+            "active": true,
+            "competitions": [
+                "Hafalan Do'a Harian (Kls 1–2)"
+            ],
+            "team_competitions": [
+                "Yel-Yel (Kls 1–6)"
+            ]
+        },
+        {
+            "code": "FAS-2026-0051",
+            "name": "Fathan Izza Mahendra",
+            "group_code": "MTR",
+            "grade_code": "KELAS_1",
+            "gender": "L",
+            "active": true,
+            "competitions": [
+                "Hafalan Do'a Harian (Kls 1–2)"
+            ],
+            "team_competitions": [
+                "Yel-Yel (Kls 1–6)"
+            ]
+        },
+        {
+            "code": "FAS-2026-0052",
+            "name": "Baiq Aiza Fariza",
+            "group_code": "SDK",
+            "grade_code": "KELAS_1",
+            "gender": "P",
+            "active": true,
+            "competitions": [
+                "Hafalan Do'a Harian (Kls 1–2)"
+            ],
+            "team_competitions": [
+                "Yel-Yel (Kls 1–6)"
+            ]
+        },
+        {
+            "code": "FAS-2026-0053",
+            "name": "Byantara Nadhif Al Baikhaky",
+            "group_code": "PRM",
+            "grade_code": "KELAS_1",
+            "gender": "L",
+            "active": true,
+            "competitions": [
+                "Hafalan Do'a Harian (Kls 1–2)"
+            ],
+            "team_competitions": [
+                "Yel-Yel (Kls 1–6)"
+            ]
+        },
+        {
+            "code": "FAS-2026-0054",
+            "name": "Hanum Khoirul Azzahra",
+            "group_code": "SLG",
+            "grade_code": "KELAS_2",
+            "gender": "P",
+            "active": true,
+            "competitions": [
+                "Hafalan Do'a Harian (Kls 1–2)"
+            ],
+            "team_competitions": [
+                "Yel-Yel (Kls 1–6)"
+            ]
+        },
+        {
+            "code": "FAS-2026-0055",
+            "name": "Kanza Forta Hayatul Hikam",
+            "group_code": "SDK",
+            "grade_code": "KELAS_1",
+            "gender": "P",
+            "active": true,
+            "competitions": [
+                "Hafalan Do'a Harian (Kls 1–2)"
+            ],
+            "team_competitions": [
+                "Yel-Yel (Kls 1–6)"
+            ]
+        },
+        {
+            "code": "FAS-2026-0056",
+            "name": "L. Hafiz Radeva Alfjr",
+            "group_code": "PRY",
+            "grade_code": "KELAS_1",
+            "gender": "L",
+            "active": true,
+            "competitions": [
+                "Hafalan Do'a Harian (Kls 1–2)"
+            ],
+            "team_competitions": [
+                "Yel-Yel (Kls 1–6)"
+            ]
+        },
+        {
+            "code": "FAS-2026-0057",
+            "name": "Azzura Vania Azizia",
+            "group_code": "MTR",
+            "grade_code": "KELAS_2",
+            "gender": "P",
+            "active": true,
+            "competitions": [
+                "Hafalan Do'a Harian (Kls 1–2)"
+            ],
+            "team_competitions": [
+                "Yel-Yel (Kls 1–6)"
+            ]
+        },
+        {
+            "code": "FAS-2026-0058",
+            "name": "Andara Mehri Erinka Shani",
+            "group_code": "PRM",
+            "grade_code": "KELAS_2",
+            "gender": "P",
+            "active": true,
+            "competitions": [
+                "Hafalan Do'a Harian (Kls 1–2)"
+            ],
+            "team_competitions": [
+                "Yel-Yel (Kls 1–6)"
+            ]
+        },
+        {
+            "code": "FAS-2026-0059",
+            "name": "Baiq Kiara Anadhita Aslam",
+            "group_code": "SDK",
+            "grade_code": "KELAS_1",
+            "gender": "L",
+            "active": true,
+            "competitions": [
+                "Hafalan Do'a Harian (Kls 1–2)"
+            ],
+            "team_competitions": []
+        },
+        {
+            "code": "FAS-2026-0060",
+            "name": "Abimanyu Galih S",
+            "group_code": "SLG",
+            "grade_code": "KELAS_2",
+            "gender": "L",
+            "active": true,
+            "competitions": [
+                "Hafalan Do'a Harian (Kls 1–2)"
+            ],
+            "team_competitions": [
+                "Yel-Yel (Kls 1–6)"
+            ]
+        },
+        {
+            "code": "FAS-2026-0061",
+            "name": "Hanifa Naurotul Azizah",
+            "group_code": "PRY",
+            "grade_code": "KELAS_1",
+            "gender": "P",
+            "active": true,
+            "competitions": [
+                "Hafalan Do'a Harian (Kls 1–2)"
+            ],
+            "team_competitions": []
+        },
+        {
+            "code": "FAS-2026-0062",
+            "name": "Prigel Azkia Kurniawan",
+            "group_code": "CKR",
+            "grade_code": "KELAS_2",
+            "gender": "P",
+            "active": true,
+            "competitions": [
+                "Hafalan Do'a Harian (Kls 1–2)"
+            ],
+            "team_competitions": []
+        },
+        {
+            "code": "FAS-2026-0063",
+            "name": "Sulthon Khasani",
+            "group_code": "NRM",
+            "grade_code": "KELAS_2",
+            "gender": "L",
+            "active": true,
+            "competitions": [
+                "Hafalan Do'a Harian (Kls 1–2)"
+            ],
+            "team_competitions": []
+        },
+        {
+            "code": "FAS-2026-0064",
+            "name": "Cendayam Maharani",
+            "group_code": "MTR",
+            "grade_code": "KELAS_2",
+            "gender": "P",
+            "active": true,
+            "competitions": [
+                "Hafalan Surat Pendek (Kls 1–2)"
+            ],
+            "team_competitions": [
+                "Yel-Yel (Kls 1–6)"
+            ]
+        },
+        {
+            "code": "FAS-2026-0065",
+            "name": "Amar Zaydan Al Haqi",
+            "group_code": "PRY",
+            "grade_code": "KELAS_2",
+            "gender": "L",
+            "active": true,
+            "competitions": [
+                "Hafalan Surat Pendek (Kls 1–2)"
+            ],
+            "team_competitions": [
+                "Yel-Yel (Kls 1–6)"
+            ]
+        },
+        {
+            "code": "FAS-2026-0066",
+            "name": "Cantika Ratu Hewi",
+            "group_code": "PGT",
+            "grade_code": "KELAS_1",
+            "gender": "P",
+            "active": true,
+            "competitions": [
+                "Hafalan Surat Pendek (Kls 1–2)"
+            ],
+            "team_competitions": []
+        },
+        {
+            "code": "FAS-2026-0067",
+            "name": "Mikaila Shofia Mahira",
+            "group_code": "SDK",
+            "grade_code": "KELAS_1",
+            "gender": "P",
+            "active": true,
+            "competitions": [
+                "Hafalan Surat Pendek (Kls 1–2)"
+            ],
+            "team_competitions": []
+        },
+        {
+            "code": "FAS-2026-0068",
+            "name": "Azka Putri Febrilian",
+            "group_code": "SLG",
+            "grade_code": "KELAS_2",
+            "gender": "P",
+            "active": true,
+            "competitions": [
+                "Hafalan Surat Pendek (Kls 1–2)"
+            ],
+            "team_competitions": [
+                "Yel-Yel (Kls 1–6)"
+            ]
+        },
+        {
+            "code": "FAS-2026-0069",
+            "name": "Rinjani Rama Aprilio Sya’ban",
+            "group_code": "SDK",
+            "grade_code": "KELAS_1",
+            "gender": "L",
+            "active": true,
+            "competitions": [
+                "Hafalan Surat Pendek (Kls 1–2)"
+            ],
+            "team_competitions": []
+        },
+        {
+            "code": "FAS-2026-0070",
+            "name": "Ismail Alfarizi",
+            "group_code": "CKR",
+            "grade_code": "KELAS_2",
+            "gender": "L",
+            "active": true,
+            "competitions": [
+                "Hafalan Surat Pendek (Kls 1–2)"
+            ],
+            "team_competitions": []
+        },
+        {
+            "code": "FAS-2026-0071",
+            "name": "Pradipta Fahri Widiyanto",
+            "group_code": "SLG",
+            "grade_code": "KELAS_2",
+            "gender": "L",
+            "active": true,
+            "competitions": [
+                "Hafalan Surat Pendek (Kls 1–2)"
+            ],
+            "team_competitions": []
+        },
+        {
+            "code": "FAS-2026-0072",
+            "name": "Eliza Permata",
+            "group_code": "PRY",
+            "grade_code": "KELAS_2",
+            "gender": "P",
+            "active": true,
+            "competitions": [
+                "Hafalan Surat Pendek (Kls 1–2)"
+            ],
+            "team_competitions": []
+        },
+        {
+            "code": "FAS-2026-0073",
+            "name": "Muhammad Azam Zein Haq",
+            "group_code": "AMP",
+            "grade_code": "KELAS_1",
+            "gender": "L",
+            "active": true,
+            "competitions": [
+                "Hafalan Surat Pendek (Kls 1–2)"
+            ],
+            "team_competitions": [
+                "Yel-Yel (Kls 1–6)"
+            ]
+        },
+        {
+            "code": "FAS-2026-0074",
+            "name": "Hanania Aira Azzahwa",
+            "group_code": "SDK",
+            "grade_code": "KELAS_1",
+            "gender": "P",
+            "active": true,
+            "competitions": [
+                "Hafalan Surat Pendek (Kls 1–2)"
+            ],
+            "team_competitions": []
+        },
+        {
+            "code": "FAS-2026-0075",
+            "name": "Aslam Athabarani",
+            "group_code": "CKR",
+            "grade_code": "TK_B",
+            "gender": "L",
+            "active": true,
+            "competitions": [
+                "Hafalan Surat Pendek (Kls 1–2)"
+            ],
+            "team_competitions": []
+        },
+        {
+            "code": "FAS-2026-0076",
+            "name": "Nagita Andalusia Bagus",
+            "group_code": "PGT",
+            "grade_code": "KELAS_3",
+            "gender": "P",
+            "active": true,
+            "competitions": [
+                "Hafalan Surat Pendek (Kls 3–4)"
+            ],
+            "team_competitions": []
+        },
+        {
+            "code": "FAS-2026-0077",
+            "name": "Rafasya Dzikri Hamadan",
+            "group_code": "AMP",
+            "grade_code": "KELAS_4",
+            "gender": "L",
+            "active": true,
+            "competitions": [
+                "Hafalan Surat Pendek (Kls 3–4)"
+            ],
+            "team_competitions": [
+                "Yel-Yel (Kls 1–6)"
+            ]
+        },
+        {
+            "code": "FAS-2026-0078",
+            "name": "Ainun Adiba Kusumah",
+            "group_code": "PRM",
+            "grade_code": "KELAS_4",
+            "gender": "P",
+            "active": true,
+            "competitions": [
+                "Hafalan Surat Pendek (Kls 3–4)"
+            ],
+            "team_competitions": [
+                "Yel-Yel (Kls 1–6)"
+            ]
+        },
+        {
+            "code": "FAS-2026-0079",
+            "name": "Radika Ahmad Arifin",
+            "group_code": "AMP",
+            "grade_code": "KELAS_3",
+            "gender": "L",
+            "active": true,
+            "competitions": [
+                "Hafalan Surat Pendek (Kls 3–4)"
+            ],
+            "team_competitions": []
+        },
+        {
+            "code": "FAS-2026-0080",
+            "name": "Maryam Najma Yumaira Hawa",
+            "group_code": "SDK",
+            "grade_code": "KELAS_3",
+            "gender": "P",
+            "active": true,
+            "competitions": [
+                "Hafalan Surat Pendek (Kls 3–4)"
+            ],
+            "team_competitions": [
+                "Yel-Yel (Kls 1–6)"
+            ]
+        },
+        {
+            "code": "FAS-2026-0081",
+            "name": "Bhara Abizar Alfarizqi",
+            "group_code": "MTR",
+            "grade_code": "KELAS_3",
+            "gender": "L",
+            "active": true,
+            "competitions": [
+                "Hafalan Surat Pendek (Kls 3–4)"
+            ],
+            "team_competitions": [
+                "Yel-Yel (Kls 1–6)"
+            ]
+        },
+        {
+            "code": "FAS-2026-0082",
+            "name": "Qaisara Hana Janant",
+            "group_code": "AMP",
+            "grade_code": "KELAS_3",
+            "gender": "P",
+            "active": true,
+            "competitions": [
+                "Hafalan Surat Pendek (Kls 3–4)"
+            ],
+            "team_competitions": [
+                "Yel-Yel (Kls 1–6)"
+            ]
+        },
+        {
+            "code": "FAS-2026-0083",
+            "name": "Rohil Aulia Husna",
+            "group_code": "PRY",
+            "grade_code": "KELAS_3",
+            "gender": "P",
+            "active": true,
+            "competitions": [
+                "Hafalan Asma'ul Husna (Kls 4–6)"
+            ],
+            "team_competitions": []
+        },
+        {
+            "code": "FAS-2026-0084",
+            "name": "Mugi Auliyanisa",
+            "group_code": "PGT",
+            "grade_code": "KELAS_4",
+            "gender": "P",
+            "active": true,
+            "competitions": [
+                "Hafalan Asma'ul Husna (Kls 4–6)"
+            ],
+            "team_competitions": []
+        },
+        {
+            "code": "FAS-2026-0085",
+            "name": "Sista Millanefisa Putri",
+            "group_code": "SLG",
+            "grade_code": "KELAS_3",
+            "gender": "P",
+            "active": true,
+            "competitions": [
+                "Hafalan Asma'ul Husna (Kls 4–6)"
+            ],
+            "team_competitions": [
+                "Yel-Yel (Kls 1–6)"
+            ]
+        },
+        {
+            "code": "FAS-2026-0086",
+            "name": "Ashalina Rahma Rumaiza",
+            "group_code": "MTR",
+            "grade_code": "KELAS_4",
+            "gender": "P",
+            "active": true,
+            "competitions": [
+                "Hafalan Asma'ul Husna (Kls 4–6)"
+            ],
+            "team_competitions": [
+                "Yel-Yel (Kls 1–6)"
+            ]
+        },
+        {
+            "code": "FAS-2026-0087",
+            "name": "Dita Yufina Zulfa",
+            "group_code": "PRY",
+            "grade_code": "KELAS_4",
+            "gender": "P",
+            "active": true,
+            "competitions": [
+                "Hafalan Asma'ul Husna (Kls 4–6)"
+            ],
+            "team_competitions": []
+        },
+        {
+            "code": "FAS-2026-0088",
+            "name": "Maryam Karimah",
+            "group_code": "SDK",
+            "grade_code": "KELAS_4",
+            "gender": "P",
+            "active": true,
+            "competitions": [
+                "Hafalan Asma'ul Husna (Kls 4–6)"
+            ],
+            "team_competitions": [
+                "Yel-Yel (Kls 1–6)"
+            ]
+        },
+        {
+            "code": "FAS-2026-0089",
+            "name": "Alfina Tiara Romadona",
+            "group_code": "SLG",
+            "grade_code": "KELAS_4",
+            "gender": "P",
+            "active": true,
+            "competitions": [
+                "Hafalan Asma'ul Husna (Kls 4–6)"
+            ],
+            "team_competitions": [
+                "Yel-Yel (Kls 1–6)"
+            ]
+        },
+        {
+            "code": "FAS-2026-0090",
+            "name": "Diva Julianda",
+            "group_code": "PRY",
+            "grade_code": "KELAS_2",
+            "gender": "P",
+            "active": true,
+            "competitions": [
+                "Hafalan Asma'ul Husna (Kls 4–6)"
+            ],
+            "team_competitions": [
+                "Yel-Yel (Kls 1–6)"
+            ]
+        },
+        {
+            "code": "FAS-2026-0091",
+            "name": "Keynara Jasmine Sabilarosyad",
+            "group_code": "SDK",
+            "grade_code": "KELAS_4",
+            "gender": "P",
+            "active": true,
+            "competitions": [
+                "Hafalan Asma'ul Husna (Kls 4–6)"
+            ],
+            "team_competitions": [
+                "Yel-Yel (Kls 1–6)"
+            ]
+        },
+        {
+            "code": "FAS-2026-0092",
+            "name": "Raditya Sigit Pratama",
+            "group_code": "CKR",
+            "grade_code": "KELAS_6",
+            "gender": "L",
+            "active": true,
+            "competitions": [
+                "Baca Tulis Pegon (Kls 1–6 \/ Kls 5–6)"
+            ],
+            "team_competitions": []
+        },
+        {
+            "code": "FAS-2026-0093",
+            "name": "Fara Devana Sobron Jamilah",
+            "group_code": "SDK",
+            "grade_code": "KELAS_5",
+            "gender": "P",
+            "active": true,
+            "competitions": [
+                "Baca Tulis Pegon (Kls 1–6 \/ Kls 5–6)"
+            ],
+            "team_competitions": [
+                "Yel-Yel (Kls 1–6)"
+            ]
+        },
+        {
+            "code": "FAS-2026-0094",
+            "name": "Pradipta Fadlan Arifin",
+            "group_code": "AMP",
+            "grade_code": "KELAS_5",
+            "gender": "L",
+            "active": true,
+            "competitions": [
+                "Baca Tulis Pegon (Kls 1–6 \/ Kls 5–6)"
+            ],
+            "team_competitions": []
+        },
+        {
+            "code": "FAS-2026-0095",
+            "name": "Alika Nisa Febriana",
+            "group_code": "SLG",
+            "grade_code": "KELAS_6",
+            "gender": "P",
+            "active": true,
+            "competitions": [
+                "Baca Tulis Pegon (Kls 1–6 \/ Kls 5–6)"
+            ],
+            "team_competitions": [
+                "Yel-Yel (Kls 1–6)"
+            ]
+        },
+        {
+            "code": "FAS-2026-0096",
+            "name": "Bunga Rojabia",
+            "group_code": "MTR",
+            "grade_code": "KELAS_5",
+            "gender": "P",
+            "active": true,
+            "competitions": [
+                "Baca Tulis Pegon (Kls 1–6 \/ Kls 5–6)"
+            ],
+            "team_competitions": [
+                "Yel-Yel (Kls 1–6)"
+            ]
+        },
+        {
+            "code": "FAS-2026-0097",
+            "name": "Fadli Syahidun",
+            "group_code": "CKR",
+            "grade_code": "KELAS_6",
+            "gender": "L",
+            "active": true,
+            "competitions": [
+                "Baca Tulis Pegon (Kls 1–6 \/ Kls 5–6)"
+            ],
+            "team_competitions": []
+        },
+        {
+            "code": "FAS-2026-0098",
+            "name": "Athalla Hamizan",
+            "group_code": "PRY",
+            "grade_code": "KELAS_4",
+            "gender": "L",
+            "active": true,
+            "competitions": [
+                "Baca Tulis Pegon (Kls 1–6 \/ Kls 5–6)"
+            ],
+            "team_competitions": [
+                "Yel-Yel (Kls 1–6)"
+            ]
+        },
+        {
+            "code": "FAS-2026-0099",
+            "name": "Ahmad Shifarrijal",
+            "group_code": "PRY",
+            "grade_code": "KELAS_5",
+            "gender": "L",
+            "active": true,
+            "competitions": [
+                "Adzan (Kls 1–6)"
+            ],
+            "team_competitions": [
+                "Yel-Yel (Kls 1–6)"
+            ]
+        },
+        {
+            "code": "FAS-2026-0100",
+            "name": "Habib Abdurrahman",
+            "group_code": "MTR",
+            "grade_code": "KELAS_6",
+            "gender": "L",
+            "active": true,
+            "competitions": [
+                "Adzan (Kls 1–6)"
+            ],
+            "team_competitions": []
+        },
+        {
+            "code": "FAS-2026-0101",
+            "name": "M. Furqon Islahuddin",
+            "group_code": "SLG",
+            "grade_code": "KELAS_2",
+            "gender": "L",
+            "active": true,
+            "competitions": [
+                "Adzan (Kls 1–6)"
+            ],
+            "team_competitions": [
+                "Yel-Yel (Kls 1–6)"
+            ]
+        },
+        {
+            "code": "FAS-2026-0102",
+            "name": "Ahmad Al Azzazi Syaher",
+            "group_code": "PRM",
+            "grade_code": "KELAS_2",
+            "gender": "L",
+            "active": true,
+            "competitions": [
+                "Adzan (Kls 1–6)"
+            ],
+            "team_competitions": [
+                "Yel-Yel (Kls 1–6)"
+            ]
+        },
+        {
+            "code": "FAS-2026-0103",
+            "name": "Muhammad Alfatih",
+            "group_code": "AMP",
+            "grade_code": "KELAS_4",
+            "gender": "L",
+            "active": true,
+            "competitions": [
+                "Adzan (Kls 1–6)"
+            ],
+            "team_competitions": [
+                "Yel-Yel (Kls 1–6)"
+            ]
+        },
+        {
+            "code": "FAS-2026-0104",
+            "name": "Muhammad Alif Azhari",
+            "group_code": "SDK",
+            "grade_code": "KELAS_3",
+            "gender": "L",
+            "active": true,
+            "competitions": [
+                "Adzan (Kls 1–6)"
+            ],
+            "team_competitions": []
+        },
+        {
+            "code": "FAS-2026-0105",
+            "name": "Bilal Zahri Al Baihaqi",
+            "group_code": "CKR",
+            "grade_code": "KELAS_6",
+            "gender": "L",
+            "active": true,
+            "competitions": [
+                "Adzan (Kls 1–6)"
+            ],
+            "team_competitions": []
+        },
+        {
+            "code": "FAS-2026-0106",
+            "name": "Lion Hafes Rosidy",
+            "group_code": "SDK",
+            "grade_code": "KELAS_3",
+            "gender": "L",
+            "active": true,
+            "competitions": [
+                "Da'i Cilik (Kls 1–6)"
+            ],
+            "team_competitions": [
+                "Yel-Yel (Kls 1–6)"
+            ]
+        },
+        {
+            "code": "FAS-2026-0107",
+            "name": "Alimah Nur Azizah",
+            "group_code": "SLG",
+            "grade_code": "KELAS_5",
+            "gender": "P",
+            "active": true,
+            "competitions": [
+                "Da'i Cilik (Kls 1–6)"
+            ],
+            "team_competitions": [
+                "Yel-Yel (Kls 1–6)"
+            ]
+        },
+        {
+            "code": "FAS-2026-0108",
+            "name": "Dean Afsheen Myesha",
+            "group_code": "MTR",
+            "grade_code": "KELAS_6",
+            "gender": "P",
+            "active": true,
+            "competitions": [
+                "Da'i Cilik (Kls 1–6)"
+            ],
+            "team_competitions": [
+                "Yel-Yel (Kls 1–6)"
+            ]
+        },
+        {
+            "code": "FAS-2026-0109",
+            "name": "Alesha Azzahra Alfathunnisa",
+            "group_code": "MTR",
+            "grade_code": "KELAS_1",
+            "gender": "P",
+            "active": true,
+            "competitions": [
+                "Kaligrafi Alhamdulillah (Kls 1–6)"
+            ],
+            "team_competitions": [
+                "Yel-Yel (Kls 1–6)"
+            ]
+        },
+        {
+            "code": "FAS-2026-0110",
+            "name": "Annisa Mahira Triawarsa",
+            "group_code": "SLG",
+            "grade_code": "KELAS_6",
+            "gender": "P",
+            "active": true,
+            "competitions": [
+                "Kaligrafi Alhamdulillah (Kls 1–6)"
+            ],
+            "team_competitions": [
+                "Yel-Yel (Kls 1–6)"
+            ]
+        },
+        {
+            "code": "FAS-2026-0111",
+            "name": "Fairuz Naufalin Maritsa",
+            "group_code": "PRM",
+            "grade_code": "KELAS_4",
+            "gender": "P",
+            "active": true,
+            "competitions": [
+                "Kaligrafi Alhamdulillah (Kls 1–6)"
+            ],
+            "team_competitions": []
+        },
+        {
+            "code": "FAS-2026-0112",
+            "name": "Rubeina Ayunindya Haraha",
+            "group_code": "PGT",
+            "grade_code": "KELAS_3",
+            "gender": "P",
+            "active": true,
+            "competitions": [
+                "Kaligrafi Alhamdulillah (Kls 1–6)"
+            ],
+            "team_competitions": []
+        },
+        {
+            "code": "FAS-2026-0113",
+            "name": "Riskia Sahlatun Nisa",
+            "group_code": "NRM",
+            "grade_code": "KELAS_5",
+            "gender": "P",
+            "active": true,
+            "competitions": [
+                "Kaligrafi Alhamdulillah (Kls 1–6)"
+            ],
+            "team_competitions": []
+        },
+        {
+            "code": "FAS-2026-0114",
+            "name": "Afdan Khoirussabit",
+            "group_code": "MTR",
+            "grade_code": "KELAS_6",
+            "gender": "L",
+            "active": true,
+            "competitions": [
+                "Kaligrafi Alhamdulillah (Kls 1–6)"
+            ],
+            "team_competitions": []
+        },
+        {
+            "code": "FAS-2026-0115",
+            "name": "Baiq Reihana Aulia",
+            "group_code": "SDK",
+            "grade_code": "KELAS_3",
+            "gender": "P",
+            "active": true,
+            "competitions": [
+                "Kaligrafi Alhamdulillah (Kls 1–6)"
+            ],
+            "team_competitions": []
+        },
+        {
+            "code": "FAS-2026-0116",
+            "name": "Zahwa Haura",
+            "group_code": "CKR",
+            "grade_code": "KELAS_6",
+            "gender": "P",
+            "active": true,
+            "competitions": [
+                "Kaligrafi Alhamdulillah (Kls 1–6)"
+            ],
+            "team_competitions": []
+        },
+        {
+            "code": "FAS-2026-0117",
+            "name": "Azmi Al Hafidzi",
+            "group_code": "MTR",
+            "grade_code": "KELAS_3",
+            "gender": "L",
+            "active": true,
+            "competitions": [
+                "Kaligrafi Alhamdulillah (Kls 1–6)"
+            ],
+            "team_competitions": [
+                "Yel-Yel (Kls 1–6)"
+            ]
+        },
+        {
+            "code": "FAS-2026-0118",
+            "name": "Kanaya Zareen Ayudia",
+            "group_code": "SDK",
+            "grade_code": "KELAS_3",
+            "gender": "P",
+            "active": true,
+            "competitions": [
+                "Kaligrafi Alhamdulillah (Kls 1–6)"
+            ],
+            "team_competitions": [
+                "Yel-Yel (Kls 1–6)"
+            ]
+        },
+        {
+            "code": "FAS-2026-0119",
+            "name": "Muhammad Arjuna",
+            "group_code": "CKR",
+            "grade_code": "KELAS_6",
+            "gender": "L",
+            "active": true,
+            "competitions": [
+                "Baca Al-Qur'an & Tajwid (Kls 5–6)"
+            ],
+            "team_competitions": []
+        },
+        {
+            "code": "FAS-2026-0120",
+            "name": "Rumaisha Kanza Kharira",
+            "group_code": "SDK",
+            "grade_code": "KELAS_5",
+            "gender": "P",
+            "active": true,
+            "competitions": [
+                "Baca Al-Qur'an & Tajwid (Kls 5–6)"
+            ],
+            "team_competitions": [
+                "Yel-Yel (Kls 1–6)"
+            ]
+        },
+        {
+            "code": "FAS-2026-0121",
+            "name": "Zulfa Malihatun Najwa",
+            "group_code": "SLG",
+            "grade_code": "KELAS_6",
+            "gender": "P",
+            "active": true,
+            "competitions": [
+                "Baca Al-Qur'an & Tajwid (Kls 5–6)"
+            ],
+            "team_competitions": [
+                "Yel-Yel (Kls 1–6)"
+            ]
+        },
+        {
+            "code": "FAS-2026-0122",
+            "name": "Venita Alexandria Bagus",
+            "group_code": "PGT",
+            "grade_code": "KELAS_5",
+            "gender": "P",
+            "active": true,
+            "competitions": [
+                "Baca Al-Qur'an & Tajwid (Kls 5–6)"
+            ],
+            "team_competitions": []
+        },
+        {
+            "code": "FAS-2026-0123",
+            "name": "Anita Shifaunnisa",
+            "group_code": "PRY",
+            "grade_code": "KELAS_5",
+            "gender": "P",
+            "active": true,
+            "competitions": [
+                "Baca Al-Qur'an & Tajwid (Kls 5–6)"
+            ],
+            "team_competitions": [
+                "Yel-Yel (Kls 1–6)"
+            ]
+        },
+        {
+            "code": "FAS-2026-0124",
+            "name": "Habibah Khoirun Najwa",
+            "group_code": "SLG",
+            "grade_code": "KELAS_6",
+            "gender": "P",
+            "active": true,
+            "competitions": [
+                "Baca Al-Qur'an & Tajwid (Kls 5–6)"
+            ],
+            "team_competitions": [
+                "Yel-Yel (Kls 1–6)"
+            ]
+        },
+        {
+            "code": "FAS-2026-0125",
+            "name": "Zahira Kayisahrin",
+            "group_code": "PRM",
+            "grade_code": "KELAS_6",
+            "gender": "P",
+            "active": true,
+            "competitions": [
+                "Baca Al-Qur'an & Tajwid (Kls 5–6)"
+            ],
+            "team_competitions": [
+                "Yel-Yel (Kls 1–6)"
+            ]
+        },
+        {
+            "code": "FAS-2026-0126",
+            "name": "Arsyla Husna Putri Melati",
+            "group_code": "SDK",
+            "grade_code": "TK_A",
+            "gender": "P",
+            "active": true,
+            "competitions": [
+                "Mewarnai (PAUD, TK A & B)"
+            ],
+            "team_competitions": []
+        },
+        {
+            "code": "FAS-2026-0127",
+            "name": "Mecca Azzahra Queensha Bella",
+            "group_code": "SDK",
+            "grade_code": "TK_A",
+            "gender": "P",
+            "active": true,
+            "competitions": [
+                "Mewarnai (PAUD, TK A & B)"
+            ],
+            "team_competitions": []
+        },
+        {
+            "code": "FAS-2026-0128",
+            "name": "Maryam Nakia Aurora Ramadhani",
+            "group_code": "SDK",
+            "grade_code": "TK_A",
+            "gender": "P",
+            "active": true,
+            "competitions": [
+                "Mewarnai (PAUD, TK A & B)"
+            ],
+            "team_competitions": []
+        },
+        {
+            "code": "FAS-2026-0129",
+            "name": "Maryam Aleeta Alexandria",
+            "group_code": "SDK",
+            "grade_code": "TK_A",
+            "gender": "P",
+            "active": true,
+            "competitions": [
+                "Mewarnai (PAUD, TK A & B)"
+            ],
+            "team_competitions": []
+        },
+        {
+            "code": "FAS-2026-0130",
+            "name": "Muhammad Segara Biru",
+            "group_code": "SDK",
+            "grade_code": "TK_A",
+            "gender": "L",
+            "active": true,
+            "competitions": [
+                "Mewarnai (PAUD, TK A & B)"
+            ],
+            "team_competitions": []
+        },
+        {
+            "code": "FAS-2026-0131",
+            "name": "Aresa Paras Naimatu Soleha",
+            "group_code": "SDK",
+            "grade_code": "TK_A",
+            "gender": "P",
+            "active": true,
+            "competitions": [
+                "Mewarnai (PAUD, TK A & B)"
+            ],
+            "team_competitions": []
+        },
+        {
+            "code": "FAS-2026-0132",
+            "name": "Davin Syawal Alfarezy",
+            "group_code": "SDK",
+            "grade_code": "TK_A",
+            "gender": "L",
+            "active": true,
+            "competitions": [
+                "Mewarnai (PAUD, TK A & B)"
+            ],
+            "team_competitions": []
+        },
+        {
+            "code": "FAS-2026-0133",
+            "name": "Jericho Ahmad Abdillah",
+            "group_code": "SDK",
+            "grade_code": "TK_A",
+            "gender": "L",
+            "active": true,
+            "competitions": [
+                "Mewarnai (PAUD, TK A & B)"
+            ],
+            "team_competitions": []
+        },
+        {
+            "code": "FAS-2026-0134",
+            "name": "Muhammad Hanan Ibrahim",
+            "group_code": "SDK",
+            "grade_code": "TK_A",
+            "gender": "L",
+            "active": true,
+            "competitions": [
+                "Mewarnai (PAUD, TK A & B)"
+            ],
+            "team_competitions": []
+        },
+        {
+            "code": "FAS-2026-0135",
+            "name": "Aliyya Az Zahra",
+            "group_code": "SDK",
+            "grade_code": "TK_A",
+            "gender": "P",
+            "active": true,
+            "competitions": [
+                "Mewarnai (PAUD, TK A & B)"
+            ],
+            "team_competitions": []
+        },
+        {
+            "code": "FAS-2026-0136",
+            "name": "Muhammad Salim Mulahelah",
+            "group_code": "SDK",
+            "grade_code": "TK_A",
+            "gender": "L",
+            "active": true,
+            "competitions": [
+                "Mewarnai (PAUD, TK A & B)"
+            ],
+            "team_competitions": []
+        },
+        {
+            "code": "FAS-2026-0137",
+            "name": "Syaira Aryulanda Rengganis",
+            "group_code": "SDK",
+            "grade_code": "TK_A",
+            "gender": "P",
+            "active": true,
+            "competitions": [
+                "Mewarnai (PAUD, TK A & B)"
+            ],
+            "team_competitions": []
+        },
+        {
+            "code": "FAS-2026-0138",
+            "name": "Tatjana Inara Florenti",
+            "group_code": "SDK",
+            "grade_code": "TK_A",
+            "gender": "P",
+            "active": true,
+            "competitions": [
+                "Mewarnai (PAUD, TK A & B)"
+            ],
+            "team_competitions": []
+        },
+        {
+            "code": "FAS-2026-0139",
+            "name": "Fataya Maryam",
+            "group_code": "SDK",
+            "grade_code": "TK_A",
+            "gender": "P",
+            "active": true,
+            "competitions": [
+                "Mewarnai (PAUD, TK A & B)"
+            ],
+            "team_competitions": []
+        },
+        {
+            "code": "FAS-2026-0140",
+            "name": "Raden Zio Arrasy",
+            "group_code": "PGT",
+            "grade_code": "TK_A",
+            "gender": "L",
+            "active": true,
+            "competitions": [
+                "Mewarnai (PAUD, TK A & B)"
+            ],
+            "team_competitions": []
+        },
+        {
+            "code": "FAS-2026-0141",
+            "name": "Raden Elzein Askara Sauqi",
+            "group_code": "PGT",
+            "grade_code": "TK_A",
+            "gender": "L",
+            "active": true,
+            "competitions": [
+                "Mewarnai (PAUD, TK A & B)"
+            ],
+            "team_competitions": []
+        },
+        {
+            "code": "FAS-2026-0142",
+            "name": "Raden Keenan Ahmad",
+            "group_code": "PGT",
+            "grade_code": "TK_A",
+            "gender": "L",
+            "active": true,
+            "competitions": [
+                "Mewarnai (PAUD, TK A & B)"
+            ],
+            "team_competitions": []
+        },
+        {
+            "code": "FAS-2026-0143",
+            "name": "Musa Iskandariyah Bagus",
+            "group_code": "PGT",
+            "grade_code": "TK_A",
+            "gender": "L",
+            "active": true,
+            "competitions": [
+                "Mewarnai (PAUD, TK A & B)"
+            ],
+            "team_competitions": []
+        },
+        {
+            "code": "FAS-2026-0144",
+            "name": "Safeya Lutfana Shanum",
+            "group_code": "PGT",
+            "grade_code": "TK_A",
+            "gender": "P",
+            "active": true,
+            "competitions": [
+                "Mewarnai (PAUD, TK A & B)"
+            ],
+            "team_competitions": []
+        },
+        {
+            "code": "FAS-2026-0145",
+            "name": "Ayuna Silvana Azizah",
+            "group_code": "MTR",
+            "grade_code": "PAUD",
+            "gender": "P",
+            "active": true,
+            "competitions": [
+                "Mewarnai (PAUD, TK A & B)"
+            ],
+            "team_competitions": []
+        },
+        {
+            "code": "FAS-2026-0146",
+            "name": "Mufidatul Aulia",
+            "group_code": "MTR",
+            "grade_code": "TK_A",
+            "gender": "P",
+            "active": true,
+            "competitions": [
+                "Mewarnai (PAUD, TK A & B)"
+            ],
+            "team_competitions": []
+        },
+        {
+            "code": "FAS-2026-0147",
+            "name": "Kirana Prameswari",
+            "group_code": "MTR",
+            "grade_code": "TK_B",
+            "gender": "P",
+            "active": true,
+            "competitions": [
+                "Mewarnai (PAUD, TK A & B)"
+            ],
+            "team_competitions": [
+                "Yel-Yel (Kls 1–6)"
+            ]
+        },
+        {
+            "code": "FAS-2026-0148",
+            "name": "Mahardika Syauqi Izzuddin",
+            "group_code": "MTR",
+            "grade_code": "PAUD",
+            "gender": "L",
+            "active": true,
+            "competitions": [
+                "Mewarnai (PAUD, TK A & B)"
+            ],
+            "team_competitions": []
+        },
+        {
+            "code": "FAS-2026-0149",
+            "name": "Azka Rangga Purnama",
+            "group_code": "MTR",
+            "grade_code": "PAUD",
+            "gender": "L",
+            "active": true,
+            "competitions": [
+                "Mewarnai (PAUD, TK A & B)"
+            ],
+            "team_competitions": []
+        },
+        {
+            "code": "FAS-2026-0150",
+            "name": "Arsya Rangga Purnama",
+            "group_code": "MTR",
+            "grade_code": "PAUD",
+            "gender": "L",
+            "active": true,
+            "competitions": [
+                "Mewarnai (PAUD, TK A & B)"
+            ],
+            "team_competitions": []
+        },
+        {
+            "code": "FAS-2026-0151",
+            "name": "Nayanika Eunoia Arunika",
+            "group_code": "MTR",
+            "grade_code": "TK_B",
+            "gender": "P",
+            "active": true,
+            "competitions": [
+                "Mewarnai (PAUD, TK A & B)"
+            ],
+            "team_competitions": [
+                "Yel-Yel (Kls 1–6)"
+            ]
+        },
+        {
+            "code": "FAS-2026-0152",
+            "name": "Binar Aruna Khanzabbya",
+            "group_code": "MTR",
+            "grade_code": "PAUD",
+            "gender": "P",
+            "active": true,
+            "competitions": [
+                "Mewarnai (PAUD, TK A & B)"
+            ],
+            "team_competitions": []
+        },
+        {
+            "code": "FAS-2026-0153",
+            "name": "Muhammad Kholifa Firdaus",
+            "group_code": "MTR",
+            "grade_code": "PAUD",
+            "gender": "L",
+            "active": true,
+            "competitions": [
+                "Mewarnai (PAUD, TK A & B)"
+            ],
+            "team_competitions": []
+        },
+        {
+            "code": "FAS-2026-0154",
+            "name": "Cantika Khoirunnisa",
+            "group_code": "MTR",
+            "grade_code": "TK_B",
+            "gender": "P",
+            "active": true,
+            "competitions": [
+                "Mewarnai (PAUD, TK A & B)"
+            ],
+            "team_competitions": []
+        },
+        {
+            "code": "FAS-2026-0155",
+            "name": "Kesatria Paramarta",
+            "group_code": "MTR",
+            "grade_code": "PAUD",
+            "gender": "L",
+            "active": true,
+            "competitions": [
+                "Mewarnai (PAUD, TK A & B)"
+            ],
+            "team_competitions": []
+        },
+        {
+            "code": "FAS-2026-0156",
+            "name": "Felinta Agish Maheswari Dayana",
+            "group_code": "MTR",
+            "grade_code": "PAUD",
+            "gender": "P",
+            "active": true,
+            "competitions": [
+                "Mewarnai (PAUD, TK A & B)"
+            ],
+            "team_competitions": []
+        },
+        {
+            "code": "FAS-2026-0157",
+            "name": "Kanaya Ramadhani Sofyan",
+            "group_code": "MTR",
+            "grade_code": "PAUD",
+            "gender": "P",
+            "active": true,
+            "competitions": [
+                "Mewarnai (PAUD, TK A & B)"
+            ],
+            "team_competitions": []
+        },
+        {
+            "code": "FAS-2026-0158",
+            "name": "Zalina Mecca Madina",
+            "group_code": "MTR",
+            "grade_code": "PAUD",
+            "gender": "P",
+            "active": true,
+            "competitions": [
+                "Mewarnai (PAUD, TK A & B)"
+            ],
+            "team_competitions": []
+        },
+        {
+            "code": "FAS-2026-0159",
+            "name": "Muhammad Alsaki Bhara Wiradika",
+            "group_code": "MTR",
+            "grade_code": "PAUD",
+            "gender": "L",
+            "active": true,
+            "competitions": [
+                "Mewarnai (PAUD, TK A & B)"
+            ],
+            "team_competitions": []
+        },
+        {
+            "code": "FAS-2026-0160",
+            "name": "Nayra Cahya Ningsih",
+            "group_code": "MTR",
+            "grade_code": "PAUD",
+            "gender": "P",
+            "active": true,
+            "competitions": [
+                "Mewarnai (PAUD, TK A & B)"
+            ],
+            "team_competitions": []
+        },
+        {
+            "code": "FAS-2026-0161",
+            "name": "Ezra Niskala N.",
+            "group_code": "MTR",
+            "grade_code": "PAUD",
+            "gender": "L",
+            "active": true,
+            "competitions": [
+                "Mewarnai (PAUD, TK A & B)"
+            ],
+            "team_competitions": []
+        },
+        {
+            "code": "FAS-2026-0162",
+            "name": "Gavin Zavier Ahtar",
+            "group_code": "MTR",
+            "grade_code": "TK_B",
+            "gender": "L",
+            "active": true,
+            "competitions": [
+                "Mewarnai (PAUD, TK A & B)"
+            ],
+            "team_competitions": []
+        },
+        {
+            "code": "FAS-2026-0163",
+            "name": "Alexei Asshauqi Mukhtar Alfakhri",
+            "group_code": "PRM",
+            "grade_code": "PAUD",
+            "gender": "L",
+            "active": true,
+            "competitions": [
+                "Mewarnai (PAUD, TK A & B)"
+            ],
+            "team_competitions": [
+                "Yel-Yel (Kls 1–6)"
+            ]
+        },
+        {
+            "code": "FAS-2026-0164",
+            "name": "Jaisy Husnu Mufiz Alhasaniy",
+            "group_code": "PRM",
+            "grade_code": "PAUD",
+            "gender": "L",
+            "active": true,
+            "competitions": [
+                "Mewarnai (PAUD, TK A & B)"
+            ],
+            "team_competitions": []
+        },
+        {
+            "code": "FAS-2026-0165",
+            "name": "Muhammad Fahreza Dwi Ardana",
+            "group_code": "PRM",
+            "grade_code": "TK_A",
+            "gender": "L",
+            "active": true,
+            "competitions": [
+                "Mewarnai (PAUD, TK A & B)"
+            ],
+            "team_competitions": [
+                "Yel-Yel (Kls 1–6)"
+            ]
+        },
+        {
+            "code": "FAS-2026-0166",
+            "name": "Jasmine Almahyra Putri",
+            "group_code": "PRM",
+            "grade_code": "TK_B",
+            "gender": "P",
+            "active": true,
+            "competitions": [
+                "Mewarnai (PAUD, TK A & B)"
+            ],
+            "team_competitions": [
+                "Yel-Yel (Kls 1–6)"
+            ]
+        },
+        {
+            "code": "FAS-2026-0167",
+            "name": "Muhammad Daffa Wardhana",
+            "group_code": "PRM",
+            "grade_code": "TK_B",
+            "gender": "L",
+            "active": true,
+            "competitions": [
+                "Mewarnai (PAUD, TK A & B)"
+            ],
+            "team_competitions": []
+        },
+        {
+            "code": "FAS-2026-0168",
+            "name": "Mohammad Atta Faris Hidayatullah",
+            "group_code": "PRM",
+            "grade_code": "KELAS_2",
+            "gender": "L",
+            "active": true,
+            "competitions": [
+                "Mewarnai (PAUD, TK A & B)"
+            ],
+            "team_competitions": [
+                "Yel-Yel (Kls 1–6)"
+            ]
+        },
+        {
+            "code": "FAS-2026-0169",
+            "name": "Aisha Nadira Bunga Ranum",
+            "group_code": "AMP",
+            "grade_code": "PAUD",
+            "gender": "P",
+            "active": true,
+            "competitions": [
+                "Mewarnai (PAUD, TK A & B)"
+            ],
+            "team_competitions": []
+        },
+        {
+            "code": "FAS-2026-0170",
+            "name": "Romzan Akyas Kabir",
+            "group_code": "AMP",
+            "grade_code": "TK_A",
+            "gender": "L",
+            "active": true,
+            "competitions": [
+                "Mewarnai (PAUD, TK A & B)"
+            ],
+            "team_competitions": []
+        },
+        {
+            "code": "FAS-2026-0171",
+            "name": "Farzan Akhtar Mirza",
+            "group_code": "AMP",
+            "grade_code": "PAUD",
+            "gender": "L",
+            "active": true,
+            "competitions": [
+                "Mewarnai (PAUD, TK A & B)"
+            ],
+            "team_competitions": []
+        },
+        {
+            "code": "FAS-2026-0172",
+            "name": "Azra Gidda Farsya",
+            "group_code": "AMP",
+            "grade_code": "PAUD",
+            "gender": "P",
+            "active": true,
+            "competitions": [
+                "Mewarnai (PAUD, TK A & B)"
+            ],
+            "team_competitions": []
+        },
+        {
+            "code": "FAS-2026-0173",
+            "name": "Alesha Mauzhuraa Shezanni",
+            "group_code": "AMP",
+            "grade_code": "PAUD",
+            "gender": "P",
+            "active": true,
+            "competitions": [
+                "Mewarnai (PAUD, TK A & B)"
+            ],
+            "team_competitions": []
+        },
+        {
+            "code": "FAS-2026-0174",
+            "name": "Calissta Azzhara",
+            "group_code": "AMP",
+            "grade_code": "PAUD",
+            "gender": "P",
+            "active": true,
+            "competitions": [
+                "Mewarnai (PAUD, TK A & B)"
+            ],
+            "team_competitions": []
+        },
+        {
+            "code": "FAS-2026-0175",
+            "name": "Ghania Almahyra",
+            "group_code": "AMP",
+            "grade_code": "TK_A",
+            "gender": "P",
+            "active": true,
+            "competitions": [
+                "Mewarnai (PAUD, TK A & B)"
+            ],
+            "team_competitions": []
+        },
+        {
+            "code": "FAS-2026-0176",
+            "name": "Muhammad Ikhrasya Raffasya",
+            "group_code": "AMP",
+            "grade_code": "TK_B",
+            "gender": "L",
+            "active": true,
+            "competitions": [
+                "Mewarnai (PAUD, TK A & B)"
+            ],
+            "team_competitions": []
+        },
+        {
+            "code": "FAS-2026-0177",
+            "name": "Muhammad Ikhrasya Rayyansya",
+            "group_code": "AMP",
+            "grade_code": "TK_A",
+            "gender": "L",
+            "active": true,
+            "competitions": [
+                "Mewarnai (PAUD, TK A & B)"
+            ],
+            "team_competitions": []
+        },
+        {
+            "code": "FAS-2026-0178",
+            "name": "Izsyan Galih Abdurahman",
+            "group_code": "AMP",
+            "grade_code": "TK_A",
+            "gender": "L",
+            "active": true,
+            "competitions": [
+                "Mewarnai (PAUD, TK A & B)"
+            ],
+            "team_competitions": []
+        },
+        {
+            "code": "FAS-2026-0179",
+            "name": "Aqila Agnia Aurynnisa",
+            "group_code": "PRY",
+            "grade_code": "PAUD",
+            "gender": "P",
+            "active": true,
+            "competitions": [
+                "Mewarnai (PAUD, TK A & B)"
+            ],
+            "team_competitions": []
+        },
+        {
+            "code": "FAS-2026-0180",
+            "name": "Ahsan Ziyad Ramadhan",
+            "group_code": "PRY",
+            "grade_code": "PAUD",
+            "gender": "L",
+            "active": true,
+            "competitions": [
+                "Mewarnai (PAUD, TK A & B)"
+            ],
+            "team_competitions": []
+        },
+        {
+            "code": "FAS-2026-0181",
+            "name": "Muhammad Kholid Sabililah",
+            "group_code": "PRY",
+            "grade_code": "PAUD",
+            "gender": "L",
+            "active": true,
+            "competitions": [
+                "Mewarnai (PAUD, TK A & B)"
+            ],
+            "team_competitions": []
+        },
+        {
+            "code": "FAS-2026-0182",
+            "name": "Muhammad Adzan Dzuhuri",
+            "group_code": "PRY",
+            "grade_code": "PAUD",
+            "gender": "L",
+            "active": true,
+            "competitions": [
+                "Mewarnai (PAUD, TK A & B)"
+            ],
+            "team_competitions": []
+        },
+        {
+            "code": "FAS-2026-0183",
+            "name": "Zayyid Fawaz Arrazid",
+            "group_code": "SLG",
+            "grade_code": "PAUD",
+            "gender": "L",
+            "active": true,
+            "competitions": [
+                "Mewarnai (PAUD, TK A & B)"
+            ],
+            "team_competitions": []
+        },
+        {
+            "code": "FAS-2026-0184",
+            "name": "Alifia Nur Adzkiya",
+            "group_code": "SLG",
+            "grade_code": "PAUD",
+            "gender": "P",
+            "active": true,
+            "competitions": [
+                "Mewarnai (PAUD, TK A & B)"
+            ],
+            "team_competitions": []
+        },
+        {
+            "code": "FAS-2026-0185",
+            "name": "Falisha Nabila Huda",
+            "group_code": "SLG",
+            "grade_code": "PAUD",
+            "gender": "P",
+            "active": true,
+            "competitions": [
+                "Mewarnai (PAUD, TK A & B)"
+            ],
+            "team_competitions": []
+        },
+        {
+            "code": "FAS-2026-0186",
+            "name": "Humaira Habiba Hanun",
+            "group_code": "SLG",
+            "grade_code": "PAUD",
+            "gender": "P",
+            "active": true,
+            "competitions": [
+                "Mewarnai (PAUD, TK A & B)"
+            ],
+            "team_competitions": []
+        },
+        {
+            "code": "FAS-2026-0187",
+            "name": "Reyshaka Manggala Alfarizqy",
+            "group_code": "SLG",
+            "grade_code": "PAUD",
+            "gender": "L",
+            "active": true,
+            "competitions": [
+                "Mewarnai (PAUD, TK A & B)"
+            ],
+            "team_competitions": []
+        },
+        {
+            "code": "FAS-2026-0188",
+            "name": "Aprily Aurora Rafifa",
+            "group_code": "SLG",
+            "grade_code": "TK_B",
+            "gender": "P",
+            "active": true,
+            "competitions": [
+                "Mewarnai (PAUD, TK A & B)"
+            ],
+            "team_competitions": []
+        },
+        {
+            "code": "FAS-2026-0189",
+            "name": "Zafara Luluk Syauqiya",
+            "group_code": "SLG",
+            "grade_code": "TK_B",
+            "gender": "P",
+            "active": true,
+            "competitions": [
+                "Mewarnai (PAUD, TK A & B)"
+            ],
+            "team_competitions": []
+        },
+        {
+            "code": "FAS-2026-0190",
+            "name": "Rumaisyah Almira Shanum",
+            "group_code": "SLG",
+            "grade_code": "TK_B",
+            "gender": "P",
+            "active": true,
+            "competitions": [
+                "Mewarnai (PAUD, TK A & B)"
+            ],
+            "team_competitions": []
+        },
+        {
+            "code": "FAS-2026-0191",
+            "name": "Lintang Zanzabila",
+            "group_code": "CKR",
+            "grade_code": "KELAS_4",
+            "gender": "P",
+            "active": true,
+            "competitions": [
+                "Mewarnai (PAUD, TK A & B)"
+            ],
+            "team_competitions": []
+        },
+        {
+            "code": "FAS-2026-0192",
+            "name": "Atharazka Sigit Ramadhan",
+            "group_code": "CKR",
+            "grade_code": "PAUD",
+            "gender": "L",
+            "active": true,
+            "competitions": [
+                "Mewarnai (PAUD, TK A & B)"
+            ],
+            "team_competitions": []
+        },
+        {
+            "code": "FAS-2026-0193",
+            "name": "Qonita Amelia Wirmala",
+            "group_code": "NRM",
+            "grade_code": "TK_A",
+            "gender": "P",
+            "active": true,
+            "competitions": [
+                "Mewarnai (PAUD, TK A & B)"
+            ],
+            "team_competitions": []
+        },
+        {
+            "code": "FAS-2026-0194",
+            "name": "Yasmin Kamila",
+            "group_code": "NRM",
+            "grade_code": "TK_A",
+            "gender": "P",
+            "active": true,
+            "competitions": [
+                "Mewarnai (PAUD, TK A & B)"
+            ],
+            "team_competitions": []
+        },
+        {
+            "code": "FAS-2026-0195",
+            "name": "Hana Aulia Putri",
+            "group_code": "NRM",
+            "grade_code": "TK_A",
+            "gender": "P",
+            "active": true,
+            "competitions": [
+                "Mewarnai (PAUD, TK A & B)"
+            ],
+            "team_competitions": []
+        },
+        {
+            "code": "FAS-2026-0196",
+            "name": "Amira Khanza",
+            "group_code": "CKR",
+            "grade_code": "KELAS_6",
+            "gender": "P",
+            "active": true,
+            "competitions": [
+                "Dalil-Dalil (Kls 5–6)"
+            ],
+            "team_competitions": []
+        },
+        {
+            "code": "FAS-2026-0197",
+            "name": "Dirgam Al Haidar",
+            "group_code": "SDK",
+            "grade_code": "KELAS_5",
+            "gender": "L",
+            "active": true,
+            "competitions": [
+                "Dalil-Dalil (Kls 5–6)"
+            ],
+            "team_competitions": [
+                "Yel-Yel (Kls 1–6)"
+            ]
+        },
+        {
+            "code": "FAS-2026-0198",
+            "name": "Muhammad Ubaydillah Alfarizy",
+            "group_code": "MTR",
+            "grade_code": "KELAS_6",
+            "gender": "L",
+            "active": true,
+            "competitions": [
+                "Dalil-Dalil (Kls 5–6)"
+            ],
+            "team_competitions": []
+        },
+        {
+            "code": "FAS-2026-0199",
+            "name": "Niswatin Sidkia Alkindi",
+            "group_code": "PRY",
+            "grade_code": "KELAS_6",
+            "gender": "P",
+            "active": true,
+            "competitions": [
+                "Dalil-Dalil (Kls 5–6)"
+            ],
+            "team_competitions": [
+                "Yel-Yel (Kls 1–6)"
+            ]
+        },
+        {
+            "code": "FAS-2026-0200",
+            "name": "Venita Alexandria Bagus",
+            "group_code": "PRM",
+            "grade_code": "KELAS_5",
+            "gender": "P",
+            "active": true,
+            "competitions": [
+                "Dalil-Dalil (Kls 5–6)"
+            ],
+            "team_competitions": []
+        },
+        {
+            "code": "FAS-2026-0201",
+            "name": "Digdaya Erlangga Ganesha Abiasih",
+            "group_code": "SLG",
+            "grade_code": "KELAS_5",
+            "gender": "L",
+            "active": true,
+            "competitions": [
+                "Dalil-Dalil (Kls 5–6)"
+            ],
+            "team_competitions": []
+        },
+        {
+            "code": "FAS-2026-0202",
+            "name": "Shofia Fazura",
+            "group_code": "NRM",
+            "grade_code": "KELAS_5",
+            "gender": "P",
+            "active": true,
+            "competitions": [
+                "Dalil-Dalil (Kls 5–6)"
+            ],
+            "team_competitions": []
+        },
+        {
+            "code": "FAS-2026-0203",
+            "name": "Isna Rodhotul Jannah Al Kindi",
+            "group_code": "PRY",
+            "grade_code": "KELAS_5",
+            "gender": "P",
+            "active": true,
+            "competitions": [
+                "Dalil-Dalil (Kls 5–6)"
+            ],
+            "team_competitions": [
+                "Yel-Yel (Kls 1–6)"
+            ]
+        },
+        {
+            "code": "FAS-2026-0204",
+            "name": "Lutfya Mugi Khairunnisa",
+            "group_code": "PGT",
+            "grade_code": "KELAS_5",
+            "gender": "P",
+            "active": true,
+            "competitions": [
+                "Dalil-Dalil (Kls 5–6)"
+            ],
+            "team_competitions": []
+        },
+        {
+            "code": "FAS-2026-0205",
+            "name": "Muhammad Galif Suradi",
+            "group_code": "MTR",
+            "grade_code": "KELAS_6",
+            "gender": "L",
+            "active": true,
+            "competitions": [
+                "Dalil-Dalil (Kls 5–6)"
+            ],
+            "team_competitions": [
+                "Yel-Yel (Kls 1–6)"
+            ]
+        },
+        {
+            "code": "FAS-2026-0206",
+            "name": "Ozil Arsenaditya Lesmana",
+            "group_code": "SLG",
+            "grade_code": "KELAS_6",
+            "gender": "L",
+            "active": true,
+            "competitions": [
+                "Dalil-Dalil (Kls 5–6)"
+            ],
+            "team_competitions": []
+        },
+        {
+            "code": "FAS-2026-0207",
+            "name": "Jasi Adnan Yuzarsif",
+            "group_code": "SLG",
+            "grade_code": "KELAS_6",
+            "gender": "L",
+            "active": true,
+            "competitions": [
+                "Dalil-Dalil (Kls 5–6)"
+            ],
+            "team_competitions": []
+        },
+        {
+            "code": "FAS-2026-0208",
+            "name": "Muhammad Ammar Asyraf",
+            "group_code": "AMP",
+            "grade_code": "KELAS_4",
+            "gender": "L",
+            "active": true,
+            "competitions": [
+                "Dalil-Dalil (Kls 5–6)"
+            ],
+            "team_competitions": [
+                "Yel-Yel (Kls 1–6)"
+            ]
+        },
+        {
+            "code": "FAS-2026-0209",
+            "name": "Irsyad Zaidan Khoiri",
+            "group_code": "PRY",
+            "grade_code": "KELAS_4",
+            "gender": "L",
+            "active": true,
+            "competitions": [],
+            "team_competitions": [
+                "Yel-Yel (Kls 1–6)"
+            ]
+        },
+        {
+            "code": "FAS-2026-0210",
+            "name": "Muhammad Anas Abdul Rahman",
+            "group_code": "SDK",
+            "grade_code": "KELAS_1",
+            "gender": "L",
+            "active": true,
+            "competitions": [],
+            "team_competitions": [
+                "Yel-Yel (Kls 1–6)"
+            ]
+        },
+        {
+            "code": "FAS-2026-0211",
+            "name": "Az Zakir Putra Sasaka Rinjani",
+            "group_code": "SDK",
+            "grade_code": "KELAS_1",
+            "gender": "L",
+            "active": true,
+            "competitions": [],
+            "team_competitions": [
+                "Yel-Yel (Kls 1–6)"
+            ]
+        },
+        {
+            "code": "FAS-2026-0212",
+            "name": "Zidan Raziq Athazaky",
+            "group_code": "PRY",
+            "grade_code": "PAUD",
+            "gender": "L",
+            "active": true,
+            "competitions": [],
+            "team_competitions": []
+        },
+        {
+            "code": "FAS-2026-0213",
+            "name": "Bhara Arshaka Wiratama",
+            "group_code": "MTR",
+            "grade_code": "PAUD",
+            "gender": "L",
+            "active": true,
+            "competitions": [],
+            "team_competitions": []
+        },
+        {
+            "code": "FAS-2026-0214",
+            "name": "Faza Aulia Mahendra",
+            "group_code": "MTR",
+            "grade_code": "PAUD",
+            "gender": "P",
+            "active": true,
+            "competitions": [],
+            "team_competitions": []
+        },
+        {
+            "code": "FAS-2026-0215",
+            "name": "Riona Abbyanka Assalamy",
+            "group_code": "MTR",
+            "grade_code": "PAUD",
+            "gender": "P",
+            "active": true,
+            "competitions": [],
+            "team_competitions": []
+        },
+        {
+            "code": "FAS-2026-0216",
+            "name": "Kaeyla Dwi Putri",
+            "group_code": "MTR",
+            "grade_code": "KELAS_1",
+            "gender": "P",
+            "active": true,
+            "competitions": [],
+            "team_competitions": []
+        },
+        {
+            "code": "FAS-2026-0217",
+            "name": "Muhammad Auliya Firdaus",
+            "group_code": "MTR",
+            "grade_code": "KELAS_2",
+            "gender": "L",
+            "active": true,
+            "competitions": [],
+            "team_competitions": []
+        },
+        {
+            "code": "FAS-2026-0218",
+            "name": "Zaidan Altaf Brian. E",
+            "group_code": "MTR",
+            "grade_code": "KELAS_2",
+            "gender": "L",
+            "active": true,
+            "competitions": [],
+            "team_competitions": []
+        },
+        {
+            "code": "FAS-2026-0219",
+            "name": "Muhammad Almalik Firdaus",
+            "group_code": "MTR",
+            "grade_code": "KELAS_5",
+            "gender": "L",
+            "active": true,
+            "competitions": [],
+            "team_competitions": []
+        }
+    ]
+}
