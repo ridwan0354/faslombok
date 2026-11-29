@@ -37,8 +37,8 @@ class FestivalSystemTest extends TestCase
         $judgeAdzan = User::where('phone', '081907661460')->first(); // Bp. Munirullah (Sandik)
         $adzanComp = Competition::where('name', 'Adzan (Kls 1–6)')->first();
 
-        // Peserta Adzan: Muhammad Al Fatih
-        $participant = Participant::where('name', 'Muhammad Al Fatih')->first();
+        // Peserta Adzan: Muhammad Alfatih
+        $participant = Participant::where('name', 'Muhammad Alfatih')->first();
         $qrToken = app(QrService::class)->getOrCreateForParticipant($participant);
 
         $response = $this->actingAs($judgeAdzan)
@@ -50,7 +50,7 @@ class FestivalSystemTest extends TestCase
         $data = $response->json();
 
         $this->assertEquals('success', $data['status']);
-        $this->assertEquals('Muhammad Al Fatih', $data['entity']['name']);
+        $this->assertEquals('Muhammad Alfatih', $data['entity']['name']);
         $this->assertNotEmpty($data['entries']);
 
         $compNames = collect($data['entries'])->pluck('competition_name')->toArray();
@@ -89,8 +89,8 @@ class FestivalSystemTest extends TestCase
         $judgeAdzan = User::where('phone', '081907661460')->first();
         $daiComp = Competition::where('name', "Da'i Cilik (Kls 1–6)")->first();
 
-        // Add Da'i Cilik entry to Muhammad Al Fatih
-        $participant = Participant::where('name', 'Muhammad Al Fatih')->first();
+        // Add Da'i Cilik entry to Muhammad Alfatih
+        $participant = Participant::where('name', 'Muhammad Alfatih')->first();
         Entry::create([
             'event_id' => $participant->event_id,
             'competition_id' => $daiComp->id,
@@ -431,12 +431,12 @@ class FestivalSystemTest extends TestCase
     public function test_master_can_update_participant(): void
     {
         $master = User::where('role', 'master')->first();
-        $participant = Participant::where('name', 'Muhammad Al Fatih')->first();
+        $participant = Participant::where('name', 'Muhammad Alfatih')->first();
         $group = $participant->group;
 
         $response = $this->actingAs($master)
             ->put(route('master.participants.update', $participant->id), [
-                'name' => 'Muhammad Al Fatih (Updated)',
+                'name' => 'Muhammad Alfatih (Updated)',
                 'group_id' => $group->id,
                 'gender' => 'L',
                 'active' => 1,
@@ -445,7 +445,7 @@ class FestivalSystemTest extends TestCase
         $response->assertRedirect(route('master.participants'));
         $this->assertDatabaseHas('participants', [
             'id' => $participant->id,
-            'name' => 'Muhammad Al Fatih (Updated)',
+            'name' => 'Muhammad Alfatih (Updated)',
         ]);
     }
 
@@ -729,7 +729,7 @@ class FestivalSystemTest extends TestCase
 
         $response->assertStatus(200);
         $response->assertSee('Cetak Piagam / Sertifikat');
-        $response->assertSee('Muhammad Al Fatih');
+        $response->assertSee('Muhammad Alfatih');
     }
 
     /**

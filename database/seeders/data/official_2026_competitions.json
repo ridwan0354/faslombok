@@ -248,7 +248,7 @@
       {
         "name": "Wening Ratri Widywrini",
         "group": "Ampenan",
-        "grade": "KELAS_1",
+        "grade": "KELAS_2",
         "gender": "P"
       },
       {
@@ -296,7 +296,7 @@
       {
         "name": "Dede Meysha Azena",
         "group": "Ampenan",
-        "grade": "KELAS_1",
+        "grade": "KELAS_2",
         "gender": "P"
       },
       {
@@ -367,9 +367,9 @@
         "gender": "P"
       },
       {
-        "name": "Muhammad Al Faris",
+        "name": "Muhammad Alfaris",
         "group": "Ampenan",
-        "grade": "KELAS_3",
+        "grade": "KELAS_4",
         "gender": "L"
       },
       {
@@ -750,7 +750,7 @@
       {
         "name": "Rafasya Dzikri Hamadan",
         "group": "Ampenan",
-        "grade": "KELAS_3",
+        "grade": "KELAS_4",
         "gender": "L"
       },
       {
@@ -1060,9 +1060,9 @@
         "gender": "L"
       },
       {
-        "name": "Muhammad Al Fatih",
+        "name": "Muhammad Alfatih",
         "group": "Ampenan",
-        "grade": "KELAS_3",
+        "grade": "KELAS_4",
         "gender": "L"
       },
       {
@@ -1661,9 +1661,9 @@
         "gender": "L"
       },
       {
-        "name": "Aisha Nadhira Bunga Ranum",
+        "name": "Aisha Nadira Bunga Ranum",
         "group": "Ampenan",
-        "grade": "TK_A",
+        "grade": "PAUD",
         "gender": "P"
       },
       {
@@ -1675,25 +1675,25 @@
       {
         "name": "Farzan Akhtar Mirza",
         "group": "Ampenan",
-        "grade": "TK_A",
+        "grade": "PAUD",
         "gender": "L"
       },
       {
         "name": "Azra Gidda Farsya",
         "group": "Ampenan",
-        "grade": "TK_A",
+        "grade": "PAUD",
         "gender": "P"
       },
       {
-        "name": "Alesha Maezhura Shezani",
+        "name": "Alesha Mauzhuraa Shezanni",
         "group": "Ampenan",
-        "grade": "TK_A",
+        "grade": "PAUD",
         "gender": "P"
       },
       {
-        "name": "Callista Zahra",
+        "name": "Calissta Azzhara",
         "group": "Ampenan",
-        "grade": "TK_A",
+        "grade": "PAUD",
         "gender": "P"
       },
       {
@@ -1703,15 +1703,15 @@
         "gender": "P"
       },
       {
-        "name": "Muhammad Ikhrasya Raffasya (TKB)",
+        "name": "Muhammad Ikhrasya Rafasya",
         "group": "Ampenan",
-        "grade": "TK_B",
+        "grade": "TK_A",
         "gender": "L"
       },
       {
-        "name": "Muhammad Ikhrasya Rayyanza (TKA)",
+        "name": "Muhammad Ikhrasya Rayyanza",
         "group": "Ampenan",
-        "grade": "TK_A",
+        "grade": "TK_B",
         "gender": "L"
       },
       {
@@ -1946,7 +1946,7 @@
       {
         "name": "Muhammad Ammar Asyraf",
         "group": "Ampenan",
-        "grade": "KELAS_5",
+        "grade": "KELAS_4",
         "gender": "L"
       }
     ]
@@ -2123,19 +2123,23 @@
         "group": "Ampenan",
         "members": [
           {
-            "name": "Muhammad Al Fatih"
+            "name": "Muhammad Alfatih",
+            "grade": "KELAS_4"
           },
           {
-            "name": "Muhammad Al Faris"
+            "name": "Muhammad Alfaris",
+            "grade": "KELAS_4"
           },
           {
-            "name": "Rafasya Dzikri Hamadan"
+            "name": "Rafasya Dzikri Hamadan",
+            "grade": "KELAS_4"
           },
           {
             "name": "Haidar Damara Huzam Sada"
           },
           {
-            "name": "Muhammad Ammar Asyraf"
+            "name": "Muhammad Ammar Asyraf",
+            "grade": "KELAS_4"
           },
           {
             "name": "Muhammad Azam Zein Haq"
