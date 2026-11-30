@@ -1301,4 +1301,109 @@ class FestivalSystemTest extends TestCase
             ->assertRedirect();
         $this->assertTrue($group->fresh()->teacher_can_edit);
     }
+
+    /**
+     * Test Teacher Portal and Master ID Card printing / PDF downloads support bulk & single participant
+     * with selectable card and paper sizes (including F4 / Legal / Letter / A3 / Card).
+     */
+    public function test_teacher_and_master_id_card_download_with_custom_paper_sizes(): void
+    {
+        $master = User::where('role', 'master')->first();
+        $group = Group::where('code', 'SDK')->first();
+        $otherGroup = Group::where('code', 'AMP')->first();
+        $ownStudent = Participant::where('group_id', $group->id)->where('active', true)->first();
+        $otherStudent = Participant::where('group_id', $otherGroup->id)->where('active', true)->first();
+
+        $this->assertNotNull($group);
+        $this->assertNotNull($ownStudent);
+        $this->assertNotNull($otherStudent);
+
+        // 1. Master /master/cetak-qr supports F4 paper & PDF download
+        $masterF4 = $this->actingAs($master)->get(route('master.print.qr', [
+            'group_id' => $group->id,
+            'size' => '90x55',
+            'paper' => 'f4',
+        ]));
+        $masterF4->assertStatus(200);
+        $masterF4->assertSee('--card-w: 90mm;', false);
+        $masterF4->assertSee('--card-h: 55mm;', false);
+        $masterF4->assertSee('--paper-w: 215mm;', false);
+        $masterF4->assertSee('--paper-h: 330mm;', false);
+        $masterF4->assertSee('10/lembar', false);
+        $masterF4->assertSee('Download PDF (F4)');
+
+        $masterPdf = $this->actingAs($master)->get(route('master.print.qr.pdf', [
+            'group_id' => $group->id,
+            'size' => '90x55',
+            'paper' => 'f4',
+        ]));
+        $masterPdf->assertStatus(200);
+        $this->assertStringContainsString('application/pdf', (string) $masterPdf->headers->get('content-type'));
+        $this->assertStringContainsString('F4_90x55.pdf', (string) $masterPdf->headers->get('content-disposition'));
+        $this->assertStringStartsWith('%PDF-', $masterPdf->getContent());
+
+        // 2. Teacher Portal displays bulk & per-student ID Card buttons (even as guest / when locked)
+        $this->post(route('logout'));
+        $group->update(['teacher_can_edit' => false]);
+
+        $portal = $this->get($group->teacherPortalUrl());
+        $portal->assertStatus(200);
+        $portal->assertSee('Download ID Card (Sekaligus)');
+        $portal->assertSee(route('teacher.id-cards', $group->teacher_access_token), false);
+        $portal->assertSee(route('teacher.id-cards', ['token' => $group->teacher_access_token, 'participant_id' => $ownStudent->id]), false);
+
+        // 3. Teacher bulk ID Card sheet with F4 paper shows only group's students
+        $teacherBulk = $this->get(route('teacher.id-cards', [
+            'token' => $group->teacher_access_token,
+            'size' => '95x60',
+            'paper' => 'f4',
+        ]));
+        $teacherBulk->assertStatus(200);
+        $teacherBulk->assertSee('--paper-w: 215mm;', false);
+        $teacherBulk->assertSee('--paper-h: 330mm;', false);
+        $teacherBulk->assertSee('10/lembar', false);
+        $teacherBulk->assertSee($ownStudent->participant_code);
+        $teacherBulk->assertDontSee($otherStudent->participant_code);
+
+        // Teacher bulk F4 PDF download
+        $teacherBulkPdf = $this->get(route('teacher.id-cards.pdf', [
+            'token' => $group->teacher_access_token,
+            'size' => '95x60',
+            'paper' => 'f4',
+        ]));
+        $teacherBulkPdf->assertStatus(200);
+        $this->assertStringContainsString('application/pdf', (string) $teacherBulkPdf->headers->get('content-type'));
+        $this->assertStringStartsWith('%PDF-', $teacherBulkPdf->getContent());
+
+        // 4. Teacher 1-by-1 ID Card view & PDF download (single card)
+        $singleSheet = $this->get(route('teacher.id-cards', [
+            'token' => $group->teacher_access_token,
+            'participant_id' => $ownStudent->id,
+            'paper' => 'card',
+        ]));
+        $singleSheet->assertStatus(200);
+        $singleSheet->assertSee('Cetak Kartu &amp; Badge QR Peserta (1 Kartu)', false);
+        $singleSheet->assertSee($ownStudent->participant_code);
+
+        $singlePdf = $this->get(route('teacher.id-cards.pdf', [
+            'token' => $group->teacher_access_token,
+            'participant_id' => $ownStudent->id,
+            'paper' => 'card',
+        ]));
+        $singlePdf->assertStatus(200);
+        $this->assertStringContainsString('application/pdf', (string) $singlePdf->headers->get('content-type'));
+        $this->assertStringContainsString($ownStudent->participant_code, (string) $singlePdf->headers->get('content-disposition'));
+        $this->assertStringStartsWith('%PDF-', $singlePdf->getContent());
+
+        // 5. Cross-group guard: teacher cannot view or download another group's participant ID card
+        $this->get(route('teacher.id-cards', [
+            'token' => $group->teacher_access_token,
+            'participant_id' => $otherStudent->id,
+        ]))->assertStatus(403);
+
+        $this->get(route('teacher.id-cards.pdf', [
+            'token' => $group->teacher_access_token,
+            'participant_id' => $otherStudent->id,
+        ]))->assertStatus(403);
+    }
 }

@@ -260,13 +260,20 @@ function teacherPortal(config) {
                     </p>
                 </div>
 
-                @if($group->teacher_can_edit)
-                    <button type="button" @click="openAdd()"
-                            class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-purple-800 to-pink-700 hover:from-purple-900 hover:to-pink-800 text-white font-bold text-xs shadow-sm flex items-center justify-center space-x-1.5 cursor-pointer shrink-0">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
-                        <span>Tambah Murid Baru</span>
-                    </button>
-                @endif
+                <div class="flex flex-wrap items-center gap-2 shrink-0">
+                    <a href="{{ route('teacher.id-cards', $group->teacher_access_token) }}"
+                       class="px-4 py-2.5 rounded-xl bg-white hover:bg-indigo-50 text-indigo-900 border border-indigo-200 font-bold text-xs shadow-xs flex items-center justify-center space-x-1.5 transition-colors">
+                        <svg class="w-4 h-4 text-indigo-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V8a2 2 0 00-2-2h-5m-4 0V5a2 2 0 114 0v1m-4 0a2 2 0 104 0m-5 8a2 2 0 100-4 2 2 0 000 4zm0 0c1.306 0 2.417.835 2.83 2M9 14a3.001 3.001 0 00-2.83 2M15 11h3m-3 4h2"/></svg>
+                        <span>Download ID Card (Sekaligus)</span>
+                    </a>
+                    @if($group->teacher_can_edit)
+                        <button type="button" @click="openAdd()"
+                                class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-purple-800 to-pink-700 hover:from-purple-900 hover:to-pink-800 text-white font-bold text-xs shadow-sm flex items-center justify-center space-x-1.5 cursor-pointer">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+                            <span>Tambah Murid Baru</span>
+                        </button>
+                    @endif
+                </div>
             </div>
 
             @if(!$group->teacher_can_edit)
@@ -341,9 +348,7 @@ function teacherPortal(config) {
                             <th class="py-3 px-4">Tingkat Kelas</th>
                             <th class="py-3 px-4">Cabang Lomba Diikuti</th>
                             <th class="py-3 px-4">Status Kesesuaian</th>
-                            @if($group->teacher_can_edit)
                             <th class="py-3 px-4 text-right">Aksi</th>
-                            @endif
                         </tr>
                     </thead>
                     <tbody class="divide-y divide-slate-100 font-medium text-slate-700">
@@ -412,19 +417,33 @@ function teacherPortal(config) {
                                     </span>
                                 @endif
                             </td>
-                            @if($group->teacher_can_edit)
                             <td class="py-3.5 px-4 text-right whitespace-nowrap">
-                                <button type="button" @click="openEdit(@js($rowPayload))"
-                                        class="px-3 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-800 font-bold text-xs border border-emerald-200 transition-colors inline-flex items-center space-x-1 cursor-pointer">
-                                    <svg class="w-3.5 h-3.5 text-emerald-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
-                                    <span>Edit</span>
-                                </button>
+                                <div class="inline-flex items-center justify-end gap-1.5">
+                                    <a href="{{ route('teacher.id-cards', ['token' => $group->teacher_access_token, 'participant_id' => $p->id]) }}"
+                                       title="Pilih ukuran &amp; cetak ID Card murid ini"
+                                       class="px-2.5 py-1.5 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-800 font-bold text-xs border border-indigo-200 transition-colors inline-flex items-center space-x-1">
+                                        <svg class="w-3.5 h-3.5 text-indigo-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V8a2 2 0 00-2-2h-5m-4 0V5a2 2 0 114 0v1m-4 0a2 2 0 104 0m-5 8a2 2 0 100-4 2 2 0 000 4zm0 0c1.306 0 2.417.835 2.83 2M9 14a3.001 3.001 0 00-2.83 2M15 11h3m-3 4h2"/></svg>
+                                        <span>ID Card</span>
+                                    </a>
+                                    <a href="{{ route('teacher.id-cards.pdf', ['token' => $group->teacher_access_token, 'participant_id' => $p->id, 'paper' => 'card']) }}"
+                                       title="Download langsung PDF ID Card 1 kartu"
+                                       class="px-2 py-1.5 rounded-lg bg-purple-50 hover:bg-purple-100 text-purple-800 font-bold text-xs border border-purple-200 transition-colors inline-flex items-center space-x-1">
+                                        <svg class="w-3.5 h-3.5 text-purple-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+                                        <span>PDF</span>
+                                    </a>
+                                    @if($group->teacher_can_edit)
+                                    <button type="button" @click="openEdit(@js($rowPayload))"
+                                            class="px-2.5 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-800 font-bold text-xs border border-emerald-200 transition-colors inline-flex items-center space-x-1 cursor-pointer">
+                                        <svg class="w-3.5 h-3.5 text-emerald-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+                                        <span>Edit</span>
+                                    </button>
+                                    @endif
+                                </div>
                             </td>
-                            @endif
                         </tr>
                         @empty
                         <tr>
-                            <td colspan="{{ $group->teacher_can_edit ? 7 : 6 }}" class="py-8 text-center text-slate-400">
+                            <td colspan="7" class="py-8 text-center text-slate-400">
                                 Belum ada murid terdaftar untuk {{ $group->name }}.
                             </td>
                         </tr>
@@ -495,12 +514,22 @@ function teacherPortal(config) {
                     </p>
                 @endif
 
-                @if($group->teacher_can_edit)
-                <button type="button" @click="openEdit(@js($rowPayload))"
-                        class="w-full py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 font-bold text-xs border border-emerald-200 transition-colors cursor-pointer">
-                    Edit Data &amp; Lomba Murid
-                </button>
-                @endif
+                <div class="flex flex-wrap items-center gap-2 pt-1">
+                    <a href="{{ route('teacher.id-cards', ['token' => $group->teacher_access_token, 'participant_id' => $p->id]) }}"
+                       class="flex-1 py-2 px-3 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-800 font-bold text-xs border border-indigo-200 transition-colors text-center">
+                        Atur &amp; Cetak ID Card
+                    </a>
+                    <a href="{{ route('teacher.id-cards.pdf', ['token' => $group->teacher_access_token, 'participant_id' => $p->id, 'paper' => 'card']) }}"
+                       class="py-2 px-3 rounded-xl bg-purple-50 hover:bg-purple-100 text-purple-800 font-bold text-xs border border-purple-200 transition-colors text-center">
+                        Download PDF
+                    </a>
+                    @if($group->teacher_can_edit)
+                    <button type="button" @click="openEdit(@js($rowPayload))"
+                            class="flex-1 py-2 px-3 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 font-bold text-xs border border-emerald-200 transition-colors cursor-pointer">
+                        Edit Data &amp; Lomba
+                    </button>
+                    @endif
+                </div>
             </div>
             @empty
             <div class="bg-white rounded-2xl p-6 border border-slate-200 text-center text-xs text-slate-400">

@@ -20,6 +20,7 @@ use App\Models\SyncOperation;
 use App\Models\Team;
 use App\Models\TeamMember;
 use App\Models\User;
+use App\Services\BadgeCardService;
 use App\Services\ImportExportService;
 use App\Services\ParticipantService;
 use App\Services\QrService;
@@ -38,19 +39,22 @@ class MasterController extends Controller
     protected RankingService $rankingService;
     protected ImportExportService $importExportService;
     protected ParticipantService $participantService;
+    protected BadgeCardService $badgeCardService;
 
     public function __construct(
         QrService $qrService,
         ScoringService $scoringService,
         RankingService $rankingService,
         ImportExportService $importExportService,
-        ParticipantService $participantService
+        ParticipantService $participantService,
+        BadgeCardService $badgeCardService
     ) {
         $this->qrService = $qrService;
         $this->scoringService = $scoringService;
         $this->rankingService = $rankingService;
         $this->importExportService = $importExportService;
         $this->participantService = $participantService;
+        $this->badgeCardService = $badgeCardService;
     }
 
     public function dashboard()
@@ -764,80 +768,44 @@ class MasterController extends Controller
         $selectedGroup = $selectedGroupId ? $groups->firstWhere('id', $selectedGroupId) : null;
         $selectedParticipantId = $request->filled('participant_id') ? (int) $request->input('participant_id') : null;
 
-        $sizePresets = [
-            '95x65' => ['label' => '9,5 × 6,5 cm (Plastik A2 / BIG-802 • 8/A4)', 'w' => 95, 'h' => 65],
-            '90x55' => ['label' => '9 × 5,5 cm (Name Tag Peniti • 8/A4)', 'w' => 90, 'h' => 55],
-            '95x60' => ['label' => '9,5 × 6 cm (Name Tag Sedang • 8/A4)', 'w' => 95, 'h' => 60],
-            '85x54' => ['label' => '8,5 × 5,4 cm (ID Card / KTP • 8/A4)', 'w' => 85, 'h' => 54],
-        ];
-        $selectedSize = array_key_exists((string) $request->input('size'), $sizePresets)
-            ? (string) $request->input('size')
-            : '95x65';
+        $sizePresets = $this->badgeCardService->cardSizePresets();
+        $paperPresets = $this->badgeCardService->paperPresets();
+        $layout = $this->badgeCardService->resolveLayout($request->input('size'), $request->input('paper'));
+        $badges = $this->badgeCardService->collectBadges($event, $selectedGroupId, $selectedParticipantId, false);
 
-        $query = Participant::with(['group', 'gradeLevel', 'entries.competition'])
-            ->where('event_id', $event->id)
-            ->where('active', true)
-            ->orderBy('participant_code')
-            ->orderBy('name');
+        return view('badges.sheet', [
+            'mode' => 'master',
+            'event' => $event,
+            'badges' => $badges,
+            'groups' => $groups,
+            'teacherParticipants' => collect(),
+            'selectedGroupId' => $selectedGroupId,
+            'selectedGroup' => $selectedGroup,
+            'selectedParticipantId' => $selectedParticipantId,
+            'sizePresets' => $sizePresets,
+            'paperPresets' => $paperPresets,
+            'layout' => $layout,
+            'backUrl' => route('master.participants', $selectedGroupId ? ['group_id' => $selectedGroupId] : []),
+            'backLabel' => '← Kembali ke Peserta',
+            'filterAction' => route('master.print.qr'),
+            'pdfDownloadUrl' => route('master.print.qr.pdf', $request->only(['group_id', 'participant_id', 'size', 'paper'])),
+            'resetUrl' => route('master.print.qr', ['size' => $layout['size_key'], 'paper' => $layout['paper_key']]),
+        ]);
+    }
 
-        if ($selectedGroupId) {
-            $query->where('group_id', $selectedGroupId);
-        }
+    public function printQrPdf(Request $request)
+    {
+        $event = Event::where('status', 'active')->first() ?? Event::latest()->first();
+        $selectedGroupId = $request->filled('group_id') ? (int) $request->input('group_id') : null;
+        $selectedParticipantId = $request->filled('participant_id') ? (int) $request->input('participant_id') : null;
 
-        if ($selectedParticipantId) {
-            $query->where('id', $selectedParticipantId);
-        }
+        $selectedGroup = $selectedGroupId ? Group::where('event_id', $event->id)->find($selectedGroupId) : null;
+        $singleParticipant = $selectedParticipantId ? Participant::where('event_id', $event->id)->find($selectedParticipantId) : null;
 
-        $participants = $query->get()->map(function ($p) {
-            $qrToken = $this->qrService->getOrCreateForParticipant($p);
-            return [
-                'type' => 'participant',
-                'name' => $p->name,
-                'code' => $p->participant_code,
-                'group' => $p->group ? $p->group->name : '-',
-                'grade' => $p->gradeLevel ? $p->gradeLevel->name : '-',
-                'comps' => $p->entries->pluck('competition.name')->filter()->implode(', '),
-                'qr_svg' => $this->qrService->renderSvg($qrToken->token_plain, 140),
-            ];
-        });
+        $layout = $this->badgeCardService->resolveLayout($request->input('size'), $request->input('paper'));
+        $badges = $this->badgeCardService->collectBadges($event, $selectedGroupId, $selectedParticipantId, true);
 
-        // Teams: honor group filter and omit unrelated teams when printing a single participant
-        $teams = collect();
-        if (!$selectedParticipantId) {
-            $teamQuery = Team::with(['group', 'competition', 'members'])
-                ->where('event_id', $event->id)
-                ->orderBy('team_code');
-
-            if ($selectedGroupId) {
-                $teamQuery->where('group_id', $selectedGroupId);
-            }
-
-            $teams = $teamQuery->get()->map(function ($t) {
-                $qrToken = $this->qrService->getOrCreateForTeam($t);
-                return [
-                    'type' => 'team',
-                    'name' => $t->name,
-                    'code' => $t->team_code,
-                    'group' => $t->group ? $t->group->name : '-',
-                    'grade' => 'Beregu',
-                    'comps' => $t->competition ? $t->competition->name : '-',
-                    'qr_svg' => $this->qrService->renderSvg($qrToken->token_plain, 140),
-                ];
-            });
-        }
-
-        $badges = $participants->concat($teams)->values();
-
-        return view('master.print-qr', compact(
-            'event',
-            'badges',
-            'groups',
-            'selectedGroupId',
-            'selectedGroup',
-            'selectedParticipantId',
-            'sizePresets',
-            'selectedSize'
-        ));
+        return $this->badgeCardService->buildPdfDownload($event, $badges, $layout, $selectedGroup, $singleParticipant);
     }
 
     /* -------------------------------------------------------------

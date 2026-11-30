@@ -11,6 +11,7 @@ use App\Models\QrToken;
 use App\Models\Team;
 use App\Models\User;
 use chillerlan\QRCode\Common\EccLevel;
+use chillerlan\QRCode\Output\QRGdImagePNG;
 use chillerlan\QRCode\Output\QRMarkupSVG;
 use chillerlan\QRCode\QRCode;
 use chillerlan\QRCode\QROptions;
@@ -96,6 +97,23 @@ class QrService
         }
 
         return $svg;
+    }
+
+    /**
+     * Generate PNG data URI for QR Code (reliable for DomPDF exports).
+     */
+    public function renderPngDataUri(string $text, int $scale = 5): string
+    {
+        $options = new QROptions([
+            'version'      => 5,
+            'outputInterface' => QRGdImagePNG::class,
+            'outputBase64' => true,
+            'eccLevel'     => EccLevel::M,
+            'addQuietzone' => true,
+            'scale'        => $scale,
+        ]);
+
+        return (new QRCode($options))->render($text);
     }
 
     /**

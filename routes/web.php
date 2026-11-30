@@ -23,6 +23,8 @@ Route::get('/akses-juri/{judge}', [AuthController::class, 'magicJudgeLogin'])->n
 Route::prefix('akses-guru/{token}')->name('teacher.')->group(function () {
     Route::get('/', [TeacherPortalController::class, 'index'])->name('portal');
     Route::get('/thumbnail.png', [TeacherPortalController::class, 'thumbnail'])->name('thumbnail');
+    Route::get('/id-card', [TeacherPortalController::class, 'idCards'])->name('id-cards');
+    Route::get('/id-card/pdf', [TeacherPortalController::class, 'idCardsPdf'])->name('id-cards.pdf');
     Route::post('/peserta', [TeacherPortalController::class, 'storeParticipant'])->name('participants.store');
     Route::put('/peserta/{participant}', [TeacherPortalController::class, 'updateParticipant'])->name('participants.update');
 });
@@ -61,6 +63,7 @@ Route::prefix('master')->name('master.')->middleware(['master'])->group(function
     Route::delete('/peserta/{participant}', [MasterController::class, 'destroyParticipant'])->name('participants.destroy');
     Route::post('/peserta/import', [MasterController::class, 'importParticipants'])->name('participants.import');
     Route::get('/cetak-qr', [MasterController::class, 'printQr'])->name('print.qr');
+    Route::get('/cetak-qr/pdf', [MasterController::class, 'printQrPdf'])->name('print.qr.pdf');
 
     // Groups / Kelompok / TPQ
     Route::post('/kelompok', [MasterController::class, 'storeGroup'])->name('groups.store');

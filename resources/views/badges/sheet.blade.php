@@ -3,9 +3,13 @@
 @section('title', 'Cetak Kartu & Badge QR Peserta - FAS Lombok 2026')
 
 @php
-    $activeSize = $sizePresets[$selectedSize];
-    $pages = $badges->chunk(8);
+    $activeSize = $layout['size'];
+    $activePaper = $layout['paper'];
+    $perPage = $layout['per_page'];
+    $pages = $badges->chunk($perPage);
     $sheetCount = $pages->count();
+    $selectedSize = $layout['size_key'];
+    $selectedPaper = $layout['paper_key'];
 @endphp
 
 @push('styles')
@@ -13,6 +17,11 @@
 :root {
     --card-w: {{ $activeSize['w'] }}mm;
     --card-h: {{ $activeSize['h'] }}mm;
+    --paper-w: {{ $layout['paper_w'] }}mm;
+    --paper-h: {{ $layout['paper_h'] }}mm;
+    --grid-cols: {{ $layout['cols'] }};
+    --gap-x: {{ $layout['gap_x'] }}mm;
+    --gap-y: {{ $layout['gap_y'] }}mm;
 }
 
 .sheet-wrapper {
@@ -22,10 +31,10 @@
 }
 
 .sheet-page {
-    width: 210mm;
-    min-height: 290mm;
+    width: var(--paper-w);
+    min-height: calc(var(--paper-h) - 6mm);
     margin: 0 auto 1.25rem auto;
-    padding: 6mm 5mm;
+    padding: {{ $layout['margin_y'] }}mm {{ $layout['margin_x'] }}mm;
     background: #ffffff;
     border: 1px solid #cbd5e1;
     border-radius: 12px;
@@ -34,10 +43,10 @@
 
 .badge-grid {
     display: grid;
-    grid-template-columns: repeat(2, var(--card-w));
+    grid-template-columns: repeat(var(--grid-cols), var(--card-w));
     grid-auto-rows: var(--card-h);
     justify-content: center;
-    gap: 4mm 4mm;
+    gap: var(--gap-y) var(--gap-x);
 }
 
 .badge-card {
@@ -77,13 +86,12 @@
     overflow: hidden;
 }
 
-/* Pill 1: Nama : (white band y=36.7%..48.1%, colon ends x=33.7%, pill ends x=87.4%) */
 .badge-field-name {
     top: 36.7%;
     height: 11.4%;
     left: 35.4%;
     width: 50.4%;
-    font-size: 8.4pt;
+    font-size: calc(8.4pt * {{ round($activeSize['h'] / 65, 3) }});
 }
 
 .badge-field-name > span {
@@ -94,23 +102,21 @@
     word-break: break-word;
 }
 
-/* Pill 2: Kelas : (full width inside white band) */
 .badge-field-grade {
     top: 49.9%;
     height: 11.2%;
     left: 35.4%;
     width: 50.4%;
-    font-size: 8.2pt;
+    font-size: calc(8.2pt * {{ round($activeSize['h'] / 65, 3) }});
     white-space: nowrap;
 }
 
-/* Pill 3: TPQ : (full width inside white band) */
 .badge-field-tpq {
     top: 63.0%;
     height: 11.3%;
     left: 35.4%;
     width: 50.4%;
-    font-size: 8.4pt;
+    font-size: calc(8.4pt * {{ round($activeSize['h'] / 65, 3) }});
     color: #6b21a8;
     white-space: nowrap;
 }
@@ -123,7 +129,6 @@
     width: 100%;
 }
 
-/* QR Code placed cleanly at top-right corner clear of PESERTA/FAS 2026, all 3 pills, and characters */
 .badge-qr-wrap {
     position: absolute;
     z-index: 3;
@@ -170,8 +175,8 @@
 }
 
 @page {
-    size: A4 portrait;
-    margin: 5mm;
+    size: {{ $layout['css_page_size'] }};
+    margin: {{ $layout['margin_y'] }}mm {{ $layout['margin_x'] }}mm;
 }
 
 @media print {
@@ -200,7 +205,7 @@
         width: 100% !important;
         min-height: auto !important;
         margin: 0 !important;
-        padding: 2mm 0 0 0 !important;
+        padding: 0 !important;
         border: none !important;
         border-radius: 0 !important;
         box-shadow: none !important;
@@ -229,15 +234,15 @@
             <div>
                 <div class="flex flex-wrap items-center gap-2">
                     <h1 class="text-base sm:text-lg font-extrabold text-purple-950">
-                        Cetak Name Tag &amp; Badge QR Peserta ({{ count($badges) }} Kartu)
+                        Cetak Kartu &amp; Badge QR Peserta ({{ count($badges) }} Kartu)
                     </h1>
                     <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-purple-100 text-purple-900 border border-purple-200">
-                        {{ $sheetCount }} Lembar A4 • {{ str_replace('.', ',', (string) ($activeSize['w'] / 10)) }} × {{ str_replace('.', ',', (string) ($activeSize['h'] / 10)) }} cm
+                        {{ $sheetCount }} Lembar {{ $activePaper['short'] }} • {{ $perPage }}/lembar • {{ str_replace('.', ',', (string) ($activeSize['w'] / 10)) }} × {{ str_replace('.', ',', (string) ($activeSize['h'] / 10)) }} cm
                     </span>
                 </div>
                 <p class="text-xs text-slate-500 mt-0.5">
                     @if($selectedGroup)
-                        Menampilkan peserta kelompok <span class="font-bold text-pink-700">{{ $selectedGroup->name }}</span>.
+                        Menampilkan peserta kelompok <span class="font-bold text-pink-700">{{ $selectedGroup->name }}@if($selectedGroup->area_name) ({{ $selectedGroup->area_name }})@endif</span>.
                     @else
                         Menampilkan seluruh kelompok ({{ $groups->count() }} Kelompok).
                     @endif
@@ -245,39 +250,62 @@
                 </p>
             </div>
 
-            <div class="flex items-center space-x-2">
-                <a href="{{ route('master.participants') }}" class="px-3.5 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-100 rounded-xl border border-slate-200">
-                    ← Kembali ke Peserta
+            <div class="flex flex-wrap items-center gap-2">
+                <a href="{{ $backUrl }}" class="px-3.5 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-100 rounded-xl border border-slate-200">
+                    {{ $backLabel }}
                 </a>
-                <button onclick="window.print()" class="px-4 py-2 bg-gradient-to-r from-purple-800 to-pink-700 hover:from-purple-900 hover:to-pink-800 text-white font-bold text-xs rounded-xl shadow-xs flex items-center space-x-1.5">
+                @if($badges->isNotEmpty())
+                <a href="{{ $pdfDownloadUrl }}"
+                   class="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs rounded-xl shadow-xs flex items-center space-x-1.5">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+                    <span>Download PDF ({{ $activePaper['short'] }})</span>
+                </a>
+                @endif
+                <button type="button" onclick="window.print()" class="px-4 py-2 bg-gradient-to-r from-purple-800 to-pink-700 hover:from-purple-900 hover:to-pink-800 text-white font-bold text-xs rounded-xl shadow-xs flex items-center space-x-1.5 cursor-pointer">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
-                    <span>Cetak / Simpan PDF</span>
+                    <span>Cetak / Print</span>
                 </button>
             </div>
         </div>
 
-        <!-- Filter Controls -->
-        <form method="GET" action="{{ route('master.print.qr') }}" class="pt-3 border-t border-slate-100 flex flex-wrap items-end gap-3">
-            @if($selectedParticipantId)
-                <input type="hidden" name="participant_id" value="{{ $selectedParticipantId }}">
+        <!-- Filter & Paper / Size Controls -->
+        <form method="GET" action="{{ $filterAction }}" class="pt-3 border-t border-slate-100 flex flex-wrap items-end gap-3">
+            @if($mode === 'master')
+                @if($selectedParticipantId)
+                    <input type="hidden" name="participant_id" value="{{ $selectedParticipantId }}">
+                @endif
+                <div class="w-full sm:w-60">
+                    <label for="group_id" class="block text-[11px] font-bold text-slate-600 uppercase tracking-wide mb-1">
+                        Filter Kelompok / TPQ
+                    </label>
+                    <select id="group_id" name="group_id" onchange="this.form.submit()"
+                            class="w-full px-3 py-2 text-xs font-semibold border border-slate-300 rounded-xl bg-white text-slate-800 focus:ring-2 focus:ring-purple-600 focus:border-purple-600">
+                        <option value="">Semua Kelompok ({{ $groups->sum('participants_count') }} Peserta)</option>
+                        @foreach($groups as $grp)
+                            <option value="{{ $grp->id }}" {{ (int) $selectedGroupId === (int) $grp->id ? 'selected' : '' }}>
+                                {{ $grp->name }} ({{ $grp->participants_count }} Peserta)
+                            </option>
+                        @endforeach
+                    </select>
+                </div>
+            @else
+                <div class="w-full sm:w-64">
+                    <label for="participant_id" class="block text-[11px] font-bold text-slate-600 uppercase tracking-wide mb-1">
+                        Pilih Murid (Sekaligus atau 1-1)
+                    </label>
+                    <select id="participant_id" name="participant_id" onchange="this.form.submit()"
+                            class="w-full px-3 py-2 text-xs font-semibold border border-slate-300 rounded-xl bg-white text-slate-800 focus:ring-2 focus:ring-purple-600 focus:border-purple-600">
+                        <option value="">Semua Murid &amp; Tim ({{ $teacherParticipants->count() }} Murid)</option>
+                        @foreach($teacherParticipants as $tp)
+                            <option value="{{ $tp->id }}" {{ (int) $selectedParticipantId === (int) $tp->id ? 'selected' : '' }}>
+                                {{ $tp->name }} ({{ $tp->participant_code }})
+                            </option>
+                        @endforeach
+                    </select>
+                </div>
             @endif
 
-            <div class="w-full sm:w-64">
-                <label for="group_id" class="block text-[11px] font-bold text-slate-600 uppercase tracking-wide mb-1">
-                    Filter Kelompok / TPQ
-                </label>
-                <select id="group_id" name="group_id" onchange="this.form.submit()"
-                        class="w-full px-3 py-2 text-xs font-semibold border border-slate-300 rounded-xl bg-white text-slate-800 focus:ring-2 focus:ring-purple-600 focus:border-purple-600">
-                    <option value="">Semua Kelompok ({{ $groups->sum('participants_count') }} Peserta)</option>
-                    @foreach($groups as $grp)
-                        <option value="{{ $grp->id }}" {{ (int) $selectedGroupId === (int) $grp->id ? 'selected' : '' }}>
-                            {{ $grp->name }} ({{ $grp->participants_count }} Peserta)
-                        </option>
-                    @endforeach
-                </select>
-            </div>
-
-            <div class="w-full sm:w-72">
+            <div class="w-full sm:w-68">
                 <label for="size" class="block text-[11px] font-bold text-slate-600 uppercase tracking-wide mb-1">
                     Ukuran Name Tag Peniti
                 </label>
@@ -291,25 +319,39 @@
                 </select>
             </div>
 
-            @if($selectedGroupId || $selectedParticipantId)
-                <a href="{{ route('master.print.qr', ['size' => $selectedSize]) }}"
+            <div class="w-full sm:w-60">
+                <label for="paper" class="block text-[11px] font-bold text-slate-600 uppercase tracking-wide mb-1">
+                    Ukuran Kertas Cetak
+                </label>
+                <select id="paper" name="paper" onchange="this.form.submit()"
+                        class="w-full px-3 py-2 text-xs font-semibold border border-slate-300 rounded-xl bg-white text-slate-800 focus:ring-2 focus:ring-purple-600 focus:border-purple-600">
+                    @foreach($paperPresets as $paperKey => $paperItem)
+                        <option value="{{ $paperKey }}" {{ $selectedPaper === $paperKey ? 'selected' : '' }}>
+                            {{ $paperItem['label'] }}
+                        </option>
+                    @endforeach
+                </select>
+            </div>
+
+            @if(($mode === 'master' && ($selectedGroupId || $selectedParticipantId)) || ($mode === 'teacher' && $selectedParticipantId))
+                <a href="{{ $resetUrl }}"
                    class="px-3.5 py-2 text-xs font-bold text-rose-700 bg-rose-50 hover:bg-rose-100 border border-rose-200 rounded-xl">
-                    Reset Filter
+                    Reset Pilihan
                 </a>
             @endif
 
             <div class="ml-auto text-[11px] text-slate-500 bg-amber-50 border border-amber-200 rounded-xl px-3 py-2">
-                <span class="font-bold text-amber-900">Tips Cetak:</span> Kertas <span class="font-bold">A4</span> • Skala <span class="font-bold">100% (Actual Size)</span> • Centang <span class="font-bold">Background graphics</span>
+                <span class="font-bold text-amber-900">Tips Cetak:</span> Kertas <span class="font-bold">{{ $activePaper['short'] }}</span> ({{ $perPage }}/lembar) • Skala <span class="font-bold">100%</span> • Centang <span class="font-bold">Background graphics</span> (atau klik Download PDF)
             </div>
         </form>
     </div>
 
-    <!-- Printable A4 Sheets (8 Name Tags per A4 Sheet) -->
+    <!-- Printable Sheets -->
     @if($badges->isEmpty())
         <div class="max-w-xl mx-auto bg-white rounded-2xl p-10 text-center border border-slate-200 shadow-xs no-print">
-            <p class="text-sm font-bold text-slate-700">Tidak ada peserta aktif pada kelompok yang dipilih.</p>
-            <a href="{{ route('master.print.qr') }}" class="inline-block mt-3 px-4 py-2 text-xs font-bold bg-purple-700 text-white rounded-xl">
-                Tampilkan Semua Kelompok
+            <p class="text-sm font-bold text-slate-700">Tidak ada peserta aktif untuk dicetak pada pilihan ini.</p>
+            <a href="{{ $resetUrl }}" class="inline-block mt-3 px-4 py-2 text-xs font-bold bg-purple-700 text-white rounded-xl">
+                Tampilkan Semua
             </a>
         </div>
     @else
@@ -317,8 +359,8 @@
             @foreach($pages as $pageIndex => $pageBadges)
             <div class="sheet-page">
                 <div class="text-[10px] font-bold text-slate-400 mb-2 flex items-center justify-between no-print">
-                    <span>Lembar A4 #{{ $pageIndex + 1 }} ({{ count($pageBadges) }} Name Tag)</span>
-                    <span>Ukuran Potong: {{ $activeSize['w'] }} mm × {{ $activeSize['h'] }} mm</span>
+                    <span>Lembar {{ $activePaper['short'] }} #{{ $pageIndex + 1 }} ({{ count($pageBadges) }} Name Tag)</span>
+                    <span>Kertas: {{ $layout['paper_w'] }} × {{ $layout['paper_h'] }} mm • Potong Kartu: {{ $activeSize['w'] }} × {{ $activeSize['h'] }} mm</span>
                 </div>
 
                 <div class="badge-grid">

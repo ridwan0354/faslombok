@@ -7,13 +7,16 @@ use App\Models\Event;
 use App\Models\GradeLevel;
 use App\Models\Group;
 use App\Models\Participant;
+use App\Services\BadgeCardService;
 use App\Services\ParticipantService;
 use Illuminate\Http\Request;
 
 class TeacherPortalController extends Controller
 {
-    public function __construct(protected ParticipantService $participantService)
-    {
+    public function __construct(
+        protected ParticipantService $participantService,
+        protected BadgeCardService $badgeCardService
+    ) {
     }
 
     protected function resolveGroupOrFail(string $token): Group
@@ -85,6 +88,73 @@ class TeacherPortalController extends Controller
             'competitions',
             'stats'
         ));
+    }
+
+    public function idCards(Request $request, string $token)
+    {
+        $group = $this->resolveGroupOrFail($token);
+        $event = $group->event ?? (Event::where('status', 'active')->first() ?? Event::latest()->first());
+
+        $selectedParticipantId = $request->filled('participant_id') ? (int) $request->input('participant_id') : null;
+        if ($selectedParticipantId) {
+            $belongs = Participant::where('event_id', $event->id)
+                ->where('group_id', $group->id)
+                ->where('id', $selectedParticipantId)
+                ->exists();
+            if (!$belongs) {
+                abort(403, 'Peserta ini bukan termasuk kelompok / TPQ Anda.');
+            }
+        }
+
+        $sizePresets = $this->badgeCardService->cardSizePresets();
+        $paperPresets = $this->badgeCardService->paperPresets();
+        $layout = $this->badgeCardService->resolveLayout($request->input('size'), $request->input('paper'));
+        $badges = $this->badgeCardService->collectBadges($event, $group->id, $selectedParticipantId, false);
+
+        $teacherParticipants = Participant::where('event_id', $event->id)
+            ->where('group_id', $group->id)
+            ->where('active', true)
+            ->orderBy('name')
+            ->get(['id', 'name', 'participant_code']);
+
+        return view('badges.sheet', [
+            'mode' => 'teacher',
+            'event' => $event,
+            'badges' => $badges,
+            'groups' => collect([$group]),
+            'teacherParticipants' => $teacherParticipants,
+            'selectedGroupId' => $group->id,
+            'selectedGroup' => $group,
+            'selectedParticipantId' => $selectedParticipantId,
+            'sizePresets' => $sizePresets,
+            'paperPresets' => $paperPresets,
+            'layout' => $layout,
+            'backUrl' => route('teacher.portal', $token),
+            'backLabel' => '← Kembali ke Portal Guru',
+            'filterAction' => route('teacher.id-cards', $token),
+            'pdfDownloadUrl' => route('teacher.id-cards.pdf', array_merge(['token' => $token], $request->only(['participant_id', 'size', 'paper']))),
+            'resetUrl' => route('teacher.id-cards', ['token' => $token, 'size' => $layout['size_key'], 'paper' => $layout['paper_key']]),
+        ]);
+    }
+
+    public function idCardsPdf(Request $request, string $token)
+    {
+        $group = $this->resolveGroupOrFail($token);
+        $event = $group->event ?? (Event::where('status', 'active')->first() ?? Event::latest()->first());
+
+        $selectedParticipantId = $request->filled('participant_id') ? (int) $request->input('participant_id') : null;
+        $singleParticipant = null;
+        if ($selectedParticipantId) {
+            $singleParticipant = Participant::where('event_id', $event->id)->findOrFail($selectedParticipantId);
+            if ((int) $singleParticipant->group_id !== (int) $group->id) {
+                abort(403, 'Peserta ini bukan termasuk kelompok / TPQ Anda.');
+            }
+        }
+
+        $layout = $this->badgeCardService->resolveLayout($request->input('size'), $request->input('paper'));
+        $badges = $this->badgeCardService->collectBadges($event, $group->id, $selectedParticipantId, true);
+
+        return $this->badgeCardService->buildPdfDownload($event, $badges, $layout, $group, $singleParticipant);
     }
 
     /**
