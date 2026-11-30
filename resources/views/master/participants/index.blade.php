@@ -254,7 +254,7 @@
                 . ($selectedGroup->teacher_can_edit
                     ? "Status saat ini: *Diizinkan menambah & mengubah data murid* (otomatis mengikuti aturan tingkat kelas masing-masing lomba)."
                     : "Status saat ini: *Mode Hanya Lihat* (pengubahan data sedang dikunci oleh panitia).")
-                . "\n\nTerima kasih.";
+                . "\n\nAlhamdullilah jaza kumullahu khoiro.";
         @endphp
         <div class="mt-3 p-4 rounded-2xl border {{ $selectedGroup->teacher_can_edit ? 'bg-indigo-50/70 border-indigo-200' : 'bg-amber-50/70 border-amber-200' }} space-y-3">
             <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">

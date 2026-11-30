@@ -1176,6 +1176,7 @@ class FestivalSystemTest extends TestCase
         $filtered->assertStatus(200);
         $filtered->assertSee('Akses Portal Guru —');
         $filtered->assertSee('Salin Link Guru');
+        $filtered->assertSee('Alhamdullilah jaza kumullahu khoiro.');
         $filtered->assertSee('Buka Portal Guru');
         $filtered->assertSee('Kunci Perubahan Guru');
         $filtered->assertSee($group->teacherPortalUrl());
