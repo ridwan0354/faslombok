@@ -1116,6 +1116,7 @@ class MasterController extends Controller
                         'name' => $entry->display_name,
                         'code' => $entry->entity_code,
                         'group' => $entry->group ? $entry->group->name : '-',
+                        'group_area' => $entry->group?->area_name,
                         'status' => $entry->status,
                         'raw_score' => $finalScore['raw_score'],
                         'tie_breaker_points' => $finalScore['tie_breaker_points'],

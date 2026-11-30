@@ -154,7 +154,10 @@
                             <span class="text-[11px] text-slate-400 font-mono">{{ $row['code'] }}</span>
                         </td>
                         <td class="py-3.5 px-4 text-slate-600">
-                            {{ $row['group'] }}
+                            <div>{{ $row['group'] }}</div>
+                            @if(!empty($row['group_area']))
+                                <div class="text-[11px] text-slate-400">({{ $row['group_area'] }})</div>
+                            @endif
                         </td>
 
                         <!-- Judge Scores Columns with Clickable Detail Trigger -->
@@ -165,7 +168,7 @@
                         <td class="py-3.5 px-4 text-center font-mono">
                             @if($sc)
                                 <button type="button" 
-                                        @click="openDetail(@js($row['name']), @js($row['code']), @js($row['group']), @js($sc))"
+                                        @click="openDetail(@js($row['name']), @js($row['code']), @js($row['group'] . (!empty($row['group_area']) ? ' (' . $row['group_area'] . ')' : '')), @js($sc))"
                                         class="inline-flex items-center space-x-1 px-3 py-1.5 rounded-xl text-xs font-extrabold {{ $sc['status'] === 'submitted' ? 'bg-emerald-100 hover:bg-emerald-200 text-emerald-900 border border-emerald-300' : 'bg-amber-100 hover:bg-amber-200 text-amber-900 border border-amber-300' }} transition-colors shadow-2xs group"
                                         title="Klik untuk melihat rincian kriteria penilaian">
                                     <span>{{ number_format($sc['score_total'], 1) }}</span>
