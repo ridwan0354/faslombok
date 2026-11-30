@@ -118,18 +118,13 @@ function judgesManager() {
                 ->filter()
                 ->implode(', ');
             $magicUrl = $j->judgeMagicLoginUrl();
-            $loginUrl = route('login');
             $accessMessage = "Assalamu'alaikum Wr. Wb.\n"
                 . "Berikut akses Portal Penilaian Dewan Juri *Festival Anak Sholeh & Bazar Remaja Lombok 2026* (20 Desember 2026):\n\n"
                 . "Nama Juri : {$j->name}\n"
                 . "Cabang Lomba : " . ($compNames ?: 'Belum ditugaskan') . "\n\n"
                 . "*Link Masuk Otomatis (Klik langsung masuk tanpa login):*\n"
                 . "{$magicUrl}\n\n"
-                . "*Akses Login Manual:*\n"
-                . "Link Login : {$loginUrl}\n"
-                . "Username : {$j->phone}\n"
-                . "Password : {$j->phone} (sesuai No. HP / password yang diatur panitia)\n\n"
-                . "Terima kasih & selamat bertugas.";
+                . "Alhamdullilah jaza kumullahu khoiro & Selamat Bertugas.";
             $judgePayload = [
                 'id' => $j->id,
                 'name' => $j->name,

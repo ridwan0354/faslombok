@@ -1102,6 +1102,9 @@ class FestivalSystemTest extends TestCase
         $page = $this->actingAs($master)->get(route('master.judges'));
         $page->assertStatus(200);
         $page->assertSee('Salin Link Akses');
+        $page->assertSee('Alhamdullilah jaza kumullahu khoiro', false);
+        $page->assertSee('Selamat Bertugas.', false);
+        $page->assertDontSee('Akses Login Manual');
         $page->assertSee($judge->name);
 
         // 2. Visiting signed magic login URL as guest logs the judge straight into /juri
