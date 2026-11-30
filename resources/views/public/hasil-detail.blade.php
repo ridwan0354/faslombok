@@ -77,7 +77,10 @@
                                 {{ $row['name'] }}
                             </td>
                             <td class="py-3.5 px-4 text-slate-600">
-                                {{ $row['group'] }}
+                                <div>{{ $row['group'] }}</div>
+                                @if(!empty($row['group_area']))
+                                    <div class="text-[11px] text-slate-400">({{ $row['group_area'] }})</div>
+                                @endif
                             </td>
                             <td class="py-3.5 px-4 text-center">
                                 <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-100 text-emerald-800">

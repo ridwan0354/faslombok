@@ -1384,6 +1384,7 @@ class MasterController extends Controller
                     'rank' => $row['rank'] ?? null,
                     'competition' => $comp->name,
                     'group' => $groupName,
+                    'group_area' => $row['group_area'] ?? null,
                     'code' => $row['entry']->participant ? $row['entry']->participant->participant_code : ($row['entry']->team ? $row['entry']->team->team_code : '-'),
                     'certificate_number' => sprintf('%03d/FAS-LBK/XII/2026', $certNum++),
                 ];
@@ -1415,6 +1416,7 @@ class MasterController extends Controller
                     'rank' => null,
                     'competition' => 'Festival Anak Sholeh 2026',
                     'group' => $p->group ? $p->group->name : '-',
+                    'group_area' => $p->group?->area_name,
                     'code' => $p->participant_code,
                     'certificate_number' => sprintf('%03d/FAS-LBK/XII/2026', $certNum++),
                 ];

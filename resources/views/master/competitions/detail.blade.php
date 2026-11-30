@@ -264,7 +264,12 @@
                                 </span>
                             @endif
                         </td>
-                        <td class="py-2.5 px-3 text-slate-700">{{ $ent->group ? $ent->group->name : '-' }}</td>
+                        <td class="py-2.5 px-3 text-slate-700">
+                            <div>{{ $ent->group ? $ent->group->name : '-' }}</div>
+                            @if($ent->group?->area_name)
+                                <div class="text-[11px] text-slate-400">({{ $ent->group->area_name }})</div>
+                            @endif
+                        </td>
                         <td class="py-2.5 px-3 text-slate-600">{{ $ent->participant && $ent->participant->gradeLevel ? $ent->participant->gradeLevel->name : ($ent->team ? 'Tim / Beregu' : '-') }}</td>
                         <td class="py-2.5 px-3 text-center">
                             @if($ent->scoreSubmissions->isNotEmpty())

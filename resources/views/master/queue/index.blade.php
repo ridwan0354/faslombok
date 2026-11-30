@@ -58,7 +58,10 @@
                             <span class="text-[11px] text-slate-400 font-mono">{{ $entry->entity_code }}</span>
                         </td>
                         <td class="py-3.5 px-4 text-slate-600">
-                            {{ $entry->group ? $entry->group->name : '-' }}
+                            <div>{{ $entry->group ? $entry->group->name : '-' }}</div>
+                            @if($entry->group?->area_name)
+                                <div class="text-[11px] text-slate-400">({{ $entry->group->area_name }})</div>
+                            @endif
                         </td>
                         <td class="py-3.5 px-4 text-center">
                             @php

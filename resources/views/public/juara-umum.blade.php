@@ -79,7 +79,10 @@
                                 @endif
                             </td>
                             <td class="py-3.5 px-4 font-extrabold text-purple-950">
-                                {{ $row['group']?->name ?? '-' }}
+                                <div>{{ $row['group']?->name ?? '-' }}</div>
+                                @if($row['group']?->area_name)
+                                    <div class="text-[11px] font-normal text-slate-400">({{ $row['group']->area_name }})</div>
+                                @endif
                             </td>
                             <td class="py-3.5 px-4 text-center font-mono font-bold text-amber-600">
                                 {{ $row['gold_count'] }}

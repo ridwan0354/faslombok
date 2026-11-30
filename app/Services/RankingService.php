@@ -43,6 +43,7 @@ class RankingService
                 'name' => $entry->display_name,
                 'code' => $entry->entity_code,
                 'group' => $entry->group ? $entry->group->name : '-',
+                'group_area' => $entry->group?->area_name,
                 'group_id' => $entry->group ? $entry->group->id : null,
                 'status' => $entry->status,
                 'is_complete' => $scoreData['is_complete'],

@@ -451,7 +451,10 @@ function certEditor() {
                             <span class="text-[11px] text-slate-400 font-mono">{{ $r['code'] }}</span>
                         </td>
                         <td class="py-3.5 px-4 text-slate-700">
-                            {{ $r['group'] }}
+                            <div>{{ $r['group'] }}</div>
+                            @if(!empty($r['group_area']))
+                                <div class="text-[11px] text-slate-400">({{ $r['group_area'] }})</div>
+                            @endif
                         </td>
                         <td class="py-3.5 px-4 font-semibold text-slate-800">
                             {{ $r['competition'] }}
