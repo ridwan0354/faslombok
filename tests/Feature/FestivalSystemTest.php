@@ -824,7 +824,11 @@ class FestivalSystemTest extends TestCase
             ->get(route('judge.scoring.form', $sandikTeamEntry))
             ->assertStatus(200)
             ->assertSee('Kesesuaian Tema & Pesan Karakter Luhur')
-            ->assertSee('Az Zakir Putra Sasaka Rinjani');
+            ->assertSee('Az Zakir Putra Sasaka Rinjani')
+            ->assertSee('Baik')
+            ->assertSee('Cukup')
+            ->assertSee('Kurang')
+            ->assertDontSee('type="range"', false);
 
         $master = User::where('role', 'master')->first();
         $this->actingAs($master)
