@@ -3,7 +3,7 @@
 @section('title', "Peserta {$competition->name} - FAS Lombok 2026")
 
 @section('content')
-<div class="space-y-4 pt-2">
+<div class="space-y-4 pt-2" x-data="{ search: '' }">
     <!-- Header Card -->
     <div class="bg-white rounded-3xl p-5 border border-slate-200 shadow-xs">
         <div class="flex items-start justify-between">
@@ -34,17 +34,39 @@
     </div>
 
     <!-- Entries List -->
-    <div>
-        <div class="flex items-center justify-between mb-2 px-1">
+    <div class="space-y-2.5">
+        <div class="flex items-center justify-between px-1">
             <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500">Daftar Antrean & Peserta ({{ $entries->count() }})</h3>
+        </div>
+
+        <!-- Search Bar -->
+        <div class="relative">
+            <input type="text"
+                   x-model="search"
+                   placeholder="Cari nama murid, kode peserta, atau TPQ..."
+                   class="w-full pl-9 pr-9 py-2.5 text-xs bg-white border border-slate-200 rounded-2xl shadow-xs focus:ring-2 focus:ring-emerald-600 focus:border-emerald-600 focus:outline-none">
+            <svg class="w-4 h-4 text-slate-400 absolute left-3 top-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+            <button type="button" x-show="search.trim()" x-cloak @click="search = ''"
+                    class="absolute right-3 top-2.5 text-slate-400 hover:text-slate-700 text-xs font-bold px-1">
+                ✕
+            </button>
         </div>
 
         <div class="space-y-2.5">
             @forelse($entries as $entry)
             @php
                 $mySub = $entry->scoreSubmissions->firstWhere('assignment.user_id', Auth::id());
+                $searchableText = strtolower(
+                    $entry->display_name . ' '
+                    . $entry->entity_code . ' '
+                    . ($entry->group?->name ?? '') . ' '
+                    . ($entry->group?->area_name ?? '') . ' '
+                    . ($entry->participant?->gradeLevel?->name ?? '') . ' '
+                    . ($entry->team ? $entry->team->members->pluck('name')->implode(' ') : '')
+                );
             @endphp
-            <div class="bg-white rounded-2xl p-4 border {{ $mySub ? 'border-emerald-200 bg-emerald-50/10' : 'border-slate-200' }} shadow-xs flex items-center justify-between gap-3">
+            <div x-show="!search.trim() || @js($searchableText).includes(search.trim().toLowerCase())"
+                 class="bg-white rounded-2xl p-4 border {{ $mySub ? 'border-emerald-200 bg-emerald-50/10' : 'border-slate-200' }} shadow-xs flex items-center justify-between gap-3">
                 <div class="flex items-start space-x-3">
                     <div class="w-8 h-8 rounded-xl bg-slate-100 text-slate-700 font-black text-xs flex items-center justify-center shrink-0 mt-0.5">
                         #{{ $entry->queue_number ?? '-' }}

@@ -817,6 +817,7 @@ class FestivalSystemTest extends TestCase
         $this->actingAs($judgeWaluyo)
             ->get(route('judge.competition.entries', $yelYel))
             ->assertStatus(200)
+            ->assertSee('Cari nama murid, kode peserta, atau TPQ...')
             ->assertSee('Tim Yel-Yel Sandik')
             ->assertSee('Muhammad Anas Abdul Rahman');
 
@@ -829,6 +830,8 @@ class FestivalSystemTest extends TestCase
             ->assertSee('Baik')
             ->assertSee('Cukup')
             ->assertSee('Kurang')
+            ->assertSee('Catatan Umum Juri (Opsional)')
+            ->assertDontSee('Catatan kriteria ini (opsional)')
             ->assertDontSee('type="range"', false);
 
         $master = User::where('role', 'master')->first();

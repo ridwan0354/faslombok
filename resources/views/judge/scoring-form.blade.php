@@ -230,16 +230,6 @@
                 <!-- Hidden inputs for form submit -->
                 <input type="hidden" name="scores[{{ $criterion->id }}][rating_option_id]" :value="scores['{{ $criterion->id }}'].rating_option_id ?? ''">
                 <input type="hidden" name="scores[{{ $criterion->id }}][numeric_value]" :value="scores['{{ $criterion->id }}'].numeric_value ?? ''">
-
-                <!-- Optional Comment per criterion -->
-                <div class="pt-1">
-                    <input type="text" 
-                           name="scores[{{ $criterion->id }}][comment]" 
-                           x-model="scores['{{ $criterion->id }}'].comment"
-                           :disabled="!{{ $canEdit ? 'true' : 'false' }}"
-                           placeholder="Catatan kriteria ini (opsional)" 
-                           class="w-full px-3 py-1.5 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:outline-none focus:ring-1 focus:ring-emerald-500">
-                </div>
             </div>
             @endforeach
         </div>
