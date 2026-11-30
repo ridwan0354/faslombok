@@ -321,9 +321,17 @@
                 </div>
             </div>
 
-            <div class="flex items-center gap-2">
-                <input type="text" readonly value="{{ $teacherPortalUrl }}" onclick="this.select()"
-                       class="w-full px-3 py-1.5 text-[11px] font-mono text-slate-700 bg-white/90 border border-slate-300 rounded-xl focus:outline-none">
+            <div class="flex flex-col sm:flex-row sm:items-center gap-3">
+                <a href="{{ $teacherPortalUrl }}" target="_blank" class="shrink-0 group" title="Preview Thumbnail WhatsApp / Link Guru">
+                    <img src="{{ route('teacher.thumbnail', $selectedGroup->teacher_access_token) }}?v={{ substr(md5($selectedGroup->name . '|' . $selectedGroup->area_name . '|' . $selectedGroup->participants()->count()), 0, 8) }}"
+                         alt="Thumbnail {{ $teacherGroupLabel }}"
+                         class="w-44 sm:w-48 h-auto rounded-xl border border-indigo-200 shadow-xs group-hover:opacity-95 transition-opacity">
+                </a>
+                <div class="flex-1 space-y-1">
+                    <span class="text-[11px] font-bold text-slate-600 block">Link Akses &amp; Preview Thumbnail Link (tampil otomatis saat dibagikan ke WhatsApp):</span>
+                    <input type="text" readonly value="{{ $teacherPortalUrl }}" onclick="this.select()"
+                           class="w-full px-3 py-1.5 text-[11px] font-mono text-slate-700 bg-white/90 border border-slate-300 rounded-xl focus:outline-none">
+                </div>
             </div>
         </div>
         @endif

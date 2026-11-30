@@ -1,6 +1,30 @@
 @extends('layouts.app')
 
-@section('title', "Portal Guru {$group->name} - FAS Lombok 2026")
+@section('title', "Portal Guru {$group->name}" . ($group->area_name ? " ({$group->area_name})" : '') . " - FAS Lombok 2026")
+
+@push('meta')
+@php
+    $ogGroupLabel = $group->name . ($group->area_name ? " (Kelompok {$group->area_name})" : '');
+    $ogTitle = "Portal Guru — {$ogGroupLabel} | FAS Lombok 2026";
+    $ogDesc = "Daftar murid & cabang lomba {$ogGroupLabel} untuk Festival Anak Sholeh & Bazar Remaja Lombok 2026.";
+    $thumbVersion = substr(md5($group->name . '|' . $group->area_name . '|' . $stats['total']), 0, 8);
+    $ogImage = route('teacher.thumbnail', $group->teacher_access_token) . '?v=' . $thumbVersion;
+@endphp
+<meta name="description" content="{{ $ogDesc }}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Festival Anak Sholeh & Bazar Remaja Lombok 2026">
+<meta property="og:title" content="{{ $ogTitle }}">
+<meta property="og:description" content="{{ $ogDesc }}">
+<meta property="og:url" content="{{ route('teacher.portal', $group->teacher_access_token) }}">
+<meta property="og:image" content="{{ $ogImage }}">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ $ogTitle }}">
+<meta name="twitter:description" content="{{ $ogDesc }}">
+<meta name="twitter:image" content="{{ $ogImage }}">
+@endpush
 
 @push('styles')
 <style>

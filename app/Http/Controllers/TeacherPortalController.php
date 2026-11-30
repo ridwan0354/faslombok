@@ -87,6 +87,148 @@ class TeacherPortalController extends Controller
         ));
     }
 
+    /**
+     * Generate dynamic 1200x630 Open Graph / WhatsApp thumbnail PNG showing the TPQ & Kelompok name.
+     */
+    public function thumbnail(string $token)
+    {
+        $group = $this->resolveGroupOrFail($token);
+        $event = $group->event ?? (Event::where('status', 'active')->first() ?? Event::latest()->first());
+        $participantCount = Participant::where('event_id', $event->id)
+            ->where('group_id', $group->id)
+            ->count();
+
+        $width = 1200;
+        $height = 630;
+        $img = imagecreatetruecolor($width, $height);
+        imagesavealpha($img, true);
+        imagealphablending($img, true);
+
+        // Rich FAS Lombok royal-purple to magenta gradient backdrop
+        for ($y = 0; $y < $height; $y++) {
+            $t = $y / ($height - 1);
+            $r = (int) round(46 + (112 - 46) * $t);
+            $g = (int) round(16 + (26 - 16) * $t);
+            $b = (int) round(101 + (117 - 101) * $t);
+            $lineColor = imagecolorallocate($img, $r, $g, $b);
+            imageline($img, 0, $y, $width - 1, $y, $lineColor);
+        }
+
+        // Subtle decorative glow circles
+        $glowPurple = imagecolorallocatealpha($img, 192, 132, 252, 112);
+        $glowGold = imagecolorallocatealpha($img, 251, 191, 36, 114);
+        imagefilledellipse($img, 1080, 110, 420, 420, $glowPurple);
+        imagefilledellipse($img, 120, 560, 320, 320, $glowGold);
+
+        // Gold inset border frame
+        $goldBorder = imagecolorallocatealpha($img, 252, 211, 77, 65);
+        imagerectangle($img, 24, 24, $width - 25, $height - 25, $goldBorder);
+
+        // Logo top-left
+        $logoPath = public_path('images/logo.png');
+        if (is_file($logoPath) && ($logoImg = @imagecreatefrompng($logoPath))) {
+            $lw = imagesx($logoImg);
+            $lh = imagesy($logoImg);
+            $targetH = 92;
+            $targetW = (int) round(($lw / max(1, $lh)) * $targetH);
+            imagecopyresampled($img, $logoImg, 72, 54, 0, 0, $targetW, $targetH, $lw, $lh);
+            imagedestroy($logoImg);
+        }
+
+        $boldFont = $this->resolveThumbnailFont([
+            base_path('vendor/dompdf/dompdf/lib/fonts/DejaVuSans-Bold.ttf'),
+            '/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf',
+            '/System/Library/Fonts/Supplemental/Arial Bold.ttf',
+        ]);
+        $regularFont = $this->resolveThumbnailFont([
+            base_path('vendor/dompdf/dompdf/lib/fonts/DejaVuSans.ttf'),
+            '/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf',
+            '/System/Library/Fonts/Supplemental/Arial.ttf',
+        ]) ?? $boldFont;
+
+        $white = imagecolorallocate($img, 255, 255, 255);
+        $gold = imagecolorallocate($img, 252, 211, 77);
+        $softLavender = imagecolorallocate($img, 233, 213, 255);
+        $mint = imagecolorallocate($img, 110, 231, 183);
+        $dividerColor = imagecolorallocatealpha($img, 255, 255, 255, 95);
+        $footerBg = imagecolorallocatealpha($img, 20, 6, 48, 35);
+        $emeraldPill = imagecolorallocate($img, 5, 150, 105);
+
+        $eventName = $event?->name ?: 'Festival Anak Sholeh & Bazar Remaja 2026';
+        $tpqTitle = $group->name;
+        $kelompokSubtitle = $group->area_name
+            ? 'Kelompok ' . $group->area_name
+            : 'Kelompok / TPQ ' . $group->name;
+
+        if ($boldFont) {
+            imagettftext($img, 21, 0, 184, 92, $gold, $boldFont, 'PORTAL GURU • FAS LOMBOK 2026');
+            imagettftext($img, 16, 0, 184, 126, $softLavender, $regularFont, $eventName);
+
+            imageline($img, 72, 168, $width - 72, 168, $dividerColor);
+
+            imagettftext($img, 20, 0, 72, 224, $mint, $boldFont, 'AKSES DATA MURID & CABANG LOMBA');
+
+            // Auto-fit TPQ name cleanly inside canvas width
+            $titleSize = $this->fitFontSize($boldFont, $tpqTitle, 60, 34, $width - 144);
+            imagettftext($img, $titleSize, 0, 72, 314, $white, $boldFont, $tpqTitle);
+
+            $subSize = $this->fitFontSize($boldFont, $kelompokSubtitle, 36, 24, $width - 144);
+            imagettftext($img, $subSize, 0, 72, 378, $gold, $boldFont, $kelompokSubtitle);
+
+            // Bottom strip
+            imagefilledrectangle($img, 72, 466, $width - 72, 554, $footerBg);
+            imagerectangle($img, 72, 466, $width - 72, 554, $goldBorder);
+            imagettftext($img, 18, 0, 96, 518, $white, $boldFont, 'Cek Lomba Murid • Tambah & Edit • Aturan Tingkat Kelas');
+
+            // Right-side count pill
+            $countText = $participantCount . ' Murid';
+            $pillBox = imagettfbbox(18, 0, $boldFont, $countText);
+            $pillW = max(120, abs($pillBox[2] - $pillBox[0]) + 44);
+            $pillX2 = $width - 90;
+            $pillX1 = $pillX2 - $pillW;
+            imagefilledrectangle($img, $pillX1, 484, $pillX2, 536, $emeraldPill);
+            $textX = (int) round($pillX1 + ($pillW - abs($pillBox[2] - $pillBox[0])) / 2);
+            imagettftext($img, 18, 0, $textX, 518, $white, $boldFont, $countText);
+        } else {
+            imagestring($img, 5, 184, 80, 'PORTAL GURU - FAS LOMBOK 2026', $gold);
+            imagestring($img, 5, 72, 260, $tpqTitle, $white);
+            imagestring($img, 5, 72, 300, $kelompokSubtitle, $gold);
+        }
+
+        ob_start();
+        imagepng($img, null, 6);
+        $bytes = ob_get_clean();
+        imagedestroy($img);
+
+        return response($bytes, 200, [
+            'Content-Type' => 'image/png',
+            'Cache-Control' => 'public, max-age=3600',
+        ]);
+    }
+
+    protected function resolveThumbnailFont(array $candidates): ?string
+    {
+        foreach ($candidates as $path) {
+            if ($path && is_file($path)) {
+                return $path;
+            }
+        }
+
+        return null;
+    }
+
+    protected function fitFontSize(string $fontPath, string $text, int $maxSize, int $minSize, int $maxWidth): int
+    {
+        for ($size = $maxSize; $size >= $minSize; $size -= 2) {
+            $box = imagettfbbox($size, 0, $fontPath, $text);
+            if ($box && abs($box[2] - $box[0]) <= $maxWidth) {
+                return $size;
+            }
+        }
+
+        return $minSize;
+    }
+
     public function storeParticipant(Request $request, string $token)
     {
         $group = $this->resolveGroupOrFail($token);

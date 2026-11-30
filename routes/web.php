@@ -22,6 +22,7 @@ Route::get('/akses-juri/{judge}', [AuthController::class, 'magicJudgeLogin'])->n
 // Teacher Portal (TPQ / Kelompok scoped via secret token)
 Route::prefix('akses-guru/{token}')->name('teacher.')->group(function () {
     Route::get('/', [TeacherPortalController::class, 'index'])->name('portal');
+    Route::get('/thumbnail.png', [TeacherPortalController::class, 'thumbnail'])->name('thumbnail');
     Route::post('/peserta', [TeacherPortalController::class, 'storeParticipant'])->name('participants.store');
     Route::put('/peserta/{participant}', [TeacherPortalController::class, 'updateParticipant'])->name('participants.update');
 });

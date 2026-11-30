@@ -1184,11 +1184,20 @@ class FestivalSystemTest extends TestCase
         $this->post(route('logout'));
         $this->get('/akses-guru/token-tidak-valid')->assertStatus(404);
 
-        // 4. Guest visits Teacher Portal and sees only students from that group
+        // 4. Guest visits Teacher Portal and sees only students from that group + OG thumbnail metadata
         $portal = $this->get($group->teacherPortalUrl());
         $portal->assertStatus(200);
         $portal->assertSee($group->name);
         $portal->assertSee('Tambah Murid Baru');
+        $portal->assertSee('og:title', false);
+        $portal->assertSee('Portal Guru — TPQ Baiturrahman (Kelompok Sandik)', false);
+        $portal->assertSee(route('teacher.thumbnail', $group->teacher_access_token), false);
+
+        // Dynamic OG Thumbnail PNG includes valid PNG image headers
+        $thumb = $this->get(route('teacher.thumbnail', $group->teacher_access_token));
+        $thumb->assertStatus(200);
+        $this->assertSame('image/png', $thumb->headers->get('Content-Type'));
+        $this->assertStringStartsWith("\x89PNG", $thumb->getContent());
 
         $ownStudent = Participant::where('group_id', $group->id)->first();
         $otherStudent = Participant::where('group_id', $otherGroup->id)->first();
