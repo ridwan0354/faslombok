@@ -199,18 +199,26 @@
                     </div>
                 </div>
 
-                <!-- Rating Category Options (Baik / Cukup / Kurang) -->
-                <div class="grid grid-cols-3 gap-2">
+                <!-- Rating Category Options (Sangat Baik / Baik / Cukup / Kurang) -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
                     @foreach($rubric->ratingOptions as $option)
                     @php
                         $val = (float) $option->numeric_value;
                         $label = $option->label;
+                        $lowerLabel = strtolower($label);
+                        $activeClasses = str_contains($lowerLabel, 'sangat')
+                            ? 'bg-purple-700 text-white shadow-md border-purple-700'
+                            : (str_contains($lowerLabel, 'baik')
+                                ? 'bg-emerald-600 text-white shadow-md border-emerald-600'
+                                : (str_contains($lowerLabel, 'cukup')
+                                    ? 'bg-amber-500 text-white shadow-md border-amber-500'
+                                    : 'bg-rose-500 text-white shadow-md border-rose-500'));
                     @endphp
                     <button type="button" 
                             @click="selectOption('{{ $criterion->id }}', {{ $option->id }}, {{ $val }})"
                             :disabled="!{{ $canEdit ? 'true' : 'false' }}"
                             :class="scores['{{ $criterion->id }}'].rating_option_id === {{ $option->id }} ? 
-                                '{{ str_contains(strtolower($label), 'baik') ? 'bg-emerald-600 text-white shadow-md border-emerald-600' : (str_contains(strtolower($label), 'cukup') ? 'bg-amber-500 text-white shadow-md border-amber-500' : 'bg-rose-500 text-white shadow-md border-rose-500') }} ring-2 ring-offset-1' : 
+                                '{{ $activeClasses }} ring-2 ring-offset-1' : 
                                 'bg-slate-50 hover:bg-slate-100 text-slate-700 border-slate-200'"
                             class="py-3 px-2 rounded-2xl border text-center transition-all active:scale-95 disabled:opacity-60 flex flex-col items-center justify-center">
                         <span class="text-xs font-bold block">{{ $label }}</span>

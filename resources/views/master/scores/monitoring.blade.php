@@ -256,7 +256,7 @@
                                 <td class="py-2.5 px-3 text-center font-mono" x-text="item.weight_pct + '%'"></td>
                                 <td class="py-2.5 px-3 text-center">
                                     <span class="px-2 py-0.5 rounded-full text-[10px] font-bold"
-                                          :class="item.rating_label === 'Baik' ? 'bg-emerald-100 text-emerald-800' : (item.rating_label === 'Cukup' ? 'bg-amber-100 text-amber-800' : 'bg-rose-100 text-rose-800')"
+                                          :class="item.rating_label === 'Sangat Baik' ? 'bg-purple-100 text-purple-800' : (item.rating_label === 'Baik' ? 'bg-emerald-100 text-emerald-800' : (item.rating_label === 'Cukup' ? 'bg-amber-100 text-amber-800' : 'bg-rose-100 text-rose-800'))"
                                           x-text="item.rating_label"></span>
                                 </td>
                                 <td class="py-2.5 px-3 text-center font-mono" x-text="item.numeric_value"></td>

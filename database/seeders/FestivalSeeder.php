@@ -216,11 +216,12 @@ class FestivalSeeder extends Seeder
             ['status' => 'active']
         );
 
-        // Quick Rating Options: Baik (100), Cukup (75), Kurang (50) — judges can also input 50-100 manually
+        // Quick Rating Options: Sangat Baik (100), Baik (85), Cukup (70), Kurang (50)
         $options = [
-            ['label' => 'Baik', 'numeric_value' => 100.0, 'sort_order' => 1],
-            ['label' => 'Cukup', 'numeric_value' => 75.0, 'sort_order' => 2],
-            ['label' => 'Kurang', 'numeric_value' => 50.0, 'sort_order' => 3],
+            ['label' => 'Sangat Baik', 'numeric_value' => 100.0, 'sort_order' => 1],
+            ['label' => 'Baik', 'numeric_value' => 85.0, 'sort_order' => 2],
+            ['label' => 'Cukup', 'numeric_value' => 70.0, 'sort_order' => 3],
+            ['label' => 'Kurang', 'numeric_value' => 50.0, 'sort_order' => 4],
         ];
         foreach ($options as $opt) {
             RatingOption::firstOrCreate(

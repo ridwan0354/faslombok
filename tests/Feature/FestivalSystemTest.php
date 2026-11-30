@@ -171,18 +171,18 @@ class FestivalSystemTest extends TestCase
 
         $rubric = $adzanComp->activeRubric;
         $criteria = $rubric->criteria;
-        $ratingBaik = $rubric->ratingOptions->firstWhere('label', 'Baik'); // 100
-        $ratingCukup = $rubric->ratingOptions->firstWhere('label', 'Cukup'); // 75
+        $ratingSangatBaik = $rubric->ratingOptions->firstWhere('label', 'Sangat Baik'); // 100
+        $ratingCukup = $rubric->ratingOptions->firstWhere('label', 'Cukup'); // 70
 
         $scoringService = app(ScoringService::class);
         $as1 = JudgeAssignment::where('user_id', $judge1->id)->where('competition_id', $adzanComp->id)->first();
         $as2 = JudgeAssignment::where('user_id', $judge2->id)->where('competition_id', $adzanComp->id)->first();
         $as3 = JudgeAssignment::where('user_id', $judge3->id)->where('competition_id', $adzanComp->id)->first();
 
-        // Juri 1 gives all Baik (100) -> 100
+        // Juri 1 gives all Sangat Baik (100) -> 100
         $scores1 = [];
         foreach ($criteria as $c) {
-            $scores1[$c->id] = ['rating_option_id' => $ratingBaik->id];
+            $scores1[$c->id] = ['rating_option_id' => $ratingSangatBaik->id];
         }
         $sub1 = $scoringService->submitScore($entry, $as1, $scores1, 'Penilaian Juri 1', $judge1);
         $this->assertEquals(100.0, (float) $sub1->score_total);
@@ -193,13 +193,13 @@ class FestivalSystemTest extends TestCase
         $this->assertEquals(3, $finalStatus1['required_judges']);
         $this->assertEquals(1, $finalStatus1['submitted_judges']);
 
-        // Juri 2 gives all Cukup (75) -> 75
+        // Juri 2 gives all Cukup (70) -> 70
         $scores2 = [];
         foreach ($criteria as $c) {
             $scores2[$c->id] = ['rating_option_id' => $ratingCukup->id];
         }
         $sub2 = $scoringService->submitScore($entry, $as2, $scores2, 'Penilaian Juri 2', $judge2);
-        $this->assertEquals(75.0, (float) $sub2->score_total);
+        $this->assertEquals(70.0, (float) $sub2->score_total);
 
         // Juri 3 inputs exact numeric value 88 (50-100 range) -> 88
         $scores3 = [];
@@ -209,11 +209,11 @@ class FestivalSystemTest extends TestCase
         $sub3 = $scoringService->submitScore($entry, $as3, $scores3, 'Penilaian Juri 3', $judge3);
         $this->assertEquals(88.0, (float) $sub3->score_total);
 
-        // All 3 required judges done -> 100 + 75 + 88 = 263
+        // All 3 required judges done -> 100 + 70 + 88 = 258
         $finalStatus3 = $scoringService->getFinalScore($entry);
         $this->assertTrue($finalStatus3['is_complete']);
         $this->assertEquals(3, $finalStatus3['submitted_judges']);
-        $this->assertEquals(263.0, (float) $finalStatus3['final_score']);
+        $this->assertEquals(258.0, (float) $finalStatus3['final_score']);
     }
 
     /**
@@ -825,6 +825,7 @@ class FestivalSystemTest extends TestCase
             ->assertStatus(200)
             ->assertSee('Kesesuaian Tema & Pesan Karakter Luhur')
             ->assertSee('Az Zakir Putra Sasaka Rinjani')
+            ->assertSee('Sangat Baik')
             ->assertSee('Baik')
             ->assertSee('Cukup')
             ->assertSee('Kurang')

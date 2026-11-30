@@ -136,10 +136,11 @@ class MasterController extends Controller
                 'status' => 'active',
             ]);
 
-            // Default Rating Options: Baik (100), Cukup (75), Kurang (50)
-            RatingOption::create(['rubric_id' => $rubric->id, 'label' => 'Baik', 'numeric_value' => 100, 'sort_order' => 1]);
-            RatingOption::create(['rubric_id' => $rubric->id, 'label' => 'Cukup', 'numeric_value' => 75, 'sort_order' => 2]);
-            RatingOption::create(['rubric_id' => $rubric->id, 'label' => 'Kurang', 'numeric_value' => 50, 'sort_order' => 3]);
+            // Default Rating Options: Sangat Baik (100), Baik (85), Cukup (70), Kurang (50)
+            RatingOption::create(['rubric_id' => $rubric->id, 'label' => 'Sangat Baik', 'numeric_value' => 100, 'sort_order' => 1]);
+            RatingOption::create(['rubric_id' => $rubric->id, 'label' => 'Baik', 'numeric_value' => 85, 'sort_order' => 2]);
+            RatingOption::create(['rubric_id' => $rubric->id, 'label' => 'Cukup', 'numeric_value' => 70, 'sort_order' => 3]);
+            RatingOption::create(['rubric_id' => $rubric->id, 'label' => 'Kurang', 'numeric_value' => 50, 'sort_order' => 4]);
 
             // Default Criterion
             RubricCriterion::create([
