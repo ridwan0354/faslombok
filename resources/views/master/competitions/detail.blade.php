@@ -61,6 +61,8 @@
         </div>
     </div>
 
+    @include('master.partials.tie-warning-banner', ['ties' => $ties ?? collect()])
+
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <!-- Rubric Criteria Editor (100% Weight Enforced) -->
         <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-xs space-y-4">
@@ -112,7 +114,7 @@
 
             <div class="mt-4 pt-4 border-t border-slate-100">
                 <span class="text-xs font-bold text-slate-700 block mb-2">Konversi Angka Kategori Rubrik Aktif:</span>
-                <div class="grid grid-cols-3 gap-2">
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
                     @foreach($rubric ? $rubric->ratingOptions : [] as $opt)
                     <div class="p-2 rounded-xl bg-slate-50 border border-slate-200 text-center">
                         <span class="text-xs font-bold text-slate-800 block">{{ $opt->label }}</span>
@@ -227,16 +229,30 @@
                         <th class="py-2.5 px-3">Nama Peserta</th>
                         <th class="py-2.5 px-3">Kelompok / TPQ</th>
                         <th class="py-2.5 px-3">Kelas</th>
-                        <th class="py-2.5 px-3 text-center">Status Nilai</th>
+                        <th class="py-2.5 px-3 text-center">Status &amp; Skor</th>
+                        <th class="py-2.5 px-3 text-center">Poin Penentu (Tie-Break)</th>
                         <th class="py-2.5 px-3 text-right">Aksi</th>
                     </tr>
                 </thead>
                 <tbody class="divide-y divide-slate-100">
                     @forelse($competition->entries->sortBy('queue_number') as $ent)
-                    <tr class="hover:bg-slate-50">
+                    @php
+                        $rankRow = $leaderboardByEntryId->get($ent->id);
+                        $isTied = (bool) ($rankRow['is_tied'] ?? false);
+                        $tiePts = (float) ($ent->tie_breaker_points ?? 0);
+                    @endphp
+                    <tr class="{{ $isTied ? 'bg-amber-50/60 hover:bg-amber-50' : 'hover:bg-slate-50' }}">
                         <td class="py-2.5 px-3 font-mono font-bold text-slate-500">#{{ $ent->queue_number ?? '-' }}</td>
                         <td class="py-2.5 px-3 font-bold text-slate-900">
-                            {{ $ent->display_name }}
+                            <div class="flex flex-wrap items-center gap-1.5">
+                                <span>{{ $ent->display_name }}</span>
+                                @if(!empty($rankRow['award_label']))
+                                    <span class="px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 text-[10px] font-bold">{{ $rankRow['award_label'] }}</span>
+                                @endif
+                                @if($isTied)
+                                    <span class="px-1.5 py-0.5 rounded bg-amber-100 text-amber-900 border border-amber-300 text-[10px] font-bold">⚠ Nilai Seri</span>
+                                @endif
+                            </div>
                             <span class="block text-[10px] font-mono text-slate-400 font-normal">{{ $ent->entity_code }}</span>
                             @if($ent->team && $ent->team->members->isNotEmpty())
                                 <span class="block text-[10px] text-purple-700 font-normal mt-0.5 leading-snug">
@@ -253,13 +269,30 @@
                         <td class="py-2.5 px-3 text-center">
                             @if($ent->scoreSubmissions->isNotEmpty())
                                 <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800">
-                                    {{ $ent->scoreSubmissions->count() }} Nilai Masuk
+                                    {{ $ent->scoreSubmissions->count() }} Juri • {{ number_format($rankRow['final_score'] ?? 0, 1) }}
                                 </span>
+                                @if($tiePts != 0.0)
+                                    <span class="block text-[10px] font-mono text-indigo-700 mt-0.5">
+                                        ({{ number_format($rankRow['raw_score'] ?? 0, 1) }} {{ $tiePts > 0 ? '+' : '' }}{{ $tiePts }})
+                                    </span>
+                                @endif
                             @else
                                 <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-slate-100 text-slate-500">
                                     Belum Dinilai
                                 </span>
                             @endif
+                        </td>
+                        <td class="py-2.5 px-3 text-center">
+                            <form action="{{ route('master.competitions.entries.tie-breaker', [$competition->id, $ent->id]) }}" method="POST" class="inline-flex items-center gap-1">
+                                @csrf
+                                <input type="number" name="tie_breaker_points" step="0.5" min="-20" max="20"
+                                       value="{{ $tiePts }}"
+                                       title="Tambah/kurangi poin penentu jika terjadi nilai seri"
+                                       class="w-16 px-2 py-1 text-[11px] font-mono font-bold text-center border border-slate-300 rounded-lg bg-white focus:ring-1 focus:ring-amber-500">
+                                <button type="submit" class="px-2 py-1 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold text-[10px] border border-amber-300 cursor-pointer">
+                                    Simpan
+                                </button>
+                            </form>
                         </td>
                         <td class="py-2.5 px-3 text-right">
                             <form action="{{ route('master.competitions.entries.destroy', [$competition->id, $ent->id]) }}" method="POST"
@@ -275,7 +308,7 @@
                     </tr>
                     @empty
                     <tr>
-                        <td colspan="6" class="py-6 text-center text-slate-400">Belum ada peserta terdaftar pada lomba ini.</td>
+                        <td colspan="7" class="py-6 text-center text-slate-400">Belum ada peserta terdaftar pada lomba ini.</td>
                     </tr>
                     @endforelse
                 </tbody>

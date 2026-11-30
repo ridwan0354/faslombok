@@ -16,7 +16,16 @@ class Entry extends Model
         'team_id',
         'queue_number',
         'status',
+        'tie_breaker_points',
+        'tie_breaker_note',
     ];
+
+    protected function casts(): array
+    {
+        return [
+            'tie_breaker_points' => 'float',
+        ];
+    }
 
     public function event()
     {

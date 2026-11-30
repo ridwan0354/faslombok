@@ -98,6 +98,8 @@
         </div>
     </div>
 
+    @include('master.partials.tie-warning-banner', ['ties' => $ties ?? collect()])
+
     <!-- Matrix Card -->
     <div class="bg-white rounded-3xl border border-slate-200 shadow-xs overflow-hidden">
         <div class="p-5 border-b border-slate-200 bg-slate-50/50 flex flex-wrap items-center justify-between gap-3">
@@ -129,17 +131,26 @@
                             </th>
                         @endforeach
                         <th class="py-3 px-4 text-right">Nilai Akhir Total</th>
+                        <th class="py-3 px-4 text-center">Tie-Break</th>
                         <th class="py-3 px-4 text-center">Kelengkapan</th>
                     </tr>
                 </thead>
                 <tbody class="divide-y divide-slate-100 font-medium text-slate-700">
                     @forelse($matrix as $idx => $row)
-                    <tr class="hover:bg-slate-50 transition-colors">
+                    <tr class="{{ !empty($row['is_tied']) ? 'bg-amber-50/60 hover:bg-amber-50' : 'hover:bg-slate-50' }} transition-colors">
                         <td class="py-3.5 px-4 text-center font-mono text-slate-400">
                             {{ $idx + 1 }}
                         </td>
                         <td class="py-3.5 px-4">
-                            <span class="font-bold text-slate-900 block">{{ $row['name'] }}</span>
+                            <div class="flex flex-wrap items-center gap-1.5">
+                                <span class="font-bold text-slate-900">{{ $row['name'] }}</span>
+                                @if(!empty($row['award_label']))
+                                    <span class="px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 text-[10px] font-bold">{{ $row['award_label'] }}</span>
+                                @endif
+                                @if(!empty($row['is_tied']))
+                                    <span class="px-1.5 py-0.5 rounded bg-amber-100 text-amber-900 border border-amber-300 text-[10px] font-bold">⚠ Nilai Seri</span>
+                                @endif
+                            </div>
                             <span class="text-[11px] text-slate-400 font-mono">{{ $row['code'] }}</span>
                         </td>
                         <td class="py-3.5 px-4 text-slate-600">
@@ -168,9 +179,27 @@
 
                         <!-- Final Aggregate Score -->
                         <td class="py-3.5 px-4 text-right">
-                            <span class="text-base font-black text-emerald-800 font-mono">
+                            <span class="text-base font-black text-emerald-800 font-mono block">
                                 {{ number_format($row['final_score'], 1) }}
                             </span>
+                            @if(!empty($row['tie_breaker_points']) && $row['tie_breaker_points'] != 0)
+                                <span class="text-[10px] font-mono text-indigo-700">
+                                    ({{ number_format($row['raw_score'], 1) }} {{ $row['tie_breaker_points'] > 0 ? '+' : '' }}{{ $row['tie_breaker_points'] }})
+                                </span>
+                            @endif
+                        </td>
+
+                        <!-- Tie-Breaker Adjustment -->
+                        <td class="py-3.5 px-4 text-center">
+                            <form action="{{ route('master.competitions.entries.tie-breaker', [$selectedComp->id, $row['entry']->id]) }}" method="POST" class="inline-flex items-center gap-1">
+                                @csrf
+                                <input type="number" name="tie_breaker_points" step="0.5" min="-20" max="20"
+                                       value="{{ (float) ($row['tie_breaker_points'] ?? 0) }}"
+                                       class="w-16 px-2 py-1 text-[11px] font-mono font-bold text-center border border-slate-300 rounded-lg bg-white focus:ring-1 focus:ring-amber-500">
+                                <button type="submit" class="px-2 py-1 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold text-[10px] border border-amber-300 cursor-pointer">
+                                    Simpan
+                                </button>
+                            </form>
                         </td>
 
                         <!-- Completion Status -->
@@ -188,7 +217,7 @@
                     </tr>
                     @empty
                     <tr>
-                        <td colspan="{{ 5 + $judges->count() }}" class="py-8 text-center text-slate-400">
+                        <td colspan="{{ 6 + $judges->count() }}" class="py-8 text-center text-slate-400">
                             Belum ada peserta dalam cabang lomba ini.
                         </td>
                     </tr>

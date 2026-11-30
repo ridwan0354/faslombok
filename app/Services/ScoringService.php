@@ -217,13 +217,28 @@ class ScoringService
         }
 
         $isComplete = ($requiredCount > 0) && ($submittedRequiredCount >= $requiredCount);
+        $rawTotal = round($totalSum, 2);
+        $tieBreaker = round((float) ($entry->tie_breaker_points ?? 0), 2);
+        $effectiveTotal = round($rawTotal + $tieBreaker, 2);
+
+        $criterionScores = [];
+        foreach ($submissions as $sub) {
+            foreach ($sub->items as $item) {
+                $cid = (int) $item->criterion_id;
+                $criterionScores[$cid] = round(($criterionScores[$cid] ?? 0.0) + (float) $item->weighted_score, 2);
+            }
+        }
 
         return [
             'is_complete' => $isComplete,
             'required_judges' => $requiredCount,
             'submitted_judges' => $submittedRequiredCount,
-            'final_score' => round($totalSum, 2),
-            'average_score' => $submittedRequiredCount > 0 ? round($totalSum / $submittedRequiredCount, 2) : 0,
+            'raw_score' => $rawTotal,
+            'tie_breaker_points' => $tieBreaker,
+            'tie_breaker_note' => $entry->tie_breaker_note,
+            'final_score' => $effectiveTotal,
+            'average_score' => $submittedRequiredCount > 0 ? round($rawTotal / $submittedRequiredCount, 2) : 0,
+            'criterion_scores' => $criterionScores,
             'submissions' => $submissions,
         ];
     }

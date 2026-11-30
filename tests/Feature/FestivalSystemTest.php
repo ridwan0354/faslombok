@@ -1496,4 +1496,89 @@ class FestivalSystemTest extends TestCase
             'team_name' => 'Tim Yel-Yel Sandik',
         ]);
     }
+
+    /**
+     * Test automatic criterion tie-breaker, tie warning banners on detail & monitoring,
+     * and Master tie-breaker points adjustment.
+     */
+    public function test_tie_detection_criterion_tie_breaker_and_master_tie_break_adjustment(): void
+    {
+        $master = User::where('role', 'master')->first();
+        $adzanComp = Competition::where('name', 'Adzan (Kls 1–6)')->first();
+        $entries = Entry::where('competition_id', $adzanComp->id)->take(2)->get();
+        $entryA = $entries[0];
+        $entryB = $entries[1];
+
+        $assignment = JudgeAssignment::where('competition_id', $adzanComp->id)
+            ->where('active', true)
+            ->where('can_score', true)
+            ->where('required_for_completion', true)
+            ->first();
+        $judge = User::find($assignment->user_id);
+
+        $criteria = $adzanComp->activeRubric->criteria
+            ->sort(fn($a, $b) => $b->weight_pct <=> $a->weight_pct ?: $a->sort_order <=> $b->sort_order)
+            ->values();
+        $topCrit = $criteria[0];
+        $otherCrits = $criteria->slice(1)->values();
+
+        // Give both entries the exact same total (or construct equal total where Entry B beats Entry A on topCrit)
+        $scoringService = app(ScoringService::class);
+
+        $scoresA = [$topCrit->id => ['rating_option_id' => '', 'numeric_value' => 70]];
+        $scoresB = [$topCrit->id => ['rating_option_id' => '', 'numeric_value' => 85]];
+        foreach ($otherCrits as $idx => $oc) {
+            // Balance the remaining criteria so total score is equal (or close)
+            $scoresA[$oc->id] = ['rating_option_id' => '', 'numeric_value' => $idx === 0 ? 85 : 80];
+            $scoresB[$oc->id] = ['rating_option_id' => '', 'numeric_value' => $idx === 0 ? 70 : 80];
+        }
+
+        // Adjust weights temporarily if needed so both totals match exactly
+        $sumOtherWeights = $otherCrits->sum('weight_pct');
+        if (abs((float) $topCrit->weight_pct - (float) $otherCrits->first()->weight_pct) > 0.01) {
+            // Use identical numeric scores on all criteria to guarantee an exact tie first
+            foreach ($criteria as $c) {
+                $scoresA[$c->id] = ['rating_option_id' => '', 'numeric_value' => 85];
+                $scoresB[$c->id] = ['rating_option_id' => '', 'numeric_value' => 85];
+            }
+        }
+
+        $scoringService->submitScore($entryA, $assignment, $scoresA, 'Entry A', $judge);
+        $scoringService->submitScore($entryB, $assignment, $scoresB, 'Entry B', $judge);
+
+        $rankingService = app(RankingService::class);
+        $board = $rankingService->getLeaderboard($adzanComp);
+        $ties = $rankingService->findTiesInLeaderboard($board);
+        $this->assertTrue($ties->isNotEmpty());
+        // Criterion tie-breaker ranks Entry B (#1) ahead of Entry A (#2) on equal total (78.75)
+        $this->assertSame($entryB->id, $board->first()['entry']->id);
+
+        // Both detail & monitoring pages display tie warning banner
+        $this->actingAs($master)
+            ->get(route('master.competitions.detail', $adzanComp->id))
+            ->assertStatus(200)
+            ->assertSee('Ditemukan Nilai Seri / Sama');
+
+        $this->actingAs($master)
+            ->get(route('master.scores', ['competition_id' => $adzanComp->id]))
+            ->assertStatus(200)
+            ->assertSee('Ditemukan Nilai Seri / Sama');
+
+        // Master adds +0.5 tie-breaker to Entry A -> Entry A climbs to sole #1 (79.25) and tie warning clears
+        $this->actingAs($master)
+            ->post(route('master.competitions.entries.tie-breaker', [$adzanComp->id, $entryA->id]), [
+                'tie_breaker_points' => 0.5,
+                'tie_breaker_note' => 'Keunggulan intonasi',
+            ])
+            ->assertRedirect();
+
+        $boardAfter = $rankingService->getLeaderboard($adzanComp);
+        $this->assertTrue($rankingService->findTiesInLeaderboard($boardAfter)->isEmpty());
+        $this->assertSame($entryA->id, $boardAfter->first()['entry']->id);
+        $this->assertEquals(79.25, (float) $boardAfter->first()['final_score']);
+        $this->assertDatabaseHas('score_audit_logs', [
+            'entry_id' => $entryA->id,
+            'action' => 'tie_breaker',
+        ]);
+    }
 }

@@ -225,8 +225,50 @@ class MasterController extends Controller
         ]);
 
         $availableJudges = User::where('role', 'judge')->where('status', 'active')->orderBy('name')->get();
+        $leaderboard = $this->rankingService->getLeaderboard($competition);
+        $ties = $this->rankingService->findTiesInLeaderboard($leaderboard);
+        $leaderboardByEntryId = $leaderboard->keyBy(fn($row) => $row['entry']->id);
 
-        return view('master.competitions.detail', compact('competition', 'availableJudges'));
+        return view('master.competitions.detail', compact('competition', 'availableJudges', 'leaderboardByEntryId', 'ties'));
+    }
+
+    public function updateEntryTieBreaker(Request $request, Competition $competition, Entry $entry)
+    {
+        if ($entry->competition_id !== $competition->id) {
+            abort(404);
+        }
+
+        $data = $request->validate([
+            'tie_breaker_points' => ['required', 'numeric', 'min:-20', 'max:20'],
+            'tie_breaker_note' => ['nullable', 'string', 'max:255'],
+        ]);
+
+        $before = [
+            'tie_breaker_points' => (float) ($entry->tie_breaker_points ?? 0),
+            'tie_breaker_note' => $entry->tie_breaker_note,
+        ];
+
+        $points = round((float) $data['tie_breaker_points'], 2);
+        $note = !empty($data['tie_breaker_note']) ? trim($data['tie_breaker_note']) : null;
+
+        $entry->update([
+            'tie_breaker_points' => $points,
+            'tie_breaker_note' => $points != 0.0 ? ($note ?: 'Penentu nilai seri (musyawarah juri)') : null,
+        ]);
+
+        ScoreAuditLog::create([
+            'actor_id' => Auth::id(),
+            'entry_id' => $entry->id,
+            'action' => 'tie_breaker',
+            'before_json' => $before,
+            'after_json' => [
+                'tie_breaker_points' => $points,
+                'tie_breaker_note' => $entry->tie_breaker_note,
+            ],
+            'reason' => $entry->tie_breaker_note ?: 'Reset nilai penentu (tie-break)',
+        ]);
+
+        return back()->with('success', "Nilai penentu (tie-break) untuk {$entry->display_name} berhasil diperbarui ({$points} poin).");
     }
 
     public function destroyEntry(Competition $competition, Entry $entry)
@@ -1025,11 +1067,16 @@ class MasterController extends Controller
         $selectedComp = null;
         $matrix = [];
         $judges = collect();
+        $ties = collect();
 
         if ($request->filled('competition_id')) {
             $selectedComp = Competition::with(['judgeAssignments.user', 'activeRubric.criteria', 'activeRubric.ratingOptions'])->find($request->input('competition_id'));
             if ($selectedComp) {
                 $judges = $selectedComp->judgeAssignments()->where('active', true)->with('user')->get();
+                $leaderboard = $this->rankingService->getLeaderboard($selectedComp);
+                $ties = $this->rankingService->findTiesInLeaderboard($leaderboard);
+                $leaderboardMap = $leaderboard->keyBy(fn($row) => $row['entry']->id);
+
                 $entries = $selectedComp->entries()->with([
                     'participant.group', 
                     'team.group', 
@@ -1040,6 +1087,7 @@ class MasterController extends Controller
 
                 foreach ($entries as $entry) {
                     $finalScore = $this->scoringService->getFinalScore($entry);
+                    $rankItem = $leaderboardMap->get($entry->id);
                     $judgeScores = [];
                     foreach ($judges as $ja) {
                         $sub = $entry->scoreSubmissions->firstWhere('assignment_id', $ja->id);
@@ -1069,17 +1117,32 @@ class MasterController extends Controller
                         'code' => $entry->entity_code,
                         'group' => $entry->group ? $entry->group->name : '-',
                         'status' => $entry->status,
+                        'raw_score' => $finalScore['raw_score'],
+                        'tie_breaker_points' => $finalScore['tie_breaker_points'],
+                        'tie_breaker_note' => $finalScore['tie_breaker_note'],
                         'final_score' => $finalScore['final_score'],
                         'is_complete' => $finalScore['is_complete'],
+                        'rank' => $rankItem['rank'] ?? null,
+                        'award_label' => $rankItem['award_label'] ?? null,
+                        'is_tied' => (bool) ($rankItem['is_tied'] ?? false),
                         'judge_scores' => $judgeScores,
                     ];
                 }
+
+                usort($matrix, function ($a, $b) {
+                    if ($a['rank'] !== null && $b['rank'] !== null) {
+                        return $a['rank'] <=> $b['rank'];
+                    }
+                    if ($a['rank'] !== null) return -1;
+                    if ($b['rank'] !== null) return 1;
+                    return ($a['entry']->queue_number ?? 9999) <=> ($b['entry']->queue_number ?? 9999);
+                });
             }
         } elseif ($competitions->isNotEmpty()) {
             return redirect()->route('master.scores', ['competition_id' => $competitions->first()->id]);
         }
 
-        return view('master.scores.monitoring', compact('event', 'competitions', 'selectedComp', 'judges', 'matrix'));
+        return view('master.scores.monitoring', compact('event', 'competitions', 'selectedComp', 'judges', 'matrix', 'ties'));
     }
 
     /* -------------------------------------------------------------

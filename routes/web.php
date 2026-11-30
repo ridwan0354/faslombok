@@ -49,6 +49,7 @@ Route::prefix('master')->name('master.')->middleware(['master'])->group(function
     Route::put('/lomba/{competition}', [MasterController::class, 'updateCompetition'])->name('competitions.update');
     Route::delete('/lomba/{competition}', [MasterController::class, 'destroyCompetition'])->name('competitions.destroy');
     Route::get('/lomba/{competition}', [MasterController::class, 'competitionDetail'])->name('competitions.detail');
+    Route::post('/lomba/{competition}/peserta/{entry}/tie-breaker', [MasterController::class, 'updateEntryTieBreaker'])->name('competitions.entries.tie-breaker');
     Route::delete('/lomba/{competition}/peserta/{entry}', [MasterController::class, 'destroyEntry'])->name('competitions.entries.destroy');
     Route::post('/lomba/{competition}/rubrik', [MasterController::class, 'updateRubricCriteria'])->name('competitions.rubric.update');
     Route::post('/lomba/{competition}/lock', [MasterController::class, 'toggleLock'])->name('competitions.lock');
