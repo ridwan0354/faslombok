@@ -142,11 +142,11 @@ class QrService
         }
 
         $entity = null;
-        $entriesQuery = Entry::with(['competition.activeRubric.criteria', 'competition.activeRubric.ratingOptions', 'scoreSubmissions'])
+        $entriesQuery = Entry::with(['competition.activeRubric.criteria', 'competition.activeRubric.ratingOptions', 'scoreSubmissions', 'team.group'])
             ->where('event_id', $event->id);
 
         if ($qr->entity_type === 'participant') {
-            $entity = Participant::with(['group', 'gradeLevel'])->find($qr->entity_id);
+            $entity = Participant::with(['group', 'gradeLevel', 'teams'])->find($qr->entity_id);
             if (!$entity || !$entity->active) {
                 return [
                     'status' => 'inactive',
@@ -155,7 +155,13 @@ class QrService
                     'entries' => [],
                 ];
             }
-            $entriesQuery->where('participant_id', $entity->id);
+            $teamIds = $entity->teams->pluck('id')->all();
+            $entriesQuery->where(function ($q) use ($entity, $teamIds) {
+                $q->where('participant_id', $entity->id);
+                if (!empty($teamIds)) {
+                    $q->orWhereIn('team_id', $teamIds);
+                }
+            });
         } else {
             $entity = Team::with(['group', 'competition', 'members'])->find($qr->entity_id);
             if (!$entity) {
@@ -186,6 +192,8 @@ class QrService
                         'status' => $entry->status,
                         'can_score' => true,
                         'can_view' => true,
+                        'is_team' => (bool) $entry->team_id,
+                        'team_name' => $entry->team?->name,
                     ];
                 }),
             ];
@@ -212,6 +220,8 @@ class QrService
                     'can_view' => (bool) $assignment->can_view_participants,
                     'can_view_peer_scores' => (bool) $assignment->can_view_peer_scores,
                     'assignment_id' => $assignment->id,
+                    'is_team' => (bool) $entry->team_id,
+                    'team_name' => $entry->team?->name,
                 ];
             }
         }

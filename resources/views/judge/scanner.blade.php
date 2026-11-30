@@ -370,7 +370,9 @@ function qrScannerApp() {
                     <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200 flex items-center justify-between">
                         <div>
                             <span class="text-sm font-bold text-slate-900 block" x-text="entry.competition_name"></span>
-                            <span class="text-[11px] text-slate-500" x-text="'No. Antre: #' + (entry.queue_number || '-') + ' • Status: ' + entry.status"></span>
+                            <span x-show="entry.is_team" class="inline-block my-0.5 px-2 py-0.5 rounded-full bg-purple-100 text-purple-800 text-[10px] font-bold"
+                                  x-text="'Penilaian Tim TPQ: ' + (entry.team_name || '')"></span>
+                            <span class="text-[11px] text-slate-500 block" x-text="'No. Antre: #' + (entry.queue_number || '-') + ' • Status: ' + entry.status"></span>
                         </div>
                         <a :href="'/juri/nilai/' + entry.id" 
                            class="py-2 px-3.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs shadow-xs transition-colors">

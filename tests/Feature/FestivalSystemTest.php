@@ -1453,4 +1453,36 @@ class FestivalSystemTest extends TestCase
         $this->assertSame('TPQ Uswatun Hasanah Baru', $amp->name);
         $this->assertSame('Ampenan Utara', $amp->area_name);
     }
+
+    /**
+     * Test Yel-Yel judge scanning any single team member's QR resolves straight to the TPQ's team entry.
+     */
+    public function test_yel_yel_judge_can_scan_any_team_member_qr_to_score_tpq_team(): void
+    {
+        $judge = User::where('name', 'Bp. Waluyo (Praya)')->first();
+        $yelYel = Competition::where('name', 'Yel-Yel (Kls 1–6)')->first();
+        $member = Participant::where('name', 'Muhammad Anas Abdul Rahman')->first();
+        $sandikTeamEntry = $yelYel->entries()->whereHas('team', fn($q) => $q->where('team_code', 'TIM-YEL-07'))->first();
+
+        $this->assertNotNull($judge);
+        $this->assertNotNull($member);
+        $this->assertNotNull($member->qrToken);
+        $this->assertNotNull($sandikTeamEntry);
+
+        $resolveResp = $this->actingAs($judge)->postJson(route('judge.resolve-qr'), [
+            'token' => $member->qrToken->token_plain,
+        ]);
+
+        $resolveResp->assertStatus(200);
+        $resolveResp->assertJson([
+            'status' => 'success',
+            'entity_type' => 'participant',
+        ]);
+        $resolveResp->assertJsonFragment([
+            'id' => $sandikTeamEntry->id,
+            'competition_name' => 'Yel-Yel (Kls 1–6)',
+            'is_team' => true,
+            'team_name' => 'Tim Yel-Yel Sandik',
+        ]);
+    }
 }
