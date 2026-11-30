@@ -138,6 +138,24 @@ class BadgeCardService
 
     public function collectBadges(Event $event, ?int $groupId = null, ?int $participantId = null, bool $forPdf = false): Collection
     {
+        $duplicateGroupNames = Group::where('event_id', $event->id)
+            ->get(['name'])
+            ->countBy('name')
+            ->filter(fn($count) => $count > 1)
+            ->keys()
+            ->all();
+
+        $formatTpqBadge = function (?Group $group) use ($duplicateGroupNames): string {
+            if (!$group) {
+                return '-';
+            }
+            $short = trim((string) preg_replace('/^TPQ\s+/i', '', $group->name));
+            if (in_array($group->name, $duplicateGroupNames, true) && $group->area_name) {
+                return $short . ' (' . $group->area_name . ')';
+            }
+            return $short;
+        };
+
         $query = Participant::with(['group', 'gradeLevel', 'entries.competition'])
             ->where('event_id', $event->id)
             ->where('active', true)
@@ -152,7 +170,7 @@ class BadgeCardService
             $query->where('id', $participantId);
         }
 
-        $participants = $query->get()->map(function (Participant $p) use ($forPdf) {
+        $participants = $query->get()->map(function (Participant $p) use ($forPdf, $formatTpqBadge) {
             $qrToken = $this->qrService->getOrCreateForParticipant($p);
 
             return [
@@ -161,6 +179,7 @@ class BadgeCardService
                 'name' => $p->name,
                 'code' => $p->participant_code,
                 'group' => $p->group ? $p->group->name : '-',
+                'tpq_badge' => $formatTpqBadge($p->group),
                 'grade' => $p->gradeLevel ? $p->gradeLevel->name : '-',
                 'comps' => $p->entries->pluck('competition.name')->filter()->implode(', '),
                 'qr_svg' => $forPdf ? null : $this->qrService->renderSvg($qrToken->token_plain, 140),
@@ -178,7 +197,7 @@ class BadgeCardService
                 $teamQuery->where('group_id', $groupId);
             }
 
-            $teams = $teamQuery->get()->map(function (Team $t) use ($forPdf) {
+            $teams = $teamQuery->get()->map(function (Team $t) use ($forPdf, $formatTpqBadge) {
                 $qrToken = $this->qrService->getOrCreateForTeam($t);
 
                 return [
@@ -187,6 +206,7 @@ class BadgeCardService
                     'name' => $t->name,
                     'code' => $t->team_code,
                     'group' => $t->group ? $t->group->name : '-',
+                    'tpq_badge' => $formatTpqBadge($t->group),
                     'grade' => 'Beregu',
                     'comps' => $t->competition ? $t->competition->name : '-',
                     'qr_svg' => $forPdf ? null : $this->qrService->renderSvg($qrToken->token_plain, 140),

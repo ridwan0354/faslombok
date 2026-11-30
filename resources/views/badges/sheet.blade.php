@@ -380,7 +380,7 @@
 
                         <!-- Field 3: TPQ / Kelompok -->
                         <div class="badge-field badge-field-tpq">
-                            <span>{{ preg_replace('/^TPQ\s+/i', '', $b['group']) }}</span>
+                            <span>{{ $b['tpq_badge'] ?? preg_replace('/^TPQ\s+/i', '', $b['group']) }}</span>
                         </div>
 
                         <!-- Field 4: QR Code + Kode -->

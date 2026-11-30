@@ -1407,4 +1407,38 @@ class FestivalSystemTest extends TestCase
             'participant_id' => $otherStudent->id,
         ]))->assertStatus(403);
     }
+
+    /**
+     * Test all 9 official TPQ group names and disambiguated ID Card labels for shared TPQ names
+     */
+    public function test_all_nine_groups_use_official_tpq_names(): void
+    {
+        $expected = [
+            'CKR' => ['TPQ Nasrullah', 'Cakranegara'],
+            'SDK' => ['TPQ Baiturrahman', 'Sandik'],
+            'PGT' => ['TPQ Fatahillah', 'Pagutan'],
+            'AMP' => ['TPQ Uswatun Hasanah', 'Ampenan'],
+            'MTR' => ['TPQ Darrul Ilmi', 'Mataram'],
+            'PRM' => ['TPQ Uswatun Hasanah', 'Perumnas'],
+            'NRM' => ['TPQ Al-Hidayah', 'Narmada'],
+            'PRY' => ['TPQ Waker Cahaya Insani', 'Praya'],
+            'SLG' => ['TPQ Miftahul Khoir', 'Selong'],
+        ];
+
+        foreach ($expected as $code => [$tpqName, $areaName]) {
+            $grp = Group::where('code', $code)->first();
+            $this->assertNotNull($grp, "Missing group {$code}");
+            $this->assertSame($tpqName, $grp->name);
+            $this->assertSame($areaName, $grp->area_name);
+        }
+
+        $amp = Group::where('code', 'AMP')->first();
+        $prm = Group::where('code', 'PRM')->first();
+        $this->get(route('teacher.id-cards', $amp->teacher_access_token))
+            ->assertStatus(200)
+            ->assertSee('Uswatun Hasanah (Ampenan)');
+        $this->get(route('teacher.id-cards', $prm->teacher_access_token))
+            ->assertStatus(200)
+            ->assertSee('Uswatun Hasanah (Perumnas)');
+    }
 }

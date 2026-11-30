@@ -170,7 +170,7 @@
                                 </div>
 
                                 <div class="badge-field field-tpq">
-                                    <table class="badge-field-table"><tr><td>{{ preg_replace('/^TPQ\s+/i', '', $b['group']) }}</td></tr></table>
+                                    <table class="badge-field-table"><tr><td>{{ $b['tpq_badge'] ?? preg_replace('/^TPQ\s+/i', '', $b['group']) }}</td></tr></table>
                                 </div>
 
                                 <div class="qr-wrap">

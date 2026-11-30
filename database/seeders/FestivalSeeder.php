@@ -106,23 +106,30 @@ class FestivalSeeder extends Seeder
 
         // 4. Groups / Kelompok / TPQ (9 official groups)
         $groupsData = [
-            ['name' => 'Ampenan', 'code' => 'AMP'],
-            ['name' => 'TPQ Darrul Ilmi', 'code' => 'MTR'],
-            ['name' => 'TPQ Baiturrahman', 'code' => 'SDK'],
-            ['name' => 'Pagutan', 'code' => 'PGT'],
-            ['name' => 'Prumnas', 'code' => 'PRM'],
-            ['name' => 'TPQ Nasrullah', 'code' => 'CKR'],
-            ['name' => 'TPQ Al-Hidayah', 'code' => 'NRM'],
-            ['name' => 'TPQ Miftahul Khoir', 'code' => 'SLG'],
-            ['name' => 'TPQ Waker Cahaya Insani', 'code' => 'PRY'],
+            ['name' => 'TPQ Uswatun Hasanah', 'code' => 'AMP', 'aliases' => ['Ampenan']],
+            ['name' => 'TPQ Darrul Ilmi', 'code' => 'MTR', 'aliases' => ['Mataram']],
+            ['name' => 'TPQ Baiturrahman', 'code' => 'SDK', 'aliases' => ['Sandik']],
+            ['name' => 'TPQ Fatahillah', 'code' => 'PGT', 'aliases' => ['Pagutan', 'Fatahillah']],
+            ['name' => 'TPQ Uswatun Hasanah', 'code' => 'PRM', 'aliases' => ['Prumnas', 'Perumnas']],
+            ['name' => 'TPQ Nasrullah', 'code' => 'CKR', 'aliases' => ['Cakra', 'Cakranegara']],
+            ['name' => 'TPQ Al-Hidayah', 'code' => 'NRM', 'aliases' => ['Narmada']],
+            ['name' => 'TPQ Miftahul Khoir', 'code' => 'SLG', 'aliases' => ['Selong']],
+            ['name' => 'TPQ Waker Cahaya Insani', 'code' => 'PRY', 'aliases' => ['Praya']],
         ];
 
         $groupsMap = [];
         foreach ($groupsData as $grp) {
-            $groupsMap[$grp['name']] = Group::firstOrCreate(
-                ['event_id' => $event->id, 'name' => $grp['name']],
-                ['code' => $grp['code']]
+            $groupModel = Group::firstOrCreate(
+                ['event_id' => $event->id, 'code' => $grp['code']],
+                ['name' => $grp['name']]
             );
+            $groupsMap[$grp['code']] = $groupModel;
+            if (!isset($groupsMap[$grp['name']])) {
+                $groupsMap[$grp['name']] = $groupModel;
+            }
+            foreach ($grp['aliases'] as $alias) {
+                $groupsMap[$alias] = $groupModel;
+            }
         }
 
         // 5. Load Official 2026 Competitions, Judges, Participants & Teams (15 Competitions incl. Yel-Yel)
@@ -363,7 +370,7 @@ class FestivalSeeder extends Seeder
 
             foreach ($tData['members'] ?? [] as $mData) {
                 $memberPayload = is_array($mData) ? $mData : ['name' => $mData];
-                $memberPayload['group'] = $memberPayload['group'] ?? $group->name;
+                $memberPayload['group'] = $memberPayload['group'] ?? $group->code;
                 $participant = static::findOrCreateParticipant(
                     $event,
                     $memberPayload,

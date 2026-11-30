@@ -58,8 +58,12 @@ class ImportExportService
         $entriesCreated = 0;
         $errors = [];
 
-        $groups = Group::where('event_id', $event->id)->get()->keyBy(function ($item) {
+        $allGroups = Group::where('event_id', $event->id)->get();
+        $groups = $allGroups->keyBy(function ($item) {
             return strtolower(trim($item->name));
+        });
+        $groupsByCode = $allGroups->keyBy(function ($item) {
+            return strtoupper(trim((string) $item->code));
         });
 
         $grades = GradeLevel::where('event_id', $event->id)->get()->keyBy(function ($item) {
@@ -92,41 +96,56 @@ class ImportExportService
                     $groupName = 'Umum';
                 }
 
-                // Normalize common aliases for groups
+                // Normalize common aliases to unique group codes first (handles shared TPQ names across areas)
                 $groupKey = strtolower($groupName);
-                $groupAliases = [
-                    'cakra' => 'tpq nasrullah',
-                    'cakranegara' => 'tpq nasrullah',
-                    'nasrullah' => 'tpq nasrullah',
-                    'sandik' => 'tpq baiturrahman',
-                    'baiturrahman' => 'tpq baiturrahman',
-                    'mataram' => 'tpq darrul ilmi',
-                    'darrul ilmi' => 'tpq darrul ilmi',
-                    'darul ilmi' => 'tpq darrul ilmi',
-                    'narmada' => 'tpq al-hidayah',
-                    'al-hidayah' => 'tpq al-hidayah',
-                    'al hidayah' => 'tpq al-hidayah',
-                    'praya' => 'tpq waker cahaya insani',
-                    'waker cahaya insani' => 'tpq waker cahaya insani',
-                    'selong' => 'tpq miftahul khoir',
-                    'miftahul khoir' => 'tpq miftahul khoir',
-                    'perumnas' => 'prumnas',
-                    'perum' => 'prumnas',
+                $codeAliases = [
+                    'cakra' => 'CKR',
+                    'cakranegara' => 'CKR',
+                    'nasrullah' => 'CKR',
+                    'tpq nasrullah' => 'CKR',
+                    'sandik' => 'SDK',
+                    'baiturrahman' => 'SDK',
+                    'tpq baiturrahman' => 'SDK',
+                    'pagutan' => 'PGT',
+                    'fatahillah' => 'PGT',
+                    'tpq fatahillah' => 'PGT',
+                    'ampenan' => 'AMP',
+                    'mataram' => 'MTR',
+                    'darrul ilmi' => 'MTR',
+                    'darul ilmi' => 'MTR',
+                    'tpq darrul ilmi' => 'MTR',
+                    'perumnas' => 'PRM',
+                    'prumnas' => 'PRM',
+                    'perum' => 'PRM',
+                    'narmada' => 'NRM',
+                    'al-hidayah' => 'NRM',
+                    'al hidayah' => 'NRM',
+                    'tpq al-hidayah' => 'NRM',
+                    'praya' => 'PRY',
+                    'waker cahaya insani' => 'PRY',
+                    'tpq waker cahaya insani' => 'PRY',
+                    'selong' => 'SLG',
+                    'miftahul khoir' => 'SLG',
+                    'tpq miftahul khoir' => 'SLG',
                 ];
-                if (isset($groupAliases[$groupKey]) && $groups->has($groupAliases[$groupKey])) {
-                    $groupKey = $groupAliases[$groupKey];
-                }
 
-                // Find or create group
-                if (!$groups->has($groupKey)) {
+                $group = null;
+                if (isset($codeAliases[$groupKey]) && $groupsByCode->has($codeAliases[$groupKey])) {
+                    $group = $groupsByCode->get($codeAliases[$groupKey]);
+                } elseif ($groupsByCode->has(strtoupper($groupName))) {
+                    $group = $groupsByCode->get(strtoupper($groupName));
+                } elseif ($groups->has($groupKey)) {
+                    $group = $groups->get($groupKey);
+                } else {
                     $newGroup = Group::create([
                         'event_id' => $event->id,
                         'name' => $groupName,
                         'code' => strtoupper(substr(preg_replace('/[^A-Za-z0-9]/', '', $groupName), 0, 4)),
                     ]);
                     $groups->put($groupKey, $newGroup);
+                    $groupsByCode->put(strtoupper((string) $newGroup->code), $newGroup);
+                    $group = $newGroup;
                 }
-                $group = $groups->get($groupKey);
 
                 // Find grade
                 $grade = null;
