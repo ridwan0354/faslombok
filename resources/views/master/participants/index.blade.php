@@ -8,6 +8,7 @@
     showImportModal: false,
     showEditModal: false,
     showGroupsModal: false,
+    editingGroupId: null,
     showGradesModal: false,
     showAllCompsAdd: false,
     showAllCompsEdit: false,
@@ -734,18 +735,22 @@
             <form action="{{ route('master.groups.store') }}" method="POST" class="p-3.5 bg-emerald-50/70 border border-emerald-200 rounded-2xl space-y-3">
                 @csrf
                 <span class="text-xs font-bold uppercase tracking-wider text-emerald-950 block">+ Tambah Kelompok / TPQ Baru</span>
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                <div class="grid grid-cols-1 sm:grid-cols-6 gap-2">
+                    <div class="sm:col-span-3">
+                        <input type="text" name="name" required placeholder="Nama TPQ (contoh: TPQ Al-Ikhlas)"
+                               class="w-full px-3 py-1.5 text-xs bg-white border border-slate-300 rounded-xl focus:ring-1 focus:ring-emerald-600">
+                    </div>
                     <div class="sm:col-span-2">
-                        <input type="text" name="name" required placeholder="Nama Kelompok / TPQ (contoh: Ampenan, Mataram)" 
+                        <input type="text" name="area_name" placeholder="Nama Kelompok (misal: Ampenan)"
                                class="w-full px-3 py-1.5 text-xs bg-white border border-slate-300 rounded-xl focus:ring-1 focus:ring-emerald-600">
                     </div>
                     <div>
-                        <input type="text" name="code" placeholder="Kode (misal: AMP)" 
+                        <input type="text" name="code" placeholder="Kode (AMP)"
                                class="w-full px-3 py-1.5 text-xs bg-white border border-slate-300 rounded-xl focus:ring-1 focus:ring-emerald-600 uppercase">
                     </div>
                 </div>
                 <div class="flex justify-end">
-                    <button type="submit" class="px-4 py-1.5 bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs rounded-xl shadow-xs transition-colors">
+                    <button type="submit" class="px-4 py-1.5 bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs rounded-xl shadow-xs transition-colors cursor-pointer">
                         Simpan Kelompok
                     </button>
                 </div>
@@ -754,26 +759,69 @@
             <!-- Daftar Kelompok yang Ada -->
             <div>
                 <span class="text-xs font-bold uppercase tracking-wider text-slate-500 block mb-2">Daftar Kelompok / TPQ Terdaftar ({{ count($groups) }}):</span>
-                <div class="space-y-2 max-h-56 overflow-y-auto pr-1">
+                <div class="space-y-2 max-h-72 overflow-y-auto pr-1">
                     @forelse($groups as $grp)
-                    <div class="p-2.5 rounded-2xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-2 text-xs">
-                        <div>
-                            <span class="font-bold text-slate-900 block">{{ $grp->name }}</span>
-                            <span class="text-[11px] text-slate-400 font-mono">{{ $grp->code }} • {{ $grp->participants->count() }} Peserta • Guru: {{ $grp->teacher_can_edit ? 'Bisa Ubah' : 'Dikunci' }}</span>
-                        </div>
-                        <div class="flex items-center gap-1.5">
-                            <a href="{{ route('master.participants', ['group_id' => $grp->id]) }}"
-                               class="px-2.5 py-1 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200 font-bold text-[11px] transition-colors">
-                                Akses Guru →
-                            </a>
-                            <form action="{{ route('master.groups.destroy', $grp->id) }}" method="POST" data-confirm="Hapus kelompok {{ $grp->name }}?" onsubmit="return confirm(this.dataset.confirm)" class="inline">
-                                @csrf
-                                @method('DELETE')
-                                <button type="submit" class="p-1.5 text-slate-400 hover:text-rose-600 rounded-lg hover:bg-rose-50 transition-colors" title="Hapus">
-                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+                    <div class="p-2.5 rounded-2xl bg-slate-50 border border-slate-200 text-xs space-y-2">
+                        <div x-show="editingGroupId !== {{ $grp->id }}" class="flex items-center justify-between gap-2">
+                            <div>
+                                <span class="font-bold text-slate-900 block">
+                                    {{ $grp->name }}@if($grp->area_name) <span class="font-semibold text-purple-700">({{ $grp->area_name }})</span>@endif
+                                </span>
+                                <span class="text-[11px] text-slate-400 font-mono">{{ $grp->code }} • {{ $grp->participants->count() }} Peserta • Guru: {{ $grp->teacher_can_edit ? 'Bisa Ubah' : 'Dikunci' }}</span>
+                            </div>
+                            <div class="flex items-center gap-1.5 shrink-0">
+                                <button type="button"
+                                        @click="editingGroupId = {{ $grp->id }}"
+                                        class="px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 font-bold text-[11px] transition-colors cursor-pointer">
+                                    Edit
                                 </button>
-                            </form>
+                                <a href="{{ route('master.participants', ['group_id' => $grp->id]) }}"
+                                   class="px-2.5 py-1 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200 font-bold text-[11px] transition-colors">
+                                    Akses Guru →
+                                </a>
+                                <form action="{{ route('master.groups.destroy', $grp->id) }}" method="POST" data-confirm="Hapus kelompok {{ $grp->name }}?" onsubmit="return confirm(this.dataset.confirm)" class="inline">
+                                    @csrf
+                                    @method('DELETE')
+                                    <button type="submit" class="p-1.5 text-slate-400 hover:text-rose-600 rounded-lg hover:bg-rose-50 transition-colors cursor-pointer" title="Hapus">
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+                                    </button>
+                                </form>
+                            </div>
                         </div>
+
+                        <form x-show="editingGroupId === {{ $grp->id }}" x-cloak
+                              action="{{ route('master.groups.update', $grp->id) }}" method="POST"
+                              class="p-2.5 bg-white rounded-xl border border-emerald-200 space-y-2">
+                            @csrf
+                            @method('PUT')
+                            <div class="grid grid-cols-1 sm:grid-cols-6 gap-2">
+                                <div class="sm:col-span-3">
+                                    <label class="block text-[10px] font-bold text-slate-500 uppercase mb-0.5">Nama TPQ</label>
+                                    <input type="text" name="name" value="{{ $grp->name }}" required
+                                           class="w-full px-2.5 py-1.5 text-xs border border-slate-300 rounded-lg focus:ring-1 focus:ring-emerald-600">
+                                </div>
+                                <div class="sm:col-span-2">
+                                    <label class="block text-[10px] font-bold text-slate-500 uppercase mb-0.5">Nama Kelompok</label>
+                                    <input type="text" name="area_name" value="{{ $grp->area_name }}" placeholder="Wilayah / Klp"
+                                           class="w-full px-2.5 py-1.5 text-xs border border-slate-300 rounded-lg focus:ring-1 focus:ring-emerald-600">
+                                </div>
+                                <div>
+                                    <label class="block text-[10px] font-bold text-slate-500 uppercase mb-0.5">Kode</label>
+                                    <input type="text" name="code" value="{{ $grp->code }}"
+                                           class="w-full px-2.5 py-1.5 text-xs border border-slate-300 rounded-lg focus:ring-1 focus:ring-emerald-600 uppercase">
+                                </div>
+                            </div>
+                            <div class="flex justify-end gap-1.5">
+                                <button type="button" @click="editingGroupId = null"
+                                        class="px-3 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold text-[11px] cursor-pointer">
+                                    Batal
+                                </button>
+                                <button type="submit"
+                                        class="px-3 py-1 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-[11px] cursor-pointer">
+                                    Simpan
+                                </button>
+                            </div>
+                        </form>
                     </div>
                     @empty
                     <p class="text-xs text-slate-400 py-3 text-center">Belum ada kelompok / TPQ yang terdaftar.</p>

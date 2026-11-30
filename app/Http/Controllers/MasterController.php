@@ -607,6 +607,7 @@ class MasterController extends Controller
 
         $data = $request->validate([
             'name' => ['required', 'string', 'max:255'],
+            'area_name' => ['nullable', 'string', 'max:255'],
             'code' => ['nullable', 'string', 'max:50'],
         ]);
 
@@ -617,6 +618,7 @@ class MasterController extends Controller
         Group::create([
             'event_id' => $event->id,
             'name' => trim($data['name']),
+            'area_name' => !empty($data['area_name']) ? trim($data['area_name']) : null,
             'code' => $code,
         ]);
 
@@ -627,11 +629,13 @@ class MasterController extends Controller
     {
         $data = $request->validate([
             'name' => ['required', 'string', 'max:255'],
+            'area_name' => ['nullable', 'string', 'max:255'],
             'code' => ['nullable', 'string', 'max:50'],
         ]);
 
         $group->update([
             'name' => trim($data['name']),
+            'area_name' => !empty($data['area_name']) ? trim($data['area_name']) : null,
             'code' => !empty($data['code']) ? strtoupper(trim($data['code'])) : $group->code,
         ]);
 

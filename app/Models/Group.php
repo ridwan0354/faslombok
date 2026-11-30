@@ -12,6 +12,7 @@ class Group extends Model
     protected $fillable = [
         'event_id',
         'name',
+        'area_name',
         'code',
         'teacher_access_token',
         'teacher_can_edit',
@@ -66,20 +67,22 @@ class Group extends Model
         return $this->hasMany(Team::class);
     }
 
-    public function getAreaNameAttribute(): ?string
+    public function getAreaNameAttribute(?string $value = null): ?string
     {
-        $area = match ($this->code) {
-            'AMP' => 'Ampenan',
-            'MTR' => 'Mataram',
-            'CKR' => 'Cakranegara',
-            'SDK' => 'Sandik',
-            'PRY' => 'Praya',
-            'PGT' => 'Pagutan',
-            'PRM' => 'Perumnas',
-            'NRM' => 'Narmada',
-            'SLG' => 'Selong',
-            default => null,
-        };
+        $area = !empty(trim((string) $value))
+            ? trim((string) $value)
+            : match ($this->code) {
+                'AMP' => 'Ampenan',
+                'MTR' => 'Mataram',
+                'CKR' => 'Cakranegara',
+                'SDK' => 'Sandik',
+                'PRY' => 'Praya',
+                'PGT' => 'Pagutan',
+                'PRM' => 'Perumnas',
+                'NRM' => 'Narmada',
+                'SLG' => 'Selong',
+                default => null,
+            };
 
         if ($area && strcasecmp($area, (string) $this->name) !== 0) {
             return $area;

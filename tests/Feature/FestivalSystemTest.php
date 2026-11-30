@@ -1440,5 +1440,17 @@ class FestivalSystemTest extends TestCase
         $this->get(route('teacher.id-cards', $prm->teacher_access_token))
             ->assertStatus(200)
             ->assertSee('Uswatun Hasanah (Perumnas)');
+
+        // Master can also edit TPQ name & area_name (kelompok) from Kelola Kelompok / TPQ
+        $master = User::where('role', 'master')->first();
+        $this->actingAs($master)->put(route('master.groups.update', $amp->id), [
+            'name' => 'TPQ Uswatun Hasanah Baru',
+            'area_name' => 'Ampenan Utara',
+            'code' => 'AMP',
+        ])->assertRedirect();
+
+        $amp->refresh();
+        $this->assertSame('TPQ Uswatun Hasanah Baru', $amp->name);
+        $this->assertSame('Ampenan Utara', $amp->area_name);
     }
 }
