@@ -5,6 +5,7 @@ namespace Tests\Feature;
 use App\Models\Competition;
 use App\Models\Entry;
 use App\Models\Event;
+use App\Models\GradeLevel;
 use App\Models\Group;
 use App\Models\JudgeAssignment;
 use App\Models\Participant;
@@ -1151,5 +1152,144 @@ class FestivalSystemTest extends TestCase
         $inactiveUrl = $judge->judgeMagicLoginUrl();
         $this->get($inactiveUrl)->assertRedirect(route('login'));
         $this->assertGuest();
+    }
+
+    /**
+     * Test Master can view Teacher Access link & toggle teacher edit permission when filtering by TPQ / Kelompok,
+     * and Teacher Portal enforces group scoping, lock mode, and competition grade-level rules.
+     */
+    public function test_teacher_portal_access_link_toggle_and_class_rule_enforcement(): void
+    {
+        $master = User::where('role', 'master')->first();
+        $group = Group::where('code', 'SDK')->first(); // TPQ Baiturrahman (Sandik)
+        $otherGroup = Group::where('code', 'AMP')->first(); // Ampenan
+        $this->assertNotNull($group);
+        $this->assertNotNull($otherGroup);
+
+        // 1. Unfiltered /master/peserta does not render group-specific Teacher Access panel
+        $unfiltered = $this->actingAs($master)->get(route('master.participants'));
+        $unfiltered->assertStatus(200);
+        $unfiltered->assertDontSee('Akses Portal Guru —');
+
+        // 2. Filtering by group_id shows Teacher Access panel, link, WA copy button, and lock toggle
+        $filtered = $this->actingAs($master)->get(route('master.participants', ['group_id' => $group->id]));
+        $filtered->assertStatus(200);
+        $filtered->assertSee('Akses Portal Guru —');
+        $filtered->assertSee('Salin Link Guru');
+        $filtered->assertSee('Buka Portal Guru');
+        $filtered->assertSee('Kunci Perubahan Guru');
+        $filtered->assertSee($group->teacherPortalUrl());
+
+        // 3. Invalid token returns 404
+        $this->post(route('logout'));
+        $this->get('/akses-guru/token-tidak-valid')->assertStatus(404);
+
+        // 4. Guest visits Teacher Portal and sees only students from that group
+        $portal = $this->get($group->teacherPortalUrl());
+        $portal->assertStatus(200);
+        $portal->assertSee($group->name);
+        $portal->assertSee('Tambah Murid Baru');
+
+        $ownStudent = Participant::where('group_id', $group->id)->first();
+        $otherStudent = Participant::where('group_id', $otherGroup->id)->first();
+        $this->assertNotNull($ownStudent);
+        $this->assertNotNull($otherStudent);
+        $portal->assertSee($ownStudent->name);
+        $portal->assertDontSee($otherStudent->name);
+
+        $kelas2 = GradeLevel::where('code', 'KELAS_2')->first();
+        $kelas4 = GradeLevel::where('code', 'KELAS_4')->first();
+        $tilawati12 = Competition::where('name', 'Baca Tilawati Jilid 1–3 (Kls 1–2)')->first();
+        $surat34 = Competition::where('name', 'Hafalan Surat Pendek (Kls 3–4)')->first();
+        $asma46 = Competition::where('name', "Hafalan Asma'ul Husna (Kls 4–6)")->first();
+        $mewarnaiTk = Competition::where('name', 'Mewarnai (PAUD, TK A & B)')->first();
+        $yelYel = Competition::where('format', 'team')->first();
+
+        // 5. Teacher cannot add a student to a downward competition (Kelas 4 joining Mewarnai TK/PAUD)
+        $downwardResp = $this->post(route('teacher.participants.store', $group->teacher_access_token), [
+            'name' => 'Murid Langgar Kelas',
+            'grade_id' => $kelas4->id,
+            'gender' => 'L',
+            'competitions' => [$mewarnaiTk->id],
+        ]);
+        $downwardResp->assertSessionHasErrors('competitions');
+        $this->assertDatabaseMissing('participants', ['name' => 'Murid Langgar Kelas']);
+
+        // 6. Teacher can add student with matching grade competition + upward competition + team competition
+        $addResp = $this->post(route('teacher.participants.store', $group->teacher_access_token), [
+            'name' => 'Zaidan Murid Baru',
+            'grade_id' => $kelas2->id,
+            'gender' => 'L',
+            'competitions' => [$tilawati12->id, $surat34->id],
+            'team_competitions' => [$yelYel->id],
+        ]);
+        $addResp->assertRedirect(route('teacher.portal', $group->teacher_access_token));
+
+        $newStudent = Participant::where('name', 'Zaidan Murid Baru')->first();
+        $this->assertNotNull($newStudent);
+        $this->assertSame($group->id, $newStudent->group_id);
+        $this->assertNotNull($newStudent->qrToken);
+        $this->assertTrue($newStudent->entries()->where('competition_id', $tilawati12->id)->exists());
+        $this->assertTrue($newStudent->entries()->where('competition_id', $surat34->id)->exists());
+        $this->assertTrue($newStudent->teams()->where('competition_id', $yelYel->id)->exists());
+
+        // 7. Teacher can edit own student to valid grade & competition, and cannot change to downward
+        $badEditResp = $this->put(route('teacher.participants.update', [$group->teacher_access_token, $newStudent->id]), [
+            'name' => 'Zaidan Murid Baru',
+            'grade_id' => $kelas4->id,
+            'gender' => 'L',
+            'competitions' => [$tilawati12->id],
+        ]);
+        $badEditResp->assertSessionHasErrors('competitions');
+
+        $goodEditResp = $this->put(route('teacher.participants.update', [$group->teacher_access_token, $newStudent->id]), [
+            'name' => 'Zaidan Murid Edited',
+            'grade_id' => $kelas4->id,
+            'gender' => 'L',
+            'competitions' => [$asma46->id],
+        ]);
+        $goodEditResp->assertRedirect(route('teacher.portal', $group->teacher_access_token));
+        $newStudent->refresh();
+        $this->assertSame('Zaidan Murid Edited', $newStudent->name);
+        $this->assertSame($kelas4->id, $newStudent->grade_id);
+        $this->assertTrue($newStudent->entries()->where('competition_id', $asma46->id)->exists());
+        $this->assertFalse($newStudent->entries()->where('competition_id', $tilawati12->id)->exists());
+
+        // 8. Teacher cannot edit student from a different group
+        $this->put(route('teacher.participants.update', [$group->teacher_access_token, $otherStudent->id]), [
+            'name' => 'Hack Name',
+            'grade_id' => $kelas2->id,
+            'gender' => 'L',
+        ])->assertStatus(403);
+
+        // 9. Master locks teacher editing -> portal becomes read-only and blocks store/update
+        $this->actingAs($master)
+            ->post(route('master.groups.toggle-teacher-edit', $group->id))
+            ->assertRedirect();
+
+        $this->assertFalse($group->fresh()->teacher_can_edit);
+
+        $lockedMasterView = $this->actingAs($master)->get(route('master.participants', ['group_id' => $group->id]));
+        $lockedMasterView->assertSee('Dikunci (Hanya Lihat)');
+        $lockedMasterView->assertSee('Izinkan Guru Tambah &amp; Edit', false);
+
+        $this->post(route('logout'));
+        $lockedPortal = $this->get($group->teacherPortalUrl());
+        $lockedPortal->assertStatus(200);
+        $lockedPortal->assertSee('Mode Hanya Lihat');
+        $lockedPortal->assertDontSee('Tambah Murid Baru');
+
+        $this->post(route('teacher.participants.store', $group->teacher_access_token), [
+            'name' => 'Blocked Insert',
+            'grade_id' => $kelas2->id,
+            'gender' => 'L',
+        ])->assertRedirect(route('teacher.portal', $group->teacher_access_token));
+        $this->assertDatabaseMissing('participants', ['name' => 'Blocked Insert']);
+
+        // Toggle back allows teacher editing again
+        $this->actingAs($master)
+            ->post(route('master.groups.toggle-teacher-edit', $group->id))
+            ->assertRedirect();
+        $this->assertTrue($group->fresh()->teacher_can_edit);
     }
 }

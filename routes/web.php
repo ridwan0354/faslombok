@@ -4,6 +4,7 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\JudgeController;
 use App\Http\Controllers\MasterController;
 use App\Http\Controllers\PublicController;
+use App\Http\Controllers\TeacherPortalController;
 use Illuminate\Support\Facades\Route;
 
 // Public Routes
@@ -17,6 +18,13 @@ Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
 Route::post('/login', [AuthController::class, 'login'])->name('login.post');
 Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 Route::get('/akses-juri/{judge}', [AuthController::class, 'magicJudgeLogin'])->name('judge.magic-login');
+
+// Teacher Portal (TPQ / Kelompok scoped via secret token)
+Route::prefix('akses-guru/{token}')->name('teacher.')->group(function () {
+    Route::get('/', [TeacherPortalController::class, 'index'])->name('portal');
+    Route::post('/peserta', [TeacherPortalController::class, 'storeParticipant'])->name('participants.store');
+    Route::put('/peserta/{participant}', [TeacherPortalController::class, 'updateParticipant'])->name('participants.update');
+});
 
 // Judge Portal (Mobile-First)
 Route::prefix('juri')->name('judge.')->middleware(['judge'])->group(function () {
@@ -56,6 +64,7 @@ Route::prefix('master')->name('master.')->middleware(['master'])->group(function
     // Groups / Kelompok / TPQ
     Route::post('/kelompok', [MasterController::class, 'storeGroup'])->name('groups.store');
     Route::put('/kelompok/{group}', [MasterController::class, 'updateGroup'])->name('groups.update');
+    Route::post('/kelompok/{group}/toggle-teacher-edit', [MasterController::class, 'toggleGroupTeacherEdit'])->name('groups.toggle-teacher-edit');
     Route::delete('/kelompok/{group}', [MasterController::class, 'destroyGroup'])->name('groups.destroy');
 
     // Grade Levels / Tingkat Kelas

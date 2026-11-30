@@ -11,6 +11,30 @@
     showGradesModal: false,
     showAllCompsAdd: false,
     showAllCompsEdit: false,
+    copiedTeacherKey: null,
+    async copyTeacherValue(key, text) {
+        try {
+            if (navigator.clipboard && window.isSecureContext) {
+                await navigator.clipboard.writeText(text);
+            } else {
+                const ta = document.createElement('textarea');
+                ta.value = text;
+                ta.setAttribute('readonly', '');
+                ta.style.position = 'fixed';
+                ta.style.left = '-9999px';
+                document.body.appendChild(ta);
+                ta.select();
+                document.execCommand('copy');
+                document.body.removeChild(ta);
+            }
+            this.copiedTeacherKey = key;
+            setTimeout(() => {
+                if (this.copiedTeacherKey === key) this.copiedTeacherKey = null;
+            }, 2500);
+        } catch (e) {
+            window.prompt('Salin link/pesan akses guru berikut secara manual:', text);
+        }
+    },
     allCompetitions: {{ json_encode($competitions->map(fn($c) => [
         'id' => $c->id,
         'name' => $c->name,
@@ -163,7 +187,7 @@
                        class="w-full px-3.5 py-2 text-xs border border-slate-300 rounded-xl focus:ring-1 focus:ring-emerald-600 focus:outline-none">
             </div>
             <div>
-                <select name="group_id" class="w-full px-3 py-2 text-xs border border-slate-300 rounded-xl focus:ring-1 focus:ring-emerald-600 font-medium">
+                <select name="group_id" onchange="this.form.submit()" class="w-full px-3 py-2 text-xs border border-slate-300 rounded-xl focus:ring-1 focus:ring-emerald-600 font-medium">
                     <option value="">Semua Kelompok ({{ count($groups) }})</option>
                     @foreach($groups as $grp)
                         <option value="{{ $grp->id }}" {{ request('group_id') == $grp->id ? 'selected' : '' }}>{{ $grp->name }}{{ $grp->area_name ? ' (' . $grp->area_name . ')' : '' }}</option>
@@ -219,6 +243,90 @@
                 @endif
             </div>
         </div>
+
+        @if($selectedGroup)
+        @php
+            $teacherPortalUrl = $selectedGroup->teacherPortalUrl();
+            $teacherGroupLabel = $selectedGroup->name . ($selectedGroup->area_name ? ' (' . $selectedGroup->area_name . ')' : '');
+            $teacherWaMessage = "Assalamu'alaikum Wr. Wb.\n"
+                . "Berikut Link Portal Guru *{$teacherGroupLabel}* untuk melihat dan mengelola data murid & cabang lomba *Festival Anak Sholeh & Bazar Remaja Lombok 2026*:\n\n"
+                . "Link Akses Guru:\n{$teacherPortalUrl}\n\n"
+                . ($selectedGroup->teacher_can_edit
+                    ? "Status saat ini: *Diizinkan menambah & mengubah data murid* (otomatis mengikuti aturan tingkat kelas masing-masing lomba)."
+                    : "Status saat ini: *Mode Hanya Lihat* (pengubahan data sedang dikunci oleh panitia).")
+                . "\n\nTerima kasih.";
+        @endphp
+        <div class="mt-3 p-4 rounded-2xl border {{ $selectedGroup->teacher_can_edit ? 'bg-indigo-50/70 border-indigo-200' : 'bg-amber-50/70 border-amber-200' }} space-y-3">
+            <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+                <div class="space-y-1">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span class="inline-flex items-center space-x-1.5 text-xs sm:text-sm font-extrabold text-slate-900">
+                            <svg class="w-4 h-4 text-indigo-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/></svg>
+                            <span>Akses Portal Guru — {{ $teacherGroupLabel }}</span>
+                        </span>
+                        @if($selectedGroup->teacher_can_edit)
+                            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-300">
+                                Diizinkan Tambah &amp; Ubah
+                            </span>
+                        @else
+                            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-rose-100 text-rose-800 border border-rose-300">
+                                Dikunci (Hanya Lihat)
+                            </span>
+                        @endif
+                    </div>
+                    <p class="text-[11px] text-slate-600">
+                        Bagikan link khusus ini kepada guru TPQ terkait untuk melihat daftar murid &amp; lombanya{{ $selectedGroup->teacher_can_edit ? ', serta menambah atau mengedit sesuai aturan tingkat kelas' : ' (tambah/edit sedang dikunci oleh Master Admin)' }}.
+                    </p>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2 shrink-0">
+                    <button type="button"
+                            @click="copyTeacherValue('url', @js($teacherPortalUrl))"
+                            :class="copiedTeacherKey === 'url' ? 'bg-emerald-600 text-white border-emerald-600' : 'bg-indigo-700 hover:bg-indigo-800 text-white border-indigo-700'"
+                            class="inline-flex items-center space-x-1.5 px-3 py-2 rounded-xl border font-bold text-xs shadow-xs transition-colors cursor-pointer">
+                        <svg x-show="copiedTeacherKey !== 'url'" class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+                        <svg x-show="copiedTeacherKey === 'url'" x-cloak class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                        <span x-text="copiedTeacherKey === 'url' ? 'Link Guru Tersalin!' : 'Salin Link Guru'"></span>
+                    </button>
+
+                    <button type="button"
+                            @click="copyTeacherValue('wa', @js($teacherWaMessage))"
+                            :class="copiedTeacherKey === 'wa' ? 'bg-emerald-600 text-white border-emerald-600' : 'bg-white hover:bg-emerald-50 text-emerald-800 border-emerald-300'"
+                            class="inline-flex items-center space-x-1.5 px-3 py-2 rounded-xl border font-bold text-xs shadow-xs transition-colors cursor-pointer">
+                        <span x-text="copiedTeacherKey === 'wa' ? 'Pesan WA Tersalin!' : 'Salin Pesan WA'"></span>
+                    </button>
+
+                    <a href="{{ $teacherPortalUrl }}" target="_blank"
+                       class="inline-flex items-center space-x-1 px-3 py-2 rounded-xl bg-white hover:bg-slate-50 text-slate-800 border border-slate-300 font-bold text-xs shadow-xs transition-colors">
+                        <span>Buka Portal Guru</span>
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+                    </a>
+
+                    <form action="{{ route('master.groups.toggle-teacher-edit', $selectedGroup->id) }}" method="POST" class="inline">
+                        @csrf
+                        @if($selectedGroup->teacher_can_edit)
+                            <button type="submit"
+                                    class="inline-flex items-center space-x-1.5 px-3 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs shadow-xs transition-colors cursor-pointer">
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+                                <span>Kunci Perubahan Guru</span>
+                            </button>
+                        @else
+                            <button type="submit"
+                                    class="inline-flex items-center space-x-1.5 px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-xs transition-colors cursor-pointer">
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 11V7a4 4 0 118 0m-4 8v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2z"/></svg>
+                                <span>Izinkan Guru Tambah &amp; Edit</span>
+                            </button>
+                        @endif
+                    </form>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-2">
+                <input type="text" readonly value="{{ $teacherPortalUrl }}" onclick="this.select()"
+                       class="w-full px-3 py-1.5 text-[11px] font-mono text-slate-700 bg-white/90 border border-slate-300 rounded-xl focus:outline-none">
+            </div>
+        </div>
+        @endif
     </div>
 
     <!-- Participants Table -->
@@ -406,7 +514,7 @@
                         </div>
                         <select name="group_id" required class="w-full px-3 py-2 text-xs border border-slate-300 rounded-xl focus:ring-1 focus:ring-emerald-600 font-medium">
                             @foreach($groups as $grp)
-                                <option value="{{ $grp->id }}">{{ $grp->name }}</option>
+                                <option value="{{ $grp->id }}" {{ $selectedGroup && $selectedGroup->id === $grp->id ? 'selected' : '' }}>{{ $grp->name }}</option>
                             @endforeach
                         </select>
                     </div>
@@ -640,18 +748,24 @@
                 <span class="text-xs font-bold uppercase tracking-wider text-slate-500 block mb-2">Daftar Kelompok / TPQ Terdaftar ({{ count($groups) }}):</span>
                 <div class="space-y-2 max-h-56 overflow-y-auto pr-1">
                     @forelse($groups as $grp)
-                    <div class="p-2.5 rounded-2xl bg-slate-50 border border-slate-200 flex items-center justify-between text-xs">
+                    <div class="p-2.5 rounded-2xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-2 text-xs">
                         <div>
                             <span class="font-bold text-slate-900 block">{{ $grp->name }}</span>
-                            <span class="text-[11px] text-slate-400 font-mono">{{ $grp->code }} • {{ $grp->participants->count() }} Peserta</span>
+                            <span class="text-[11px] text-slate-400 font-mono">{{ $grp->code }} • {{ $grp->participants->count() }} Peserta • Guru: {{ $grp->teacher_can_edit ? 'Bisa Ubah' : 'Dikunci' }}</span>
                         </div>
-                        <form action="{{ route('master.groups.destroy', $grp->id) }}" method="POST" data-confirm="Hapus kelompok {{ $grp->name }}?" onsubmit="return confirm(this.dataset.confirm)" class="inline">
-                            @csrf
-                            @method('DELETE')
-                            <button type="submit" class="p-1.5 text-slate-400 hover:text-rose-600 rounded-lg hover:bg-rose-50 transition-colors" title="Hapus">
-                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
-                            </button>
-                        </form>
+                        <div class="flex items-center gap-1.5">
+                            <a href="{{ route('master.participants', ['group_id' => $grp->id]) }}"
+                               class="px-2.5 py-1 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200 font-bold text-[11px] transition-colors">
+                                Akses Guru →
+                            </a>
+                            <form action="{{ route('master.groups.destroy', $grp->id) }}" method="POST" data-confirm="Hapus kelompok {{ $grp->name }}?" onsubmit="return confirm(this.dataset.confirm)" class="inline">
+                                @csrf
+                                @method('DELETE')
+                                <button type="submit" class="p-1.5 text-slate-400 hover:text-rose-600 rounded-lg hover:bg-rose-50 transition-colors" title="Hapus">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+                                </button>
+                            </form>
+                        </div>
                     </div>
                     @empty
                     <p class="text-xs text-slate-400 py-3 text-center">Belum ada kelompok / TPQ yang terdaftar.</p>

@@ -21,6 +21,7 @@ use App\Models\Team;
 use App\Models\TeamMember;
 use App\Models\User;
 use App\Services\ImportExportService;
+use App\Services\ParticipantService;
 use App\Services\QrService;
 use App\Services\RankingService;
 use App\Services\ScoringService;
@@ -36,17 +37,20 @@ class MasterController extends Controller
     protected ScoringService $scoringService;
     protected RankingService $rankingService;
     protected ImportExportService $importExportService;
+    protected ParticipantService $participantService;
 
     public function __construct(
         QrService $qrService,
         ScoringService $scoringService,
         RankingService $rankingService,
-        ImportExportService $importExportService
+        ImportExportService $importExportService,
+        ParticipantService $participantService
     ) {
         $this->qrService = $qrService;
         $this->scoringService = $scoringService;
         $this->rankingService = $rankingService;
         $this->importExportService = $importExportService;
+        $this->participantService = $participantService;
     }
 
     public function dashboard()
@@ -308,100 +312,12 @@ class MasterController extends Controller
      * ------------------------------------------------------------- */
     protected function evaluateParticipantEligibility(Participant $participant): array
     {
-        $gradeId = $participant->grade_id;
-        $gradeName = $participant->gradeLevel ? $participant->gradeLevel->name : 'Belum diisi';
-
-        $competitions = $participant->entries->map(fn($e) => $e->competition)->filter()
-            ->merge($participant->teams->map(fn($t) => $t->competition)->filter())
-            ->unique('id')
-            ->values();
-
-        if ($competitions->isEmpty()) {
-            return [
-                'status' => 'empty',
-                'label' => 'Belum Ada Lomba',
-                'is_eligible' => true,
-                'mismatched_competition_ids' => [],
-                'reasons' => [],
-                'keterangan' => 'Belum didaftarkan ke cabang lomba.',
-            ];
-        }
-
-        $mismatchedIds = [];
-        $reasons = [];
-        $upwardNotes = [];
-        $participantOrder = $participant->gradeLevel?->sort_order;
-
-        foreach ($competitions as $comp) {
-            $allowedGrades = $comp->gradeLevels->sortBy('sort_order')->values();
-            if ($allowedGrades->isNotEmpty() && (!$gradeId || !$allowedGrades->contains('id', $gradeId))) {
-                $allowedText = $this->formatAllowedGradesHuman($allowedGrades);
-
-                if ($gradeId && $participantOrder !== null && $participantOrder < $allowedGrades->min('sort_order')) {
-                    // Competing in a higher grade category is allowed -> passes
-                    $upwardNotes[] = "Lolos (ikut lomba di atasnya: {$comp->name} untuk {$allowedText}, kelas peserta {$gradeName}).";
-                    continue;
-                }
-
-                $mismatchedIds[] = $comp->id;
-                if (!$gradeId) {
-                    $reasons[] = "Lomba {$comp->name} khusus untuk {$allowedText}, sedangkan kelas peserta belum diisi.";
-                } else {
-                    $reasons[] = "Tidak boleh ikut lomba di bawahnya: {$comp->name} khusus {$allowedText}, sedangkan peserta sudah {$gradeName}.";
-                }
-            }
-        }
-
-        if ($participant->eligibility_override && $competitions->isNotEmpty()) {
-            return [
-                'status' => 'eligible',
-                'is_override' => true,
-                'label' => 'Lolos (Izin Khusus)',
-                'is_eligible' => true,
-                'mismatched_competition_ids' => [],
-                'reasons' => [],
-                'keterangan' => $participant->eligibility_note ?: 'Diloloskan panitia (izin khusus)',
-            ];
-        }
-
-        if (!empty($reasons)) {
-            return [
-                'status' => 'mismatch',
-                'is_override' => false,
-                'label' => 'Tidak Sesuai',
-                'is_eligible' => false,
-                'mismatched_competition_ids' => $mismatchedIds,
-                'reasons' => $reasons,
-                'keterangan' => implode(' ', $reasons),
-            ];
-        }
-
-        return [
-            'status' => 'eligible',
-            'is_override' => false,
-            'label' => 'Lolos / Sesuai',
-            'is_eligible' => true,
-            'mismatched_competition_ids' => [],
-            'reasons' => [],
-            'keterangan' => !empty($upwardNotes) ? implode(' ', $upwardNotes) : 'Sudah sesuai dengan kelasnya',
-        ];
+        return $this->participantService->evaluateEligibility($participant);
     }
 
     protected function formatAllowedGradesHuman($allowedGrades): string
     {
-        $names = $allowedGrades->pluck('name')->values();
-        if ($names->count() >= 2 && $names->every(fn($n) => str_starts_with($n, 'Kelas ') && (str_ends_with($n, ' SD') || str_ends_with($n, ' SD/MI')))) {
-            $nums = $names->map(fn($n) => (int) preg_replace('/\D+/', '', $n))->values();
-            if ($nums->last() - $nums->first() === $nums->count() - 1) {
-                return 'Kelas ' . $nums->first() . '–' . $nums->last() . ' SD';
-            }
-        }
-
-        if ($names->count() === 2) {
-            return $names[0] . ' & ' . $names[1];
-        }
-
-        return $names->join(', ');
+        return $this->participantService->formatAllowedGradesHuman($allowedGrades);
     }
 
     protected function filteredParticipantsCollection(Request $request, Event $event)
@@ -496,6 +412,13 @@ class MasterController extends Controller
             ->orderBy('name')
             ->get();
 
+        $selectedGroup = $request->filled('group_id')
+            ? $groups->firstWhere('id', (int) $request->input('group_id'))
+            : null;
+        if ($selectedGroup) {
+            $selectedGroup->ensureTeacherAccessToken();
+        }
+
         return view('master.participants.index', compact(
             'event',
             'participants',
@@ -504,7 +427,8 @@ class MasterController extends Controller
             'grades',
             'competitions',
             'teamCompetitions',
-            'filterCompetitions'
+            'filterCompetitions',
+            'selectedGroup'
         ));
     }
 
@@ -621,41 +545,7 @@ class MasterController extends Controller
             'team_competitions' => ['nullable', 'array'],
         ]);
 
-        $nextCodeNum = Participant::where('event_id', $event->id)->count() + 1;
-        do {
-            $code = sprintf('FAS-%s-%04d', $event->year, $nextCodeNum++);
-        } while (Participant::where('event_id', $event->id)->where('participant_code', $code)->exists());
-
-        $participant = Participant::create([
-            'event_id' => $event->id,
-            'group_id' => $data['group_id'],
-            'grade_id' => $data['grade_id'],
-            'participant_code' => $code,
-            'name' => $data['name'],
-            'gender' => $data['gender'],
-            'active' => true,
-        ]);
-
-        // Generate QR
-        $this->qrService->getOrCreateForParticipant($participant);
-
-        // Assign to competitions
-        if (!empty($data['competitions'])) {
-            foreach ($data['competitions'] as $compId) {
-                $queue = Entry::where('competition_id', $compId)->count() + 1;
-                Entry::create([
-                    'event_id' => $event->id,
-                    'competition_id' => $compId,
-                    'participant_id' => $participant->id,
-                    'queue_number' => $queue,
-                    'status' => 'registered',
-                ]);
-            }
-        }
-
-        if (!empty($data['team_competitions'])) {
-            $this->syncParticipantTeamCompetitions($participant, $data['team_competitions']);
-        }
+        $participant = $this->participantService->createParticipant($event, $data);
 
         return redirect()->route('master.participants')->with('success', "Peserta {$participant->name} ({$participant->participant_code}) berhasil didaftarkan.");
     }
@@ -689,107 +579,9 @@ class MasterController extends Controller
             'team_competitions' => ['nullable', 'array'],
         ]);
 
-        DB::transaction(function () use ($participant, $data, $request) {
-            $participant->update([
-                'name' => $data['name'],
-                'group_id' => $data['group_id'],
-                'grade_id' => $data['grade_id'] ?? null,
-                'gender' => $data['gender'],
-                'active' => $request->boolean('active', true),
-            ]);
-
-            // Sync competitions
-            $selectedCompIds = $data['competitions'] ?? [];
-            $existingEntries = $participant->entries()->get()->keyBy('competition_id');
-
-            // Add new entries
-            foreach ($selectedCompIds as $compId) {
-                if (!$existingEntries->has($compId)) {
-                    $queue = Entry::where('competition_id', $compId)->count() + 1;
-                    Entry::create([
-                        'event_id' => $participant->event_id,
-                        'competition_id' => $compId,
-                        'participant_id' => $participant->id,
-                        'queue_number' => $queue,
-                        'status' => 'registered',
-                    ]);
-                }
-            }
-
-            // Remove unselected entries if no scores yet
-            foreach ($existingEntries as $compId => $entry) {
-                if (!in_array($compId, $selectedCompIds)) {
-                    if ($entry->scoreSubmissions()->count() === 0) {
-                        $entry->delete();
-                    }
-                }
-            }
-
-            $this->syncParticipantTeamCompetitions($participant->fresh(), $data['team_competitions'] ?? []);
-        });
+        $participant = $this->participantService->updateParticipant($participant, $data, $request->boolean('active', true));
 
         return redirect()->route('master.participants')->with('success', "Data peserta {$participant->name} ({$participant->participant_code}) berhasil diperbarui.");
-    }
-
-    protected function syncParticipantTeamCompetitions(Participant $participant, array $selectedTeamCompIds): void
-    {
-        $selectedIds = array_map('intval', $selectedTeamCompIds);
-
-        // Detach from teams in unselected competitions or outdated groups
-        $existingLinks = TeamMember::with('team')->where('participant_id', $participant->id)->get();
-        foreach ($existingLinks as $link) {
-            if (!$link->team || !in_array((int) $link->team->competition_id, $selectedIds, true) || (int) $link->team->group_id !== (int) $participant->group_id) {
-                $link->delete();
-            }
-        }
-
-        if (empty($selectedIds)) {
-            return;
-        }
-
-        $group = Group::find($participant->group_id);
-        foreach ($selectedIds as $compId) {
-            $comp = Competition::where('id', $compId)->where('format', 'team')->first();
-            if (!$comp || !$group) {
-                continue;
-            }
-
-            $team = Team::where('event_id', $participant->event_id)
-                ->where('competition_id', $comp->id)
-                ->where('group_id', $group->id)
-                ->first();
-
-            if (!$team) {
-                $prefix = strtoupper(substr(preg_replace('/[^A-Za-z0-9]/', '', $comp->name), 0, 3));
-                $num = Team::where('competition_id', $comp->id)->count() + 1;
-                do {
-                    $code = sprintf('TIM-%s-%02d', $prefix ?: 'TIM', $num++);
-                } while (Team::where('event_id', $participant->event_id)->where('team_code', $code)->exists());
-
-                $team = Team::create([
-                    'event_id' => $participant->event_id,
-                    'competition_id' => $comp->id,
-                    'group_id' => $group->id,
-                    'team_code' => $code,
-                    'name' => 'Tim ' . $comp->name . ' ' . $group->name,
-                ]);
-                $this->qrService->getOrCreateForTeam($team);
-            }
-
-            TeamMember::firstOrCreate(
-                ['team_id' => $team->id, 'participant_id' => $participant->id],
-                ['membership_status' => 'active']
-            );
-
-            Entry::firstOrCreate(
-                ['competition_id' => $comp->id, 'team_id' => $team->id],
-                [
-                    'event_id' => $participant->event_id,
-                    'queue_number' => Entry::where('competition_id', $comp->id)->count() + 1,
-                    'status' => 'registered',
-                ]
-            );
-        }
     }
 
     public function destroyParticipant(Participant $participant)
@@ -855,6 +647,19 @@ class MasterController extends Controller
         $group->delete();
 
         return redirect()->back()->with('success', "Kelompok / TPQ '{$name}' berhasil dihapus.");
+    }
+
+    public function toggleGroupTeacherEdit(Group $group)
+    {
+        $group->ensureTeacherAccessToken();
+        $newState = !$group->teacher_can_edit;
+        $group->update(['teacher_can_edit' => $newState]);
+
+        $msg = $newState
+            ? "Guru {$group->name} sekarang DIIZINKAN menambah dan mengubah peserta/lomba."
+            : "Akses ubah guru untuk {$group->name} DIKUNCI (mode hanya lihat).";
+
+        return back()->with('success', $msg);
     }
 
     /* -------------------------------------------------------------
